@@ -24,8 +24,11 @@ describe("public SEO and UX hierarchy", () => {
     expect(home).toContain("FeaturedColorCodes");
   });
 
-  it("keeps the floating Zalo action outside the page transition", () => {
-    expect(page.indexOf('className="floating-zalo fixed')).toBeGreaterThan(page.indexOf("</SiteShell>"));
+  it("renders the floating Zalo action from the shared public shell", () => {
+    const shell = readFileSync("components/site/SiteShell.tsx", "utf8");
+    expect(shell).toContain("<FloatingZaloContact />");
+    expect(shell).toContain("@/components/site/FloatingZaloContact");
+    expect(page).not.toContain("floating-zalo fixed");
   });
 
   it("uses a working product menu and defers catalogue routes", () => {

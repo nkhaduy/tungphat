@@ -37,7 +37,7 @@ function page(input: {
       <meta name="robots" content="${input.indexable === false ? "noindex, follow" : "index, follow"}">
       <link rel="canonical" href="${canonical}">
       ${schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`).join("")}
-    </head><body><h1>${input.title.replace(/ \| Tùng Phát$/, "")}</h1>${input.completeDetail ? '<img src="https://cdn.mdftungphat.com/catalogue/301.webp" alt="301 Artistic Stripe"><a>Gửi mã 301 qua Zalo</a>' : ""}</body></html>`,
+    </head><body><h1>${input.title.replace(/ \| Tùng Phát$/, "")}</h1>${input.completeDetail ? '<img src="https://cdn.mdftungphat.com/catalogue/301.webp" alt="301 Artistic Stripe"><a data-track-location="catalogue_code_detail">Liên hệ Zalo</a>' : ""}</body></html>`,
   };
 }
 
@@ -198,5 +198,23 @@ describe("supplier static output audit", () => {
     const result = auditSupplierPages([detail], [detail.route]);
 
     expect(result.errors.join("\n")).toMatch(/unsupported Product schema/i);
+  });
+
+  it("requires the visible detail CTA, not only the shared floating contact link", () => {
+    const detail = page({
+      route: "/catalogue/thanh-thuy/melamine/301/",
+      supplierId: "thanh-thuy",
+      brand: "Thanh Thuỳ",
+      title: "301 Artistic Stripe - Melamine Thanh Thuỳ | Tùng Phát",
+      description: "Tra cứu mã 301 Artistic Stripe thuộc bảng Melamine Thanh Thuỳ.",
+      productSchema: false,
+      breadcrumbSchema: true,
+      completeDetail: false,
+    });
+    detail.html = detail.html.replace("</body>", '<a data-track-location="site_floating">Liên hệ Zalo</a></body>');
+
+    const result = auditSupplierPages([detail], [detail.route]);
+
+    expect(result.errors.join("\n")).toMatch(/missing detail Zalo CTA/i);
   });
 });

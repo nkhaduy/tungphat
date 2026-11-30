@@ -17,7 +17,10 @@ describe("supplier color-code detail route", () => {
     expect(html).toContain('id="noi-dung-chinh"');
     expect(html).toContain('aria-label="Điều hướng chính"');
     expect(html).toContain("MFC - MS 465 SC04");
-    expect(html).toContain("Màu trên màn hình có thể khác mẫu thật");
+    expect(html).toContain("Liên hệ Zalo");
+    expect(html).not.toContain("Màu trên màn hình có thể khác mẫu thật");
+    expect(html).not.toContain("Nguồn catalogue");
+    expect(html).not.toContain("THANH THUỲ ·");
     expect(html).not.toContain("Media rights: UNCONFIRMED");
   });
 
@@ -32,6 +35,6 @@ describe("supplier color-code detail route", () => {
     const html = renderToStaticMarkup(createElement(() => page));
 
     expect(html).toContain("VENEER CHEERY");
-    expect(html).toContain("https%3A%2F%2Fcdn.mdftungphat.com%2Fcatalog%2Fthanh-thuy%2Fveneer-cheery-");
+    expect(html).toContain("https://cdn.mdftungphat.com/catalog/thanh-thuy/veneer-cheery-");
   });
 });

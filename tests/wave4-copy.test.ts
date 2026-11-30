@@ -9,10 +9,13 @@ describe("Wave 4 public microcopy", () => {
     expect(copy).not.toMatch(/Website không tạo bộ lọc|CMS có mã hàng thật|được publish|đang được xác minh/iu);
   });
 
-  it("keeps catalogue detail notes customer-facing", () => {
+  it("keeps catalogue detail copy free of the removed disclaimer", () => {
     const copy = fs.readFileSync("app/catalogue/[supplier]/[material]/[code]/page.tsx", "utf8");
+    const sourceData = fs.readFileSync("data/catalogs/supplier-color-codes.json", "utf8");
 
-    expect(copy).toContain("Màu trên màn hình có thể khác mẫu thật");
+    expect(copy).not.toContain("Màu trên màn hình có thể khác mẫu thật");
+    expect(copy).not.toContain("Nguồn catalogue");
+    expect(sourceData).toContain('"sourceUrl"');
     expect(copy).not.toContain("Media rights: UNCONFIRMED");
   });
 });
