@@ -226,8 +226,8 @@ export function auditSupplierPages(
       if (schemaTypes.includes("Product")) errors.push(`${route}: unsupported Product schema`);
       if (!schemaTypes.includes("BreadcrumbList")) errors.push(`${route}: missing BreadcrumbList schema`);
       if (!hasCdnImageWithAlt(page.html)) errors.push(`${route}: missing CDN image with alt`);
-      if (!new RegExp(`Gửi\\s+mã\\s+[^<]+\\s+qua\\s+Zalo`, "iu").test(page.html)) {
-        errors.push(`${route}: missing code CTA`);
+      if (!/<a\b(?=[^>]*data-track-location=["']catalogue_code_detail["'])[^>]*>[\s\S]*?Liên hệ Zalo[\s\S]*?<\/a>/iu.test(page.html)) {
+        errors.push(`${route}: missing detail Zalo CTA`);
       }
     }
   }

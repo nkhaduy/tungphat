@@ -21,11 +21,14 @@ describe("site header presentation", () => {
     expect(getSiteHeaderClasses(true, tone)).toContain("site-header--tone-dark");
   });
 
-  it("uses the shorter Zalo contact action and keeps the supplied asset", () => {
+  it("uses a direct catalogue link for color codes and retains the product dropdown", () => {
     const header = readFileSync("components/site/SiteHeader.tsx", "utf8");
-    expect(header).toContain("Liên hệ Zalo");
-    expect(header).not.toContain("Gửi quy cách nhận báo giá");
-    expect(existsSync("public/images/logo-zalo.webp")).toBe(true);
+    expect(header).toContain('label: lang === "vi" ? "Mã màu" : "Color codes"');
+    expect(header).not.toContain("catalogueChildren");
+    expect(header).toContain('href: "/catalogue"');
+    expect(header).toContain("onMouseEnter");
+    expect(header).toContain("ChevronDown");
+    expect(existsSync("public/images/zalo-contact.png")).toBe(true);
   });
 
   it("gives the shared header a little more vertical presence", () => {

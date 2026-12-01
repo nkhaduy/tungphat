@@ -46,6 +46,18 @@ describe("indexable catalogue quality gate", () => {
     );
   });
 
+  it("accepts detail pages whose provenance is retained in data without exposing source UI", () => {
+    const html = catalogueHtml.replace(/<p>Nguon supplier: Ba Thanh.<\/p>/, "");
+    const result = auditCataloguePages({
+      sitemapUrls: ["https://gotungphat.com/catalogue/ba-thanh/melamine/bt111/"],
+      readHtml: () => html,
+      hasCatalogueProvenance: () => true,
+    });
+
+    expect(html).not.toContain("Nguon supplier");
+    expect(result.pages[0]).toMatchObject({ status: "PASS", signals: { provenance: true } });
+  });
+
   it("does not let the shared shell hide a thin catalogue main section", () => {
     const html = catalogueHtml.replace(
       /<main>[\s\S]*?<\/main>/,

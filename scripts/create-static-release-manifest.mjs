@@ -1,10 +1,9 @@
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const outputDirectory = path.join(root, "out");
 const evidenceDirectory = path.join(root, "docs/production-regression-recovery/evidence");
 const snapshotPath = path.join(evidenceDirectory, "release-content-snapshot.json");
 const manifestPath = path.join(root, "docs/production-regression-recovery/release-manifest.json");
@@ -15,13 +14,27 @@ function option(name) {
   return index >= 0 ? process.argv[index + 1] : "";
 }
 
-const workerVersion = option("--worker-version");
+const previousProductionVersion = option("--previous-production-version");
+const productionVersion = option("--production-version");
+const productionTrafficPercent = Number(option("--production-traffic-percent"));
+const stagingVersion = option("--staging-version");
 const stagingUrl = option("--staging-url");
-if (!workerVersion || !stagingUrl) {
-  console.error("Usage: npm run release:manifest -- --worker-version <version-id> --staging-url <https-url>");
+const outputDirectory = path.resolve(root, option("--output-dir") || "out");
+const dryRun = process.argv.includes("--dry-run");
+if (!previousProductionVersion || !productionVersion || !stagingVersion || !stagingUrl
+  || !Number.isInteger(productionTrafficPercent) || productionTrafficPercent < 1 || productionTrafficPercent > 100) {
+  console.error("Usage: npm run release:manifest -- --previous-production-version <version-id> --production-version <version-id> --production-traffic-percent <1-100> --staging-version <version-id> --staging-url <https-url> [--dry-run]");
   process.exit(2);
 }
 if (!/^https:\/\//u.test(stagingUrl)) throw new Error("Staging URL must use HTTPS.");
+const previousManifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+const previousProduction = previousManifest.productionAfterRelease;
+if (previousProduction?.versionId !== previousProductionVersion) {
+  throw new Error("The verified active production version does not match the last recorded release manifest.");
+}
+if (productionVersion === previousProductionVersion) {
+  throw new Error("The new production version must differ from the verified rollback target.");
+}
 if (!statSync(outputDirectory, { throwIfNoEntry: false })?.isDirectory()) {
   throw new Error("Static output not found. Run npm run verify before creating the release manifest.");
 }
@@ -92,7 +105,6 @@ const contentSnapshot = {
   routes,
 };
 const contentSnapshotJson = `${JSON.stringify(contentSnapshot, null, 2)}\n`;
-writeFileSync(snapshotPath, contentSnapshotJson);
 
 const artifactHash = createHash("sha256");
 let artifactBytes = 0;
@@ -102,9 +114,13 @@ for (const file of files) {
   artifactBytes += content.length;
   artifactHash.update(relativePath).update("\0").update(content).update("\0");
 }
+const artifactSha256 = artifactHash.digest("hex");
 
 const sourceBranch = execFileSync("git", ["branch", "--show-current"], { encoding: "utf8" }).trim();
 const sourceCommit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const baseCommitResult = spawnSync("git", ["rev-parse", "--verify", "HEAD^1"], { encoding: "utf8" });
+if (baseCommitResult.error) throw baseCommitResult.error;
+const baseCommit = baseCommitResult.status === 0 ? baseCommitResult.stdout.trim() : null;
 const stagingConfig = readFileSync(stagingConfigPath, "utf8");
 const workerName = stagingConfig.match(/"name"\s*:\s*"([^"]+)"/u)?.[1] ?? "unknown";
 const canonicalOrigin = routes.find((route) => route.canonical.startsWith("https://"))?.canonical;
@@ -125,27 +141,32 @@ const manifest = {
   source: {
     branch: sourceBranch,
     commit: sourceCommit,
-    baseCommit: "74a9f8958a9fde5edd90674deeb94592452d930f",
+    baseCommit,
   },
   productionBeforeRelease: {
     worker: "tungphat-static-assets",
-    versionId: "16750c49-4e3d-4c2f-aa8a-0b50cf1ff3c4",
-    sourceBranch: "codex/gotungphat-release",
-    sourceCommit: "d4e5d1efc454afb18662099ad677a86ae1d98993",
-    attribution: "high confidence from branch source and upload timestamp; exact old bundle was not retrievable",
+    versionId: previousProductionVersion,
+    sourceBranch: previousProduction.sourceBranch ?? previousManifest.source?.branch ?? "unknown",
+    sourceCommit: previousProduction.sourceCommit ?? previousManifest.source?.commit ?? "unknown",
+    attribution: "verified active version matched the previous release manifest before deployment",
   },
   productionAfterRelease: {
     worker: "tungphat-static-assets",
-    versionId: "b43086b6-d8d0-4355-8842-fbe476d25890",
+    versionId: productionVersion,
+    sourceCommit,
+    trafficPercent: productionTrafficPercent,
+    artifactSha256,
+    contentSnapshotSha256: sha256(contentSnapshotJson),
+    rollbackTargetVersionId: previousProductionVersion,
   },
   build: {
-    command: "npm run verify",
+    command: "npm run deploy:site (runs npm run verify before Wrangler deployment)",
     nodeVersion: process.version,
-    outputDirectory: "out",
+    outputDirectory: path.relative(root, outputDirectory),
     fileCount: files.length,
     htmlPageCount: routes.length,
     totalBytes: artifactBytes,
-    artifactSha256: artifactHash.digest("hex"),
+    artifactSha256,
     publicCanonicalOrigin: canonicalOrigin ? new URL(canonicalOrigin).origin : "unknown",
     configurationSha256: Object.fromEntries(buildConfigFiles.map((file) => [file, fileSha256(file)])),
   },
@@ -156,7 +177,7 @@ const manifest = {
   },
   stagingDeployment: {
     worker: workerName,
-    versionId: workerVersion,
+    versionId: stagingVersion,
     url: stagingUrl,
     robots: "X-Robots-Tag: noindex, nofollow",
   },
@@ -166,5 +187,10 @@ const manifest = {
   ],
 };
 
+if (dryRun) {
+  console.log(JSON.stringify(manifest, null, 2));
+  process.exit(0);
+}
+writeFileSync(snapshotPath, contentSnapshotJson);
 writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(JSON.stringify({ manifest: path.relative(root, manifestPath), snapshot: path.relative(root, snapshotPath), sourceCommit, artifactSha256: manifest.build.artifactSha256, stagingWorkerVersion: workerVersion }, null, 2));
+console.log(JSON.stringify({ manifest: path.relative(root, manifestPath), snapshot: path.relative(root, snapshotPath), sourceCommit, artifactSha256: manifest.build.artifactSha256, stagingWorkerVersion: stagingVersion }, null, 2));

@@ -17,6 +17,7 @@ export type CatalogueQualityReport = {
 type AuditInput = {
   sitemapUrls: string[];
   readHtml: (url: string) => string;
+  hasCatalogueProvenance?: (url: string) => boolean | undefined;
   checkedAt?: string;
 };
 
@@ -82,7 +83,7 @@ function hasIdentifyingData(html: string, url: string) {
   return Boolean(slug) && normalizeIdentity(text).includes(normalizeIdentity(slug));
 }
 
-export function auditCataloguePages({ sitemapUrls, readHtml, checkedAt = new Date().toISOString() }: AuditInput): CatalogueQualityReport {
+export function auditCataloguePages({ sitemapUrls, readHtml, hasCatalogueProvenance, checkedAt = new Date().toISOString() }: AuditInput): CatalogueQualityReport {
   const urls = sitemapUrls.filter((url) => new URL(url).pathname.startsWith("/catalogue/"));
   const configurationErrors = urls.length ? [] : ["noCatalogueTargets"];
   const pages = urls.map((url): CatalogueQualityPage => {
@@ -95,7 +96,7 @@ export function auditCataloguePages({ sitemapUrls, readHtml, checkedAt = new Dat
       metadata: hasTag(html, "title") && hasMeta(html, "description"),
       canonical: hasCanonical(html, canonicalUrl),
       visual: hasTag(main, "img"),
-      provenance: /nguồn|nguon|source|supplier|official|chính thức|doi chieu/i.test(text),
+      provenance: hasCatalogueProvenance?.(canonicalUrl) ?? /nguồn|nguon|source|supplier|official|chính thức|doi chieu/i.test(text),
       categoryContext: /aria-label=["']Breadcrumb|href=["']\/catalogue\//i.test(main),
       commercialUtility: /zalo\.me|tel:|data-track-event|bao-gia|lien-he/i.test(main),
       structuredData: /<script\b[^>]*type=["']application\/ld\+json["']/i.test(html),

@@ -10,8 +10,11 @@ test.describe("Mã màu customer journeys", () => {
     await page.goto("/");
 
     const nav = page.getByRole("navigation", { name: "Điều hướng chính" });
-    await nav.getByRole("button", { name: "Mã màu", exact: true }).click();
-    await expect(nav.getByRole("link", { name: "Tìm mã màu", exact: true })).toHaveAttribute("href", "/catalogue/");
+    const catalogueLink = nav.getByRole("link", { name: "Mã màu", exact: true });
+    await expect(catalogueLink).toHaveAttribute("href", "/catalogue/");
+    await catalogueLink.click();
+    await expect(page).toHaveURL(/\/catalogue\/$/);
+    await expect(nav.getByRole("button", { name: "Mã màu", exact: true })).toHaveCount(0);
     await expect(
       page
         .getByRole("contentinfo")
@@ -355,12 +358,13 @@ test.describe("Mã màu customer journeys", () => {
   });
 
   for (const code of ["SC009MW", "SC010MW", "SC011MW", "SC012MW", "SC013MW", "SC014MW", "SC015MW"]) {
-    test(`missing legacy Ba Thanh ${code} preserves its code and source without a broken image`, async ({ page }) => {
+    test(`missing legacy Ba Thanh ${code} preserves its code and keeps source provenance internal`, async ({ page }) => {
       await page.goto(`/catalogue/ba-thanh/melamine/${code.toLowerCase()}/`);
       await expect(page.getByRole("heading", { level: 1 })).toContainText(new RegExp(code.replace("SC", "SC\\s*")));
       await expect(page.getByText("Ảnh đang cập nhật", { exact: true })).toBeVisible();
       await expect(page.locator('main button[aria-label^="Mở thư viện"]')).toHaveCount(0);
-      await expect(page.getByRole("link", { name: "Mở nguồn", exact: true })).toHaveAttribute("href", `https://bathanh.com.vn/${code.toLowerCase()}`);
+      await expect(page.getByText("Nguồn catalogue")).toHaveCount(0);
+      await expect(page.getByRole("link", { name: "Mở nguồn", exact: true })).toHaveCount(0);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     });
   }

@@ -250,13 +250,13 @@ test("homepage does not prefetch the catalogue payload before user intent", asyn
   expect(catalogueRequests).toEqual([]);
 });
 
-test("homepage keeps the branded floating Zalo control visible on every viewport", async ({
+test("mobile and desktop use a single branded Zalo contact control at the responsive breakpoint", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
 
-  const floatingZalo = page.getByRole("link", { name: "Mở Zalo Tùng Phát" });
+  const floatingZalo = page.getByRole("link", { name: "Liên hệ Zalo", exact: true });
   await expect(floatingZalo).toBeVisible();
   await expect(
     floatingZalo.locator('img[src="/images/zalo-contact.png"]'),
@@ -264,36 +264,31 @@ test("homepage keeps the branded floating Zalo control visible on every viewport
   await expect(floatingZalo).toHaveClass(/floating-zalo/);
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(floatingZalo).toBeHidden();
+  const mobileActions = page.getByRole("navigation", { name: "Liên hệ nhanh" });
+  await expect(mobileActions).toBeVisible();
+  const zaloAction = mobileActions.getByRole("link", { name: "Zalo" });
+  await expect(zaloAction).toHaveAttribute("href", "https://zalo.me/0909259160");
+  await expect(zaloAction.locator('img[src="/images/zalo-contact.png"]')).toHaveCount(1);
+
+  await page.setViewportSize({ width: 768, height: 900 });
   await expect(floatingZalo).toBeVisible();
-  await expect(
-    page.getByRole("navigation", { name: "Liên hệ nhanh" }),
-  ).toBeVisible();
+  await expect(mobileActions).toBeHidden();
 });
 
-test("floating Zalo stays still until the pointer hovers it", async ({
+test("floating Zalo shakes periodically and reveals its tooltip on hover", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
 
-  const floatingZalo = page.getByRole("link", { name: "Mở Zalo Tùng Phát" });
-  const idleAnimationCount = await floatingZalo.evaluate(
-    (element) =>
-      element
-        .getAnimations({ subtree: true })
-        .filter((animation) => animation.playState !== "finished").length,
-  );
-  expect(idleAnimationCount).toBe(0);
-
-  const restingTransform = await floatingZalo.evaluate(
-    (element) => getComputedStyle(element).transform,
-  );
+  const floatingZalo = page.getByRole("link", { name: "Liên hệ Zalo", exact: true });
+  await expect(floatingZalo).toHaveCSS("animation-name", "floating-zalo-attention");
+  await expect(floatingZalo).toHaveCSS("animation-duration", "8.75s");
   await floatingZalo.hover();
   await expect
-    .poll(() =>
-      floatingZalo.evaluate((element) => getComputedStyle(element).transform),
-    )
-    .not.toBe(restingTransform);
+    .poll(() => floatingZalo.locator('[role="tooltip"]').evaluate((element) => getComputedStyle(element).opacity))
+    .toBe("1");
 });
 
 test("homepage có đủ cấu trúc nội dung chính và chỉ một H1", async ({

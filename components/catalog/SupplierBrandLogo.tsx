@@ -17,15 +17,15 @@ export function SupplierBrandLogo({ supplierId, variant = "card" }: SupplierBran
       data-testid="supplier-brand-logo"
       data-supplier-id={supplierId}
       className={isDetail
-        ? "relative block h-10 w-28 shrink-0 sm:h-12 sm:w-32"
+        ? "relative block h-9 w-24 shrink-0 sm:h-10 sm:w-28"
         : "relative block h-8 w-16 shrink-0 sm:h-9 sm:w-24"}
     >
       <Image
         src={supplier.logoSrc}
         alt={`Logo ${supplier.displayName}`}
         fill
-        sizes={isDetail ? "(min-width: 640px) 128px, 112px" : "(min-width: 640px) 96px, 64px"}
-        className={isDetail ? "object-contain object-left" : "object-contain object-right"}
+        sizes={isDetail ? "(min-width: 640px) 112px, 96px" : "(min-width: 640px) 96px, 64px"}
+        className="object-contain object-right"
       />
     </span>
   );

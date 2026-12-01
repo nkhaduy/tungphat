@@ -26,6 +26,7 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dropdownTriggerRef = useRef<HTMLButtonElement>(null);
   const navigationRef = useRef<HTMLElement>(null);
   const languageLabel =
     lang === "vi"
@@ -37,12 +38,6 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
     active: pathname === card.href.replace(/\/$/u, ""),
     prefetch: false,
   }));
-  const catalogueChildren: NavigationChild[] = [
-    { label: lang === "vi" ? "Tìm mã màu" : "Find a surface code", href: "/catalogue", active: pathname === "/catalogue", prefetch: false },
-    { label: "Thanh Thuỳ", href: "/catalogue/thanh-thuy", active: pathname.startsWith("/catalogue/thanh-thuy"), prefetch: false },
-    { label: "Ba Thanh", href: "/catalogue/ba-thanh", active: pathname.startsWith("/catalogue/ba-thanh"), prefetch: false },
-    { label: "An Cường", href: "/catalogue/an-cuong", active: pathname.startsWith("/catalogue/an-cuong"), prefetch: false },
-  ];
   const items: NavigationItem[] = [
     {
       label: lang === "vi" ? "Sản phẩm" : "Materials",
@@ -55,7 +50,6 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
       href: "/catalogue",
       prefetch: false,
       active: pathname === "/catalogue" || pathname.startsWith("/catalogue/") || pathname.startsWith("/ma-mau-melamine/"),
-      children: catalogueChildren,
     },
     {
       label: lang === "vi" ? "Cắt CNC" : "Cutting & CNC",
@@ -80,9 +74,17 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
   }, []);
 
   const handleDropdownKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && openDropdown) {
       setOpenDropdown(null);
-      (event.currentTarget as HTMLElement).focus();
+      event.preventDefault();
+      dropdownTriggerRef.current?.focus();
+    } else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && openDropdown) {
+      const links = navigationRef.current?.querySelectorAll<HTMLElement>(`#site-navigation-menu-sanpham a`);
+      if (!links?.length) return;
+      event.preventDefault();
+      const current = Array.from(links).indexOf(document.activeElement as HTMLElement);
+      const next = event.key === "ArrowDown" ? (current + 1) % links.length : (current <= 0 ? links.length - 1 : current - 1);
+      links[next]?.focus();
     }
   };
 
@@ -145,25 +147,40 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
                 const dropdownId = `site-navigation-menu-${item.href.replaceAll("/", "-").replaceAll("-", "")}`;
                 const isOpen = openDropdown === item.href;
                 return (
-                  <div key={`${item.label}-${item.href}`} className="relative">
+                  <div
+                    key={`${item.label}-${item.href}`}
+                    className="relative"
+                    onMouseEnter={() => setOpenDropdown(item.href)}
+                    onMouseLeave={() => setOpenDropdown((current) => current === item.href ? null : current)}
+                  >
                     <button
+                      ref={item.href === "/san-pham" ? dropdownTriggerRef : undefined}
                       type="button"
                       aria-expanded={openDropdown === item.href}
                       aria-controls={dropdownId}
-                      onClick={() => setOpenDropdown(item.href)}
-                      className={`site-header-nav-link inline-flex min-h-11 items-center gap-1 text-[13px] font-extrabold transition-colors ${item.active ? "site-header-nav-link--active" : "hover:text-wood-600"}`}
+                      onClick={() => setOpenDropdown(isOpen ? null : item.href)}
+                      onKeyDown={(event) => {
+                        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                        event.preventDefault();
+                        setOpenDropdown(item.href);
+                        requestAnimationFrame(() => {
+                          const links = document.getElementById(dropdownId)?.querySelectorAll<HTMLElement>("a[href]");
+                          links?.[event.key === "ArrowUp" ? links.length - 1 : 0]?.focus();
+                        });
+                      }}
+                      className={`site-header-nav-link inline-flex min-h-11 items-center gap-1 rounded-sm text-[13px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wood-500 ${item.active ? "site-header-nav-link--active" : "hover:text-wood-600"}`}
                     >
                       {item.label}<ChevronDown size={15} aria-hidden="true" className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </button>
-                    {isOpen ? (
-                      <div id={dropdownId} className={`absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 border border-slate-200 bg-white p-2 shadow-[0_12px_28px_rgba(7,59,40,.12)] ${item.href === "/san-pham" ? "grid w-[min(75vw,520px)] grid-cols-2" : "w-56"}`}>
+                    <div id={dropdownId} aria-hidden={!isOpen} className={`absolute left-1/2 top-full z-20 w-[min(78vw,560px)] -translate-x-1/2 pt-2 transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}>
+                      <div className="grid grid-cols-2 rounded-xl border border-slate-200/90 bg-white p-2 shadow-[0_8px_18px_rgba(7,59,40,.07),0_20px_44px_rgba(7,59,40,.11)]">
                         {item.children.map((child) => (
-                          <Link key={`${child.label}-${child.href}`} href={child.href} prefetch={child.prefetch} aria-current={child.active ? "page" : undefined} onClick={() => setOpenDropdown(null)} className={`flex min-h-11 items-center px-3 text-[15px] font-bold transition-colors ${child.active ? "bg-[#edf4ef] text-wood-600" : "text-slate-700 hover:bg-[#f7f9f6] hover:text-wood-600"}`}>
+                          <Link key={`${child.label}-${child.href}`} href={child.href} prefetch={child.prefetch} aria-current={child.active ? "page" : undefined} tabIndex={isOpen ? undefined : -1} onClick={() => setOpenDropdown(null)} className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-medium leading-5 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-wood-500 ${child.active ? "bg-[#f7f2eb] text-wood-700" : "text-slate-700 hover:bg-[#f5f7f4] hover:text-forest-950"}`}>
                             {child.label}
                           </Link>
                         ))}
                       </div>
-                    ) : null}
+                    </div>
                   </div>
                 );
               })() : (

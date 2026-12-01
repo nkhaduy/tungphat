@@ -2,6 +2,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { StickyMobileActions } from "@/components/site/StickyMobileActions";
 import { PageTransition } from "@/components/PageTransition";
+import { FloatingZaloContact } from "@/components/site/FloatingZaloContact";
 import type { SiteHeaderTone } from "@/lib/site-header";
 
 type SiteShellProps = {
@@ -20,6 +21,7 @@ export function SiteShell({ children, mainClassName = "", thirdMobileAction, hea
       <SiteFooter />
       <div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden" />
       <StickyMobileActions thirdHref={thirdMobileAction?.href} thirdLabel={thirdMobileAction?.label} />
+      <FloatingZaloContact />
     </>
   );
 }
