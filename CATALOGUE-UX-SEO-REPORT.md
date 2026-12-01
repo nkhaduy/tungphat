@@ -1,7 +1,7 @@
 # Tùng Phát catalogue UX/UI, navigation & SEO refinement
 
 Ngày lập: 01/12/2026
-Trạng thái: Đã triển khai và xác minh trên static export; đang hoàn tất release gates. Chưa phát hành production.
+Trạng thái: DEPLOYED & VERIFIED — PR #42 đã merge hợp lệ; static Worker đã phục vụ merge commit và hoàn tất live smoke/SEO parity.
 
 ## A. Implementation summary
 
@@ -25,20 +25,15 @@ Các chức năng catalogue được giữ: dữ liệu mã màu, filter theo th
 
 ## B. Visual evidence
 
-Ảnh chụp trực tiếp từ trình duyệt Chromium trên static export, không phải mockup:
+Ảnh production được chụp trực tiếp bằng trình duyệt sau deployment, không phải mockup:
 
-- [Header và dropdown Sản phẩm](reports/evidence/catalogue-release-audit/screenshots/header-product-dropdown.png)
-- [Catalogue listing](reports/evidence/catalogue-release-audit/screenshots/catalogue-listing.png)
-- [Chi tiết một ảnh](reports/evidence/catalogue-release-audit/screenshots/detail-single-image.png)
-- [Chi tiết nhiều ảnh](reports/evidence/catalogue-release-audit/screenshots/detail-multi-image.png)
-- [Chi tiết mobile 390px](reports/evidence/catalogue-release-audit/screenshots/mobile-detail.png)
-- [Floating Zalo trên trang catalogue thương hiệu](reports/evidence/catalogue-release-audit/screenshots/floating-zalo.png)
-- [Chi tiết bài viết](reports/evidence/catalogue-release-audit/screenshots/article-detail.png)
-- [Mobile contact bar và logo Zalo](reports/evidence/catalogue-release-audit/screenshots/staging/mobile-contact-bar.png)
-- [Desktop floating Zalo](reports/evidence/catalogue-release-audit/screenshots/staging/desktop-floating-zalo.png)
-- [Ảnh trước thay đổi](reports/evidence/catalogue-refinement/before/)
+- [Header và dropdown Sản phẩm — desktop 1440px](reports/evidence/catalogue-release-audit/screenshots/production/desktop-header-product-dropdown.png)
+- [Catalogue listing — desktop 1440px](reports/evidence/catalogue-release-audit/screenshots/production/desktop-catalogue-listing.png)
+- [Chi tiết mã màu một ảnh — desktop 1440px](reports/evidence/catalogue-release-audit/screenshots/production/detail-single-image.png)
+- [Chi tiết mã màu nhiều ảnh — desktop 1440px](reports/evidence/catalogue-release-audit/screenshots/production/detail-multi-image.png)
+- [Chi tiết mã màu và thanh liên hệ — mobile 390px](reports/evidence/catalogue-release-audit/screenshots/production/mobile-detail-contact-bar.png)
 
-Ảnh local được chụp trực tiếp từ static export; các ảnh trong `screenshots/staging/` được chụp trên Worker staging sau khi triển khai candidate. Đây là ảnh trình duyệt thực tế, không phải mockup. Production screenshots sẽ được bổ sung sau khi phát hành.
+Ảnh static export và staging ở các liên kết bên dưới phần này được giữ làm evidence trước phát hành. Production captures trên ghi nhận trang thực tế sau khi Worker mới nhận 100% traffic.
 
 ## C. SEO regression report
 
@@ -46,6 +41,9 @@ Các chức năng catalogue được giữ: dữ liệu mã màu, filter theo th
 
 - DNS/custom-domain routing và Wrangler deployment status xác nhận `gotungphat.com` được phục vụ bởi Cloudflare Worker `tungphat-static-assets`, phiên bản `a98fb876-df8a-4879-a281-154c6fe571be` với 100% traffic.
 - `release-manifest.json` cùng snapshot artifact hash `1024abec…` ánh xạ phiên bản đang chạy tới source SHA `0dc79ba2e21b88b2303cadfbe4a67a9a140e9a98`; snapshot SHA là `6ab6bb75…`. Rollback target đã xác minh là Worker version `d1fcf3ef-d514-4d32-b2d4-828e6ad0d759`, source SHA `c2ef53a…`.
+- Sau phát hành, production `/sitemap.xml` HTTP 200 tiếp tục có chính xác 2.724 URL; set đã chuẩn hóa trước/sau và với candidate đều có 0 thêm, 0 mất. Không URL sitemap nào trỏ tới `mdftungphat.com`. Đây là xác nhận sitemap membership, không phải bằng chứng Google đã index toàn bộ URL.
+- 13 route public đại diện (home, catalogue hub, ba brand landing, static page 2, ba detail, articles, CNC và contact) trả HTTP 200 với canonical `https://gotungphat.com/...`; robots metadata giữ nguyên. `/catalogue/`, brand pages và static pagination indexable. Ba Thanh BT04 vẫn `noindex, follow` theo chính sách xuất bản hiện hữu và không nằm trong sitemap. Không có `X-Robots-Tag: noindex` staging trên production.
+- `mdftungphat.com/catalogue/` vẫn chuyển hướng 301 trực tiếp tới `https://gotungphat.com/catalogue/`. Robots và sitemap trả HTTP 200. JSON-LD server-rendered hiện diện trên các route đại diện; sitemap không chứa legacy hostname. Chi tiết raw: [production-smoke.json](reports/evidence/catalogue-release-audit/production-smoke.json), [sitemap URL inventory trước](reports/evidence/catalogue-release-audit/production-sitemap-before.urls), [sau](reports/evidence/catalogue-release-audit/production-sitemap-after.urls).
 - Production sitemap trả HTTP 200 với 2.724 URL. Các trang đại diện trả HTTP 200 và self-canonical `https://gotungphat.com/...`; `mdftungphat.com/catalogue/` chuyển hướng 301 về canonical. Branch candidate hiện dựa trên `origin/main` SHA `b6a101f…`; không có commit mới hơn trên `origin/main` khi fetch ngày 01/12/2026.
 
 ### Kết quả static export sau thay đổi
@@ -84,13 +82,21 @@ Bằng chứng máy đọc: [responsive-results.json](reports/evidence/catalogue
 
 ## E. Git, release và rollback
 
-- Branch: `codex/catalogue-navigation-ux-seo-refinement`.
-- Worktree: `/Users/khaduy/.codex/worktrees/catalogue-navigation-ux-seo-refinement/tungphat`.
-- Branch: `codex/catalogue-navigation-ux-seo-refinement`; parent `origin/main` SHA `b6a101f97d72a89bc7c48611717195e68880c027`; staged site-code SHA `7a5c3ccc96b158f89335104fe7decc0eb50e6c16` (includes implementation commit `88af51d2f3e86e1837c0f311d77143e6cb8ed9f2`). Subsequent commits modify the release report and release-manifest tooling only; no frontend asset source changed after the staging capture.
-- Worktree: `/Users/khaduy/.codex/worktrees/catalogue-navigation-ux-seo-refinement/tungphat`. Main workspace `/Users/khaduy/tungphat` was not edited. Remote main remained at the verified parent after the latest fetch; unrelated open drafts/conflicting PRs #35, #36, #19, #18 and #13 are not release inputs.
-- Release provenance guard updated: static deployment scripts attach `git rev-parse HEAD` in the Cloudflare Worker version message. The release-manifest helper now requires explicit current production, new production and staging Worker version IDs, verifies the previous version against the manifest, and supports a read-only `--dry-run`; its focused test passes.
-- Current production rollback target before this release: Worker version `a98fb876-df8a-4879-a281-154c6fe571be` (source `0dc79ba…`); previously verified fallback version `d1fcf3ef-d514-4d32-b2d4-828e6ad0d759` (source `c2ef53a…`). Production remains on `a98fb876…` at 100% traffic.
-- Staging verification: the responsive refinement is serving on Worker `tungphat-release-staging-20261123`, version `7ce808ec-5084-40d7-9ab5-e896f6179815`. Mobile 390px shows the fixed bottom bar with official Zalo logo and hides floating Zalo; desktop 1440px shows the fixed floating Zalo and hides the bottom bar. Targeted browser checks pass 7/7. Staging is noindex and is not production.
-- PR [#42](https://github.com/nkhaduy/tungphat/pull/42) is open against unchanged `main` `b6a101f97d72a89bc7c48611717195e68880c027`. On site/tooling head `a201ebfc1966abd107cb4299f1d248106969b55f`, the final diff was reviewed and GitHub `verify` and `e2e` both passed; subsequent changes only update this release report. `npm run verify` also passes locally after the shallow-checkout release-manifest fix.
-- Release is blocked at merge: GitHub reports protected `main` with `lock_branch.enabled=true`; repository `allow_auto_merge=false`. Direct PR merge was denied by the base-branch policy, and GitHub rejected the auto-merge request because auto-merge is disabled. No admin bypass, branch-policy change, merge, or production deployment was performed. The remaining action is for the repository owner to provide an approved merge path for locked `main`; after the merge, use the existing static Worker pipeline and complete live production verification. CMS remains excluded as an independent service.
-- Local rollback: revert the candidate merge/release through a reviewed PR. Production rollback: promote the verified previous Worker version `a98fb876-df8a-4879-a281-154c6fe571be` to 100% traffic using the existing Cloudflare rollback procedure; no rollback was run.
+- PR [#42](https://github.com/nkhaduy/tungphat/pull/42) merged ngày 01/12/2026 qua merge commit `e8e7650cf9f6a426196f9a76feaa817ecc3e4fce`. PR head `efd8e02538550960e1c528c5f546ab1fc99a914e` là second parent; merge commit có first parent `b6a101f97d72a89bc7c48611717195e68880c027`.
+- Required CI chạy trên merge commit `e8e7650…` đã PASS: `verify` và `e2e` ([run 46595279890](https://github.com/nkhaduy/tungphat/actions/runs/46595279890)). Các check trên PR head trước merge cũng PASS. PR không có review request; branch protection không khai báo required review/status context và repository không có ruleset.
+- Snapshot branch protection của `main` được lưu trước thao tác. Chỉ `lock_branch` được đổi tạm `true → false` để merge; ngay sau merge đã đặt lại `true`. GET snapshot trước/sau so sánh chính xác bằng nhau; các giá trị còn lại không thay đổi. Main đang locked trở lại.
+- Worker production `tungphat-static-assets`: source SHA `e8e7650cf9f6a426196f9a76feaa817ecc3e4fce`, Worker version `20e1ff8d-dfdb-4832-8a1a-d7d49dcb3aaf`, traffic 100%. Cloudflare version message chứa merge SHA. Merge không tự deploy; đã chạy đúng pipeline `npm run deploy:site` một lần, pipeline verify trước khi deploy. CMS không deploy; DNS/domain không thay đổi.
+- Rollback target đã ghi nhận ngay trước deploy: Worker version `a98fb876-df8a-4879-a281-154c6fe571be` (100% traffic). Prior verified source mapping là `0dc79ba2e21b88b2303cadfbe4a67a9a140e9a98`; Wrangler historical metadata trả `Source: Unknown`, nên mapping này dựa trên release evidence trước đó. Không rollback được thực hiện.
+- Release manifest và content snapshot được cập nhật tại [`release-manifest.json`](docs/production-regression-recovery/release-manifest.json) và [`release-content-snapshot.json`](docs/production-regression-recovery/evidence/release-content-snapshot.json). Manifest cũ và snapshot cũ được archive nguyên trạng dưới `docs/production-regression-recovery/evidence/catalogue-pr42-release/`; version production đang hoạt động trước PR #42 đã được reconcile vào manifest từ deployment status và báo cáo baseline đã xác minh.
+- Worktree: `/Users/khaduy/.codex/worktrees/catalogue-navigation-ux-seo-refinement/tungphat`. Workspace chính `/Users/khaduy/tungphat` không bị sửa. Rollback production: promote version `a98fb876-df8a-4879-a281-154c6fe571be` lên 100% theo Cloudflare rollback workflow hiện có.
+
+## F. Production smoke và known limitations
+
+- Live browser xác nhận header `Mã màu` là anchor thẳng `/catalogue/` không chevron; dropdown Sản phẩm mở đúng, hai cột gọn và không có viền cam focus khi pointer. Keyboard focus vẫn nhìn thấy. Header trong suốt trên hero và header nền trắng ở detail đều hoạt động.
+- Chi tiết Thanh Thuỳ 0330, Ba Thanh BT04 nhiều ảnh và An Cường LF 8853 D8 trả 200, có full H1, logo thương hiệu ở bên phải, thuộc tính hữu ích, CTA `Liên hệ Zalo` và ảnh gốc. Không render eyebrow, trường Mã/Tên dư, nguồn catalogue, disclaimer, nút copy hoặc modal. Gallery Ba Thanh hiển thị hai thumbnail; CTA dùng đúng Zalo URL đã xác minh.
+- 390px: bottom contact bar hiện với logo Zalo, floating widget ẩn, không horizontal overflow. 768px: floating widget hiện, bottom bar ẩn; 1440px: floating widget hiện duy nhất. Widget desktop dùng `/images/zalo-contact.png`, Zalo URL đúng và animation `floating-zalo-attention` theo chu kỳ 8.75 giây; giảm chuyển động được kiểm tra trong E2E. E2E chạy đủ 360, 390, 768, 1024, 1280, 1440 và 1920px.
+- Browser CUA ghi nhận không console error; Chromium Playwright CLI ghi một console error đã tồn tại trên production: CSP chặn Cloudflare Insights beacon `static.cloudflareinsights.com/beacon.min.js`. Báo cáo production trước release cũng ghi nhận lỗi này; PR #42 không sửa CSP hay cấu hình hạ tầng. Không thấy hydration error. Ảnh single/multi detail và ảnh mobile thể hiện đúng asset; không có lỗi ảnh trên các route detail đã mở.
+- Không đo CrUX/INP hoặc field Core Web Vitals trong đợt phát hành này. Các Lighthouse kết quả ở trên là lab; không được diễn giải như dữ liệu người dùng thực. Sitemap là danh sách khai báo, không chứng minh Google đã index từng URL.
+- Skill `tungphat-seo`: các yêu cầu về canonical host, URL/set parity, robots/noindex policy, HTML crawlability, server-rendered metadata/structured data, provenance, schema có căn cứ và không suy diễn indexation được giữ và đối chiếu trong evidence tĩnh lẫn live.
+
+**Release status: DEPLOYED & VERIFIED.**

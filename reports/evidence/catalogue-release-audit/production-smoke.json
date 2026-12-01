@@ -1,0 +1,203 @@
+{
+  "observedAt": "2026-12-01T07:27:52Z",
+  "worker": "tungphat-static-assets",
+  "versionId": "20e1ff8d-dfdb-4832-8a1a-d7d49dcb3aaf",
+  "sourceCommit": "e8e7650cf9f6a426196f9a76feaa817ecc3e4fce",
+  "rollbackTargetVersionId": "a98fb876-df8a-4879-a281-154c6fe571be",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Tùng Phát | Ván gỗ công nghiệp & Gia công CNC tại Thủ Đức",
+      "h1": "Ván gỗ công nghiệp& gia công CNC",
+      "canonical": "https://gotungphat.com/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/catalogue/",
+      "status": 200,
+      "title": "Mã màu vật liệu | Tùng Phát",
+      "h1": "Mã màu",
+      "canonical": "https://gotungphat.com/catalogue/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/catalogue/thanh-thuy/",
+      "status": 200,
+      "title": "Mã màu Thanh Thùy | Tùng Phát",
+      "h1": "Mã màu Thanh Thùy",
+      "canonical": "https://gotungphat.com/catalogue/thanh-thuy/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/catalogue/ba-thanh/",
+      "status": 200,
+      "title": "Mã màu Ba Thanh | Tùng Phát",
+      "h1": "Mã màu Ba Thanh",
+      "canonical": "https://gotungphat.com/catalogue/ba-thanh/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/catalogue/an-cuong/",
+      "status": 200,
+      "title": "Mã màu An Cường | Tùng Phát",
+      "h1": "Mã màu An Cường",
+      "canonical": "https://gotungphat.com/catalogue/an-cuong/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/catalogue/page/2/",
+      "status": 200,
+      "title": "Mã màu vật liệu – trang 2 | Tùng Phát",
+      "h1": "Mã màu vật liệu · trang 2",
+      "canonical": "https://gotungphat.com/catalogue/page/2/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/catalogue/thanh-thuy/melamine/0330/",
+      "status": 200,
+      "title": "0330 MW – Ambassador - Melamine Thanh Thuỳ | Tùng Phát",
+      "h1": "0330 MW – Ambassador - Melamine Thanh Thuỳ",
+      "canonical": "https://gotungphat.com/catalogue/thanh-thuy/melamine/0330/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/catalogue/ba-thanh/melamine/bt04/",
+      "status": 200,
+      "title": "Melamine Ba Thanh BT 04 - Melamine | Tùng Phát",
+      "h1": "Melamine Ba Thanh BT 04 - Melamine",
+      "canonical": "https://gotungphat.com/catalogue/ba-thanh/melamine/bt04/",
+      "robots": "noindex, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/catalogue/an-cuong/laminate/lf-8853-d8/",
+      "status": 200,
+      "title": "LF 8853 D8 Rural Oak - Laminate An Cường | Tùng Phát",
+      "h1": "LF 8853 D8 Rural Oak - Laminate An Cường",
+      "canonical": "https://gotungphat.com/catalogue/an-cuong/laminate/lf-8853-d8/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/bai-viet/",
+      "status": 200,
+      "title": "Kiến thức vật liệu gỗ và gia công CNC | Tùng Phát",
+      "h1": "Kiến thức vật liệu và CNC",
+      "canonical": "https://gotungphat.com/bai-viet/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/bai-viet/chuan-bi-file-cnc/",
+      "status": 200,
+      "title": "Chuẩn bị file CNC gỗ và MDF để gửi xưởng | Tùng Phát",
+      "h1": "Chuẩn bị file CNC gỗ và MDF để gửi xưởng",
+      "canonical": "https://gotungphat.com/bai-viet/chuan-bi-file-cnc/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/gia-cong-cnc/",
+      "status": 200,
+      "title": "Gia công CNC ván gỗ tại Thủ Đức | Tùng Phát",
+      "h1": "Gia công CNC ván gỗ tại Thủ Đức",
+      "canonical": "https://gotungphat.com/gia-cong-cnc/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    },
+    {
+      "path": "/lien-he/",
+      "status": 200,
+      "title": "Liên hệ tại Thủ Đức | Tùng Phát",
+      "h1": "Liên hệ Tùng Phát",
+      "canonical": "https://gotungphat.com/lien-he/",
+      "robots": "index, follow",
+      "jsonLd": true,
+      "xRobotsTag": null
+    }
+  ],
+  "sitemap": {
+    "status": 200,
+    "productionBefore": 2724,
+    "productionAfter": 2724,
+    "candidate": 2724,
+    "added": [],
+    "removed": [],
+    "candidateAdded": [],
+    "candidateRemoved": [],
+    "exactParity": true,
+    "oldDomainUrls": 0,
+    "sha256": "1878a4d71288d07a41b70b95975525722c019968264611dd323b213e8fd42743"
+  },
+  "robots": {
+    "status": 200,
+    "text": "User-Agent: *\nAllow: /\nAllow: /catalogue/*?q=\nAllow: /catalogue/*?query=\nAllow: /catalogue/*?supplier=\nAllow: /catalogue/*?material=\nAllow: /catalogue/*?pattern=\nAllow: /catalogue/*?surface=\nAllow: /catalogue/*?sort=\nAllow: /catalogue/*?type=\nAllow: /catalogue/*?group=\nAllow: /catalogue/*?category=\nDisallow: /api/\nDisallow: /admin/\nDisallow: /_vercel/\nDisallow: /preview/\nDisallow: /cms-preview/\nDisallow: /*?preview=\nDisallow: /*?search=\nDisallow: /*?filter=\nDisallow: /*?q=\nDisallow: /*?query=\nDisallow: /*?category=\nDisallow: /*?sort=\nDisallow: /*?supplier=\nDisallow: /*?material=\nDisallow: /*?pattern=\nDisallow: /*?surface=\n\nSitemap: https://gotungphat.com/sitemap.xml\n",
+    "xRobotsTag": null
+  },
+  "legacyRedirect": {
+    "status": 301,
+    "location": "https://gotungphat.com/catalogue/"
+  },
+  "interpretation": [
+    "Sitemap URL parity is exact; this does not establish that Google indexed every declared URL.",
+    "The Ba Thanh BT04 detail is intentionally noindex,follow per the existing catalogue publication policy; its 200 status and canonical are preserved.",
+    "Production responses did not carry a staging X-Robots-Tag header."
+  ],
+  "limitations": [
+    "No Google Search Console index coverage query was performed during this deployment smoke.",
+    "Core Web Vitals field/CrUX data was not measured in this release smoke."
+  ],
+  "browserEvidence": {
+    "captureMethod": "Live production browser session (Codex CUA plus isolated Chromium Playwright CLI screenshot session)",
+    "viewports": [
+      360,
+      390,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "directLiveBrowserViewports": [
+      390,
+      768,
+      1440
+    ],
+    "reducedMotion": "Covered by passing E2E suite on merge commit.",
+    "console": {
+      "cuaObservedErrors": 0,
+      "playwrightCliErrors": 1,
+      "warnings": 0,
+      "error": "Content Security Policy blocked https://static.cloudflareinsights.com/beacon.min.js on gotungphat.com.",
+      "classification": "Pre-existing production CSP behavior documented in the earlier production audit; no CSP or Worker configuration changed in PR #42."
+    },
+    "hydrationErrorsObserved": 0,
+    "screenshots": [
+      "reports/evidence/catalogue-release-audit/screenshots/production/desktop-header-product-dropdown.png",
+      "reports/evidence/catalogue-release-audit/screenshots/production/desktop-catalogue-listing.png",
+      "reports/evidence/catalogue-release-audit/screenshots/production/detail-single-image.png",
+      "reports/evidence/catalogue-release-audit/screenshots/production/detail-multi-image.png",
+      "reports/evidence/catalogue-release-audit/screenshots/production/mobile-detail-contact-bar.png"
+    ]
+  }
+}

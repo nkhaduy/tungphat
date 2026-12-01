@@ -1,44 +1,47 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-26T09:54:57.915Z",
+  "generatedAt": "2026-12-01T07:35:44.948Z",
   "source": {
-    "branch": "detached HEAD (clean post-merge checkout)",
-    "commit": "0dc79ba2e21b88b2303cadfbe4a67a9a140e9a98",
-    "baseCommit": "fc44c78f4df5879d1fa59db58da9fff8d1eaea13",
-    "integrationBranch": "main",
-    "mergedFromBranch": "codex/center-final-product-cards",
-    "hotfixHead": "a2cc8c37dd19b965c73c0055ae851a0646a4c4a6",
-    "pullRequest": "https://github.com/nkhaduy/tungphat/pull/40"
+    "branch": "main",
+    "commit": "e8e7650cf9f6a426196f9a76feaa817ecc3e4fce",
+    "baseCommit": "b6a101f97d72a89bc7c48611717195e68880c027",
+    "pullRequest": "https://github.com/nkhaduy/tungphat/pull/42",
+    "pullRequestHead": "efd8e02538550960e1c528c5f546ab1fc99a914e",
+    "mergeCommit": "e8e7650cf9f6a426196f9a76feaa817ecc3e4fce",
+    "mergedFromBranch": "codex/catalogue-navigation-ux-seo-refinement"
   },
   "productionBeforeRelease": {
     "worker": "tungphat-static-assets",
-    "versionId": "d1fcf3ef-d514-4d32-b2d4-828e6ad0d759",
+    "versionId": "a98fb876-df8a-4879-a281-154c6fe571be",
     "sourceBranch": "main",
-    "sourceCommit": "c2ef53a16b2a34033ba3ca2d0202832449c0b7c7",
-    "attribution": "verified as active production version immediately before PR #40 deployment"
+    "sourceCommit": "0dc79ba2e21b88b2303cadfbe4a67a9a140e9a98",
+    "attribution": "active 100% production version verified immediately before PR #42 deployment via Wrangler; source mapping is supported by prior verified release evidence because Wrangler reports the historical source as Unknown"
   },
   "productionAfterRelease": {
     "worker": "tungphat-static-assets",
-    "versionId": "a98fb876-df8a-4879-a281-154c6fe571be",
-    "createdAt": "2026-11-26T09:53:35.895Z",
+    "versionId": "20e1ff8d-dfdb-4832-8a1a-d7d49dcb3aaf",
+    "sourceCommit": "e8e7650cf9f6a426196f9a76feaa817ecc3e4fce",
     "trafficPercent": 100,
-    "sourceCommit": "0dc79ba2e21b88b2303cadfbe4a67a9a140e9a98",
-    "artifactSha256": "1024abecb96c9729f1e54d6eed7305b961beb07fcb22dc1d5d19af8aa5908464",
+    "artifactSha256": "80c8506e7323b17faac2763a955a5d5c78a46006cb73e3f00e162281edbaeee9",
     "contentSnapshotSha256": "6ab6bb75f7858c99cc5ef1196e2f9f5c0e81361673f27659cd5a4fd52a1d9953",
-    "rollbackTargetVersionId": "d1fcf3ef-d514-4d32-b2d4-828e6ad0d759"
+    "rollbackTargetVersionId": "a98fb876-df8a-4879-a281-154c6fe571be",
+    "createdAt": "2026-12-01T07:19:11.168Z",
+    "deploymentMessage": "Tung Phat production release e8e7650cf9f6a426196f9a76feaa817ecc3e4fce",
+    "deploymentPipeline": "npm run deploy:site",
+    "verifiedTrafficPercent": 100
   },
   "build": {
     "command": "npm run deploy:site (runs npm run verify before Wrangler deployment)",
-    "nodeVersion": "v24.20.0",
+    "nodeVersion": "v22.23.2",
     "outputDirectory": "out",
     "fileCount": 7587,
     "htmlPageCount": 3652,
-    "totalBytes": 662951646,
-    "artifactSha256": "1024abecb96c9729f1e54d6eed7305b961beb07fcb22dc1d5d19af8aa5908464",
+    "totalBytes": 670837645,
+    "artifactSha256": "80c8506e7323b17faac2763a955a5d5c78a46006cb73e3f00e162281edbaeee9",
     "publicCanonicalOrigin": "https://gotungphat.com",
     "configurationSha256": {
       "next.config.mjs": "9f63f6d4fde25ed0e836bb87a3e0b70cc720553b6385f6e14859f2df2b67252c",
-      "package.json": "a561b55957c03e2ba7d1b12a62c26fb28a09688ab60a55e9ca8ea238b27a4687",
+      "package.json": "b3a962ad5bca6d09a2cc36ef01e041ddb0e0e0f9159bbfeec4fcd85edce47895",
       "package-lock.json": "b480085ef6f8412a86665adafd1809e6c6f3d641fa146457b883b49de9c789d5",
       "wrangler.static-production.jsonc": "9edc33ba547b429b8cbfcb5800b8ff2fd2f93d6a774797950a257a7c2429bc17",
       "wrangler.static-staging.jsonc": "a44741288dd1cb4b00d5a03290c92ec321fb4229e572b7404f19e644042c0b71",
@@ -54,7 +57,7 @@
   },
   "stagingDeployment": {
     "worker": "tungphat-release-staging-20261123",
-    "versionId": "c21ec26c-6077-473e-aa6d-7e878d5b75f0",
+    "versionId": "7ce808ec-5084-40d7-9ab5-e896f6179815",
     "url": "https://tungphat-release-staging-20261123.nkhaduy.workers.dev",
     "robots": "X-Robots-Tag: noindex, nofollow"
   },
@@ -62,29 +65,41 @@
     "tests/production-home-regression.test.ts",
     "e2e/production-regression-recovery.spec.ts"
   ],
-  "productionSmokeChecks": {
-    "checkedAt": "2026-11-26T09:56:26.892Z",
-    "homepage": {
-      "httpStatus": 200,
-      "seoTitle": "Tùng Phát | Ván gỗ công nghiệp & Gia công CNC tại Thủ Đức",
-      "h1": "Ván gỗ công nghiệp & gia công CNC",
-      "productCards": 10,
-      "finalTwoCardsCenteredAt1440px": true
+  "release": {
+    "pullRequest": "https://github.com/nkhaduy/tungphat/pull/42",
+    "mergedAt": "2026-12-01T07:03:23Z",
+    "mergeCommit": "e8e7650cf9f6a426196f9a76feaa817ecc3e4fce",
+    "sourceCommit": "e8e7650cf9f6a426196f9a76feaa817ecc3e4fce",
+    "ciRun": {
+      "id": "46595279890",
+      "url": "https://github.com/nkhaduy/tungphat/actions/runs/46595279890",
+      "headSha": "e8e7650cf9f6a426196f9a76feaa817ecc3e4fce",
+      "verify": "success",
+      "e2e": "success"
     },
-    "featuredColors": {
-      "httpStatus": 200,
-      "obsoleteNoteRemoved": true
+    "branchProtection": {
+      "mainLockedBefore": true,
+      "lockTemporarilyDisabledForMerge": true,
+      "mainLockedAfter": true,
+      "exactSnapshotRestored": true,
+      "nonLockSettingsUnchanged": true,
+      "rulesets": []
     },
-    "cnc": {
-      "label": "CNC Tùng Phát",
-      "accentRgb": "rgb(150, 61, 0)"
+    "productionSmokeEvidence": "reports/evidence/catalogue-release-audit/production-smoke.json",
+    "sitemapParity": {
+      "before": 2724,
+      "after": 2724,
+      "added": 0,
+      "removed": 0,
+      "exact": true
     },
-    "productionRoutes": {
-      "checked": 18,
-      "failed": 0
-    },
-    "robotsAndSitemap": {
-      "httpStatus": 200
-    }
+    "screenshots": [
+      "reports/evidence/catalogue-release-audit/screenshots/production/desktop-header-product-dropdown.png",
+      "reports/evidence/catalogue-release-audit/screenshots/production/desktop-catalogue-listing.png",
+      "reports/evidence/catalogue-release-audit/screenshots/production/detail-single-image.png",
+      "reports/evidence/catalogue-release-audit/screenshots/production/detail-multi-image.png",
+      "reports/evidence/catalogue-release-audit/screenshots/production/mobile-detail-contact-bar.png"
+    ],
+    "knownBrowserConsoleIssue": "Pre-existing production CSP blocks the Cloudflare Insights beacon script; not introduced by PR #42."
   }
 }

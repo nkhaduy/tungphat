@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-26T09:54:57.915Z",
+  "source": {
+    "branch": "detached HEAD (clean post-merge checkout)",
+    "commit": "0dc79ba2e21b88b2303cadfbe4a67a9a140e9a98",
+    "baseCommit": "fc44c78f4df5879d1fa59db58da9fff8d1eaea13",
+    "integrationBranch": "main",
+    "mergedFromBranch": "codex/center-final-product-cards",
+    "hotfixHead": "a2cc8c37dd19b965c73c0055ae851a0646a4c4a6",
+    "pullRequest": "https://github.com/nkhaduy/tungphat/pull/40"
+  },
+  "productionBeforeRelease": {
+    "worker": "tungphat-static-assets",
+    "versionId": "d1fcf3ef-d514-4d32-b2d4-828e6ad0d759",
+    "sourceBranch": "main",
+    "sourceCommit": "c2ef53a16b2a34033ba3ca2d0202832449c0b7c7",
+    "attribution": "verified as active production version immediately before PR #40 deployment"
+  },
+  "productionAfterRelease": {
+    "worker": "tungphat-static-assets",
+    "versionId": "a98fb876-df8a-4879-a281-154c6fe571be",
+    "createdAt": "2026-11-26T09:53:35.895Z",
+    "trafficPercent": 100,
+    "sourceCommit": "0dc79ba2e21b88b2303cadfbe4a67a9a140e9a98",
+    "artifactSha256": "1024abecb96c9729f1e54d6eed7305b961beb07fcb22dc1d5d19af8aa5908464",
+    "contentSnapshotSha256": "6ab6bb75f7858c99cc5ef1196e2f9f5c0e81361673f27659cd5a4fd52a1d9953",
+    "rollbackTargetVersionId": "d1fcf3ef-d514-4d32-b2d4-828e6ad0d759"
+  },
+  "build": {
+    "command": "npm run deploy:site (runs npm run verify before Wrangler deployment)",
+    "nodeVersion": "v24.20.0",
+    "outputDirectory": "out",
+    "fileCount": 7587,
+    "htmlPageCount": 3652,
+    "totalBytes": 662951646,
+    "artifactSha256": "1024abecb96c9729f1e54d6eed7305b961beb07fcb22dc1d5d19af8aa5908464",
+    "publicCanonicalOrigin": "https://gotungphat.com",
+    "configurationSha256": {
+      "next.config.mjs": "9f63f6d4fde25ed0e836bb87a3e0b70cc720553b6385f6e14859f2df2b67252c",
+      "package.json": "a561b55957c03e2ba7d1b12a62c26fb28a09688ab60a55e9ca8ea238b27a4687",
+      "package-lock.json": "b480085ef6f8412a86665adafd1809e6c6f3d641fa146457b883b49de9c789d5",
+      "wrangler.static-production.jsonc": "9edc33ba547b429b8cbfcb5800b8ff2fd2f93d6a774797950a257a7c2429bc17",
+      "wrangler.static-staging.jsonc": "a44741288dd1cb4b00d5a03290c92ec321fb4229e572b7404f19e644042c0b71",
+      "lib/site-domain.ts": "d94914383d9f95edc090db042ad3fc4ee54c60d8cdc7eb1fd47d35a8ba46a6fd",
+      "content/categories/product-publication.json": "763d38ad34a99d2d25fa6ec6b1ac73fe841b50227eaf5ae0121795057c87dd1f",
+      "data/trustindex-reviews.json": "f4e209f1a9585dedcdc8b688560632da5f7d35b130640114543752b6f92d272d"
+    }
+  },
+  "contentSnapshot": {
+    "path": "docs/production-regression-recovery/evidence/release-content-snapshot.json",
+    "sha256": "6ab6bb75f7858c99cc5ef1196e2f9f5c0e81361673f27659cd5a4fd52a1d9953",
+    "routeCount": 3652
+  },
+  "stagingDeployment": {
+    "worker": "tungphat-release-staging-20261123",
+    "versionId": "c21ec26c-6077-473e-aa6d-7e878d5b75f0",
+    "url": "https://tungphat-release-staging-20261123.nkhaduy.workers.dev",
+    "robots": "X-Robots-Tag: noindex, nofollow"
+  },
+  "regressionGuards": [
+    "tests/production-home-regression.test.ts",
+    "e2e/production-regression-recovery.spec.ts"
+  ],
+  "productionSmokeChecks": {
+    "checkedAt": "2026-11-26T09:56:26.892Z",
+    "homepage": {
+      "httpStatus": 200,
+      "seoTitle": "Tùng Phát | Ván gỗ công nghiệp & Gia công CNC tại Thủ Đức",
+      "h1": "Ván gỗ công nghiệp & gia công CNC",
+      "productCards": 10,
+      "finalTwoCardsCenteredAt1440px": true
+    },
+    "featuredColors": {
+      "httpStatus": 200,
+      "obsoleteNoteRemoved": true
+    },
+    "cnc": {
+      "label": "CNC Tùng Phát",
+      "accentRgb": "rgb(150, 61, 0)"
+    },
+    "productionRoutes": {
+      "checked": 18,
+      "failed": 0
+    },
+    "robotsAndSitemap": {
+      "httpStatus": 200
+    }
+  }
+}
