@@ -35,4 +35,15 @@ describe("site header presentation", () => {
     const header = readFileSync("components/site/SiteHeader.tsx", "utf8");
     expect(header).toContain("h-[80px]");
   });
+
+  it("keeps primary navigation semibold and dropdown links medium across desktop and mobile", () => {
+    const header = readFileSync("components/site/SiteHeader.tsx", "utf8");
+    const mobileNavigation = readFileSync("components/site/MobileNavigation.tsx", "utf8");
+
+    expect(header).toContain("text-[13px] font-semibold transition-colors ${item.active ?");
+    expect(header).not.toContain("text-[13px] font-extrabold transition-colors ${item.active ?");
+    expect(header).toContain("text-sm font-medium leading-5");
+    expect(mobileNavigation).toContain("text-base font-semibold ${item.active ?");
+    expect(mobileNavigation).toContain("text-sm font-medium ${child.active ?");
+  });
 });
