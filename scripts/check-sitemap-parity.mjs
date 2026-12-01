@@ -8,6 +8,7 @@ const baseline = JSON.parse(readFileSync(baselinePath, "utf8"));
 const candidate = parseSitemapXml(readFileSync(candidatePath, "utf8"));
 const baselineIntegrityValid = Array.isArray(baseline.urls)
   && baseline.urlCount === baseline.urls.length
+  && new Set(baseline.urls).size === baseline.urls.length
   && baseline.sortedUrlSetSha256 === sitemapUrlSetSha256(baseline.urls);
 const comparison = compareUrlSets(baseline.urls ?? [], candidate);
 
@@ -26,6 +27,9 @@ if (!baselineIntegrityValid || !comparison.exactMatch) {
   }
   if (comparison.duplicateCandidateUrls.length) {
     console.error(`Candidate sitemap contains duplicate URLs: ${comparison.duplicateCandidateUrls.join(", ")}`);
+  }
+  if (comparison.duplicateBaselineUrls.length) {
+    console.error(`Production sitemap baseline contains duplicate URLs: ${comparison.duplicateBaselineUrls.join(", ")}`);
   }
   process.exit(1);
 }

@@ -53,6 +53,9 @@ export function compareUrlSets(baselineUrls, candidateUrls) {
     duplicateBaselineUrls,
     baselineSha256: sitemapUrlSetSha256(baseline),
     candidateSha256: sitemapUrlSetSha256(candidate),
-    exactMatch: added.length === 0 && removed.length === 0 && duplicateCandidateUrls.length === 0,
+    exactMatch: added.length === 0
+      && removed.length === 0
+      && duplicateCandidateUrls.length === 0
+      && duplicateBaselineUrls.length === 0,
   };
 }

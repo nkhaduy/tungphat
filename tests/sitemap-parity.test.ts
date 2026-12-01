@@ -28,4 +28,16 @@ describe("production sitemap URL parity", () => {
       ["https://gotungphat.com/b/", "https://gotungphat.com/a/"],
     )).toMatchObject({ exactMatch: true, added: [], removed: [], duplicateCandidateUrls: [] });
   });
+
+  it("rejects a baseline containing duplicate URLs", () => {
+    expect(compareUrlSets(
+      ["https://gotungphat.com/a/", "https://gotungphat.com/a/"],
+      ["https://gotungphat.com/a/"],
+    )).toMatchObject({
+      baselineCount: 1,
+      candidateCount: 1,
+      duplicateBaselineUrls: ["https://gotungphat.com/a/"],
+      exactMatch: false,
+    });
+  });
 });
