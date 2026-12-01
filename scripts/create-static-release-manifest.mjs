@@ -4,7 +4,6 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const outputDirectory = path.join(root, "out");
 const evidenceDirectory = path.join(root, "docs/production-regression-recovery/evidence");
 const snapshotPath = path.join(evidenceDirectory, "release-content-snapshot.json");
 const manifestPath = path.join(root, "docs/production-regression-recovery/release-manifest.json");
@@ -20,6 +19,7 @@ const productionVersion = option("--production-version");
 const productionTrafficPercent = Number(option("--production-traffic-percent"));
 const stagingVersion = option("--staging-version");
 const stagingUrl = option("--staging-url");
+const outputDirectory = path.resolve(root, option("--output-dir") || "out");
 const dryRun = process.argv.includes("--dry-run");
 if (!previousProductionVersion || !productionVersion || !stagingVersion || !stagingUrl
   || !Number.isInteger(productionTrafficPercent) || productionTrafficPercent < 1 || productionTrafficPercent > 100) {
@@ -160,7 +160,7 @@ const manifest = {
   build: {
     command: "npm run deploy:site (runs npm run verify before Wrangler deployment)",
     nodeVersion: process.version,
-    outputDirectory: "out",
+    outputDirectory: path.relative(root, outputDirectory),
     fileCount: files.length,
     htmlPageCount: routes.length,
     totalBytes: artifactBytes,
