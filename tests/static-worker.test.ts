@@ -89,17 +89,22 @@ describe("static Worker analytics forwarding", () => {
 });
 
 describe("static Worker HTTPS normalization", () => {
-  it("permanently upgrades HTTP while preserving the path and query string", async () => {
+  it.each([
+    ["homepage", "http://gotungphat.com/", "https://gotungphat.com/"],
+    ["product route without trailing slash", "http://gotungphat.com/san-pham", "https://gotungphat.com/san-pham"],
+    ["product route with trailing slash", "http://gotungphat.com/san-pham/", "https://gotungphat.com/san-pham/"],
+    ["catalogue hub", "http://gotungphat.com/catalogue/", "https://gotungphat.com/catalogue/"],
+    [
+      "paginated catalogue and encoded query",
+      "http://gotungphat.com/catalogue/page/2/?q=oak&sort=price&phrase=a%2Fb",
+      "https://gotungphat.com/catalogue/page/2/?q=oak&sort=price&phrase=a%2Fb",
+    ],
+  ])("permanently upgrades the HTTP %s URL without changing its destination", async (_label, source, destination) => {
     const assetsFetch = vi.fn();
-    const response = await worker.fetch(
-      new Request("http://gotungphat.com/catalogue/page/2/?q=oak&sort=price"),
-      { ASSETS: { fetch: assetsFetch } },
-    );
+    const response = await worker.fetch(new Request(source), { ASSETS: { fetch: assetsFetch } });
 
     expect(response.status).toBe(308);
-    expect(response.headers.get("Location")).toBe(
-      "https://gotungphat.com/catalogue/page/2/?q=oak&sort=price",
-    );
+    expect(response.headers.get("Location")).toBe(destination);
     expect(assetsFetch).not.toHaveBeenCalled();
   });
 
