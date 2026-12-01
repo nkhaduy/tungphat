@@ -66,38 +66,30 @@ test("gallery nhiều ảnh đổi ảnh chính bằng thumbnail, không mở mo
   await expect(thumbnails.nth(1)).toHaveAttribute("aria-pressed", "true");
 });
 
-test("floating Zalo hiện trong public product page ngoài homepage", async ({
+test("mobile bottom bar provides the branded Zalo contact on public product pages", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/van-mdf/");
 
-  const contact = page.getByRole("link", { name: "Liên hệ Zalo" });
+  const contact = page.getByRole("navigation", { name: "Liên hệ nhanh" }).getByRole("link", { name: "Zalo" });
   await expect(contact).toBeVisible();
-  await expect(contact).toHaveAttribute("href", /zalo/iu);
+  await expect(contact).toHaveAttribute("href", "https://zalo.me/0909259160");
+  await expect(contact.locator('img[src="/images/zalo-contact.png"]')).toHaveCount(1);
+  await expect(page.locator(".floating-zalo")).toBeHidden();
 });
 
-test("floating Zalo remains visible and moves clear of the detail CTA on mobile", async ({
+test("mobile detail keeps its primary CTA and uses only the bottom-bar floating contact", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/catalogue/thanh-thuy/melamine/0330/");
 
   const primaryContact = page.locator("#noi-dung-chinh a[href*='zalo']");
-  const floatingContact = page.locator(".floating-zalo");
   await expect(primaryContact).toBeInViewport();
-  await expect(floatingContact).toBeVisible();
-  const overlapsPrimaryContact = await floatingContact.evaluate((floating) => {
-    const primary = document.querySelector("#noi-dung-chinh a[href*='zalo']");
-    if (!primary) return false;
-    const floatingRect = floating.getBoundingClientRect();
-    const primaryRect = primary.getBoundingClientRect();
-    return floatingRect.left < primaryRect.right
-      && floatingRect.right > primaryRect.left
-      && floatingRect.top < primaryRect.bottom
-      && floatingRect.bottom > primaryRect.top;
-  });
-  expect(overlapsPrimaryContact).toBe(false);
+  await expect(primaryContact).toContainText("Liên hệ Zalo");
+  await expect(page.locator(".floating-zalo")).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Liên hệ nhanh" }).getByRole("link", { name: "Zalo" })).toBeVisible();
 });
 
 test("floating Zalo stays available near the footer without covering footer links", async ({
@@ -125,7 +117,7 @@ test("floating Zalo stays available near the footer without covering footer link
   expect(overlapsFooterLink).toBe(false);
 });
 
-test("detail layout keeps the floating contact clear at every required viewport", async ({
+test("responsive contact controls do not overlap or disappear at every required viewport", async ({
   page,
 }) => {
   await page.goto("/catalogue/thanh-thuy/melamine/0330/");
@@ -135,7 +127,15 @@ test("detail layout keeps the floating contact clear at every required viewport"
     expect(documentWidth, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(width);
 
     const floatingContact = page.locator(".floating-zalo");
+    const mobileActions = page.getByRole("navigation", { name: "Liên hệ nhanh" });
+    if (width < 768) {
+      await expect(floatingContact, `floating contact hidden at ${width}px`).toBeHidden();
+      await expect(mobileActions, `mobile bar visible at ${width}px`).toBeVisible();
+      await expect(mobileActions.getByRole("link", { name: "Zalo" })).toBeVisible();
+      continue;
+    }
     await expect(floatingContact, `floating contact at ${width}px`).toBeVisible();
+    await expect(mobileActions, `mobile bar hidden at ${width}px`).toBeHidden();
     const overlapsPrimaryContact = async () => floatingContact.evaluate((floating) => {
       const primary = document.querySelector("#noi-dung-chinh a[href*='zalo']");
       if (!primary) return false;
@@ -201,4 +201,9 @@ test("floating Zalo is present across public route families and respects reduced
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".floating-zalo")).toHaveCSS("animation-name", "none");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".floating-zalo")).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Liên hệ nhanh" })).toBeVisible();
 });

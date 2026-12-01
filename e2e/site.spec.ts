@@ -250,7 +250,7 @@ test("homepage does not prefetch the catalogue payload before user intent", asyn
   expect(catalogueRequests).toEqual([]);
 });
 
-test("homepage keeps the branded floating Zalo control visible on every viewport", async ({
+test("mobile and desktop use a single branded Zalo contact control at the responsive breakpoint", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -264,10 +264,16 @@ test("homepage keeps the branded floating Zalo control visible on every viewport
   await expect(floatingZalo).toHaveClass(/floating-zalo/);
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(floatingZalo).toBeHidden();
+  const mobileActions = page.getByRole("navigation", { name: "Liên hệ nhanh" });
+  await expect(mobileActions).toBeVisible();
+  const zaloAction = mobileActions.getByRole("link", { name: "Zalo" });
+  await expect(zaloAction).toHaveAttribute("href", "https://zalo.me/0909259160");
+  await expect(zaloAction.locator('img[src="/images/zalo-contact.png"]')).toHaveCount(1);
+
+  await page.setViewportSize({ width: 768, height: 900 });
   await expect(floatingZalo).toBeVisible();
-  await expect(
-    page.getByRole("navigation", { name: "Liên hệ nhanh" }),
-  ).toBeVisible();
+  await expect(mobileActions).toBeHidden();
 });
 
 test("floating Zalo shakes periodically and reveals its tooltip on hover", async ({

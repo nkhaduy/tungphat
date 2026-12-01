@@ -91,7 +91,7 @@ export function FloatingZaloContact() {
       data-unavailable={unavailable ? "true" : "false"}
       aria-hidden={unavailable ? "true" : undefined}
       tabIndex={unavailable ? -1 : undefined}
-      className="floating-zalo group fixed z-[60] grid h-[52px] w-[52px] place-items-center rounded-full border border-white bg-white p-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-wood-500 md:h-[58px] md:w-[58px]"
+      className="floating-zalo group fixed z-[60] hidden h-[52px] w-[52px] place-items-center rounded-full border border-white bg-white p-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-wood-500 md:grid md:h-[58px] md:w-[58px]"
       style={{ "--floating-zalo-lift": `${lift}px` } as CSSProperties}
     >
       <Image src="/images/zalo-contact.png" alt="" width={58} height={58} sizes="58px" className="h-full w-full rounded-full object-contain" aria-hidden="true" />
