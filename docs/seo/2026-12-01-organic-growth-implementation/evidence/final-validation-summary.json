@@ -1,0 +1,84 @@
+{
+  "verifiedDate": "2026-12-01",
+  "baseCommit": "7b9817423877356be160efd5a290bee3d540ced0",
+  "implementationCommitBeforeReport": "0a7ef5685dd65085d08275aace93bbe1fe9be06f",
+  "production": {
+    "origin": "https://gotungphat.com",
+    "sourceCommit": "7b9817423877356be160efd5a290bee3d540ced0",
+    "worker": "tungphat-static-assets",
+    "workerVersion": "4f5e0313-23b4-4e03-9242-04312bd7a2c2",
+    "deploymentId": "ca2069ae-b718-4a2e-afff-4b5a51937700",
+    "httpApexStillReturns200": true,
+    "implementationDeployed": false
+  },
+  "sitemap": {
+    "baselineRetrievedAt": "2026-12-01T10:24:58.566146+00:00",
+    "baselineUrlCount": 2724,
+    "candidateUrlCount": 2724,
+    "added": 0,
+    "removed": 0,
+    "duplicateBaseline": 0,
+    "duplicateCandidate": 0,
+    "baselineSha256": "df0318baba7bfe5e5d1a31b972c7d0a1ff6160b3048a937634cfb6718ffc146a",
+    "candidateSha256": "df0318baba7bfe5e5d1a31b972c7d0a1ff6160b3048a937634cfb6718ffc146a",
+    "exactMatch": true
+  },
+  "sitemapOnlyInternalGraph": {
+    "nodes": 2724,
+    "baselineAnchorOccurrences": 261959,
+    "candidateAnchorOccurrences": 262191,
+    "baselineUniqueSourceDestinationPairs": 214735,
+    "candidateUniqueSourceDestinationPairs": 214908,
+    "baselineReachable": 2724,
+    "candidateReachable": 2724,
+    "baselineMaximumDepth": 61,
+    "candidateMaximumDepth": 17,
+    "baselineRoutesDeeperThan3": 59,
+    "candidateRoutesDeeperThan3": 57,
+    "cataloguePage61DepthBefore": 61,
+    "cataloguePage61DepthAfter": 3,
+    "all60CataloguePaginationRoutesDepthAtMost": 17
+  },
+  "staticOutput": {
+    "seoAuditHtmlPages": 3650,
+    "indexableSitemapUrls": 2724,
+    "noindexUrls": 926,
+    "invalidCanonicals": 0,
+    "duplicateTitles": 0,
+    "duplicateDescriptions": 0,
+    "brokenLinks": 0,
+    "schemaErrors": 0,
+    "sitemapErrors": 0,
+    "aiCrawlerBlockers": 0,
+    "orphanPages": 0,
+    "thinIndexablePages": 0,
+    "catalogueOutputs": 2930,
+    "catalogueIndexable": 2621,
+    "catalogueNoindex": 309
+  },
+  "media": {
+    "pacedUrlsRechecked": 7,
+    "acrylicImage404sRemovedFromPage": 2,
+    "otherFormerlyFailingUrlsNow200InSample": 5,
+    "remainingUncheckedFromAudit": 1917,
+    "mediaUploadOrSyncRun": false
+  },
+  "performance": {
+    "reproducibleLcpImprovement": false,
+    "performanceCodeRetained": false,
+    "fieldCruxOrInpEvidence": false
+  },
+  "validation": {
+    "npmRunVerifyExitCode": 0,
+    "applicationTests": "773 passed across 155 files",
+    "supplierTests": "314 passed across 44 files",
+    "cmsIntegrationTests": "28 passed across 9 files",
+    "npmRunTestE2eExitCode": 0,
+    "e2eTests": "111 passed"
+  },
+  "deployment": {
+    "pushed": false,
+    "pullRequestCreated": false,
+    "deployed": false
+  }
+}
