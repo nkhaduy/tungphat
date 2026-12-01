@@ -81,7 +81,7 @@ export default function SupplierCataloguePage() {
           <SectionHeader
             eyebrow="Theo nhà cung cấp"
             title="Mở bảng mã riêng theo nhà cung cấp"
-            description="Tìm mã ở đầu trang trước. Mỗi nhà cung cấp giữ đúng mã, bề mặt và ảnh nguồn đã xác minh."
+            description="Mỗi nhà cung cấp giữ đúng mã, bề mặt và ảnh nguồn đã xác minh. Catalogue giúp tra mã, không xác nhận tồn kho; khi hỏi hàng, gửi mã cùng cốt ván, quy cách và số lượng cần dùng."
           />
           <div className="mt-9 grid gap-4 lg:grid-cols-3">
             {suppliers.map((supplier) => (

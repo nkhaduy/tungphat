@@ -56,7 +56,7 @@ export const productEditorial: Record<string, MaterialEditorial> = {
   },
   "van-mfc": {
     intro: productIntros["van-mfc" as keyof typeof productIntros],
-    structure: "Bên trong tấm là ván dăm, bên ngoài là lớp Melamine tạo màu và vân. MDF phủ Melamine có thể trông tương tự nhưng phần ván bên trong khác nhau. Sau khi cắt, cạnh tấm thường được dán chỉ để hoàn thiện.",
+    structure: "Khi chọn MFC, hãy tách rõ mã bề mặt với loại ván nền. Mã màu giúp nhận ra màu và vân; để biết cốt ván, số mặt phủ và cạnh cần hoàn thiện, hãy xem thông tin của đúng sản phẩm.",
     applications: ["Thùng tủ áo và tủ lưu trữ","Bàn làm việc và kệ nội thất","Chi tiết cần phối mặt ván với chỉ cạnh"],
     selection: "Hãy xem mẫu màu dưới ánh sáng thực tế và chọn loại ván phù hợp với vị trí sử dụng. Với mặt kệ dài hoặc chi tiết chịu tải, cần xem thêm độ dày và khoảng đỡ thay vì chọn chỉ theo màu sắc.",
     options: "Bạn có thể tra mã trong catalogue rồi gửi mã màu, quy cách và số lượng. Nếu cần cắt và dán chỉ, gửi thêm kích thước chi tiết để Tùng Phát kiểm tra.",
