@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -118,7 +118,9 @@ const artifactSha256 = artifactHash.digest("hex");
 
 const sourceBranch = execFileSync("git", ["branch", "--show-current"], { encoding: "utf8" }).trim();
 const sourceCommit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-const baseCommit = execFileSync("git", ["rev-parse", "HEAD^1"], { encoding: "utf8" }).trim();
+const baseCommitResult = spawnSync("git", ["rev-parse", "--verify", "HEAD^1"], { encoding: "utf8" });
+if (baseCommitResult.error) throw baseCommitResult.error;
+const baseCommit = baseCommitResult.status === 0 ? baseCommitResult.stdout.trim() : null;
 const stagingConfig = readFileSync(stagingConfigPath, "utf8");
 const workerName = stagingConfig.match(/"name"\s*:\s*"([^"]+)"/u)?.[1] ?? "unknown";
 const canonicalOrigin = routes.find((route) => route.canonical.startsWith("https://"))?.canonical;
