@@ -1,17 +1,24 @@
 # Deployment
 
-## Architecture
+## Active architecture
 
-- Public static Next.js site: Vercel project `lmskis/tungphat`, production `https://mdftungphat.com`.
-- Payload CMS: Cloudflare Worker `tungphat-payload-cms`, D1 `tungphat-payload-cms`, R2 `tung-phat-media`.
-- CMS hostname: Cloudflare Pages project `tungphat-light-cms-production` forwards `https://cms.mdftungphat.com` to the Worker.
+- Public static website: Next.js static export in `out/`, served by the Cloudflare Worker `tungphat-static-assets` on the custom domain `https://gotungphat.com`.
+- Legacy public hostnames `mdftungphat.com` and `www.mdftungphat.com` redirect to the canonical host. Preserve those redirects during frontend releases.
+- Payload CMS: Cloudflare Worker `tungphat-payload-cms`, with the separate Cloudflare Pages hostname gateway at `https://cms.mdftungphat.com`; its D1 and R2 bindings are independent of the static website Worker.
+- Cloudflare Pages project `tungphat-light-cms-production` serves the CMS gateway, not the public static website.
+- GitHub Actions CI validates pull requests and pushes to `main`; it does not deploy the public site. The verified production deployment command is `npm run deploy:site`.
 
-## Commands
+## Release commands
 
-`npm run verify` is the mandatory pre-deploy gate. `npm run deploy:site` verifies and deploys the linked Vercel project to production. `npm run deploy:cms` verifies Payload, performs an OpenNext Worker deploy, then deploys the Pages hostname gateway. Neither command migrates D1, synchronizes suppliers, or deletes R2 objects.
+- Run `npm run verify` before release. The production command also runs this gate before deploying.
+- Deploy the public static website with `npm run deploy:site`. Wrangler records the checked out Git SHA in the Worker Version message.
+- Use `npm run deploy:site:staging` for the isolated static release Worker. Confirm its `X-Robots-Tag: noindex, nofollow` response before approving a production release.
+- Deploy Payload only for a separately approved CMS release with `npm --prefix payload-cms run deploy:verified`. A static website release does not require a CMS deployment.
 
-Normal website production is also deployed by Vercel Git Integration from `main`. Do not push `main` until the intended commit passes verification.
+Neither the static website deploy nor its staging deploy runs supplier synchronization, D1 migrations, CMS deployment, or R2 cleanup.
 
-After every deploy verify `https://mdftungphat.com`, `https://www.mdftungphat.com`, `https://cms.mdftungphat.com`, `https://cms.mdftungphat.com/api/health`, representative catalogue/detail routes, forms/API behavior, and media responses.
+## Verification
 
-Cloudflare Worker secrets are `IP_HASH_SALT`, `PAYLOAD_SECRET`, `PREVIEW_SECRET`, and `TURNSTILE_SECRET_KEY`. Store them only with Cloudflare secret management. Vercel variable names are documented in `.env.example`.
+After a public release, verify live requests at `https://gotungphat.com`, including the changed routes, sitemap, robots directives, canonicals, metadata, static pagination, catalogue media, and redirects from the legacy hosts. Confirm the active `tungphat-static-assets` deployment/version and its 100% traffic allocation in Wrangler deployment history.
+
+Never print or commit `.env*`, `.dev.vars*`, Cloudflare credentials, or secret values. Use Cloudflare secret management for Worker secrets. Do not alter the CMS D1 or R2 bindings during a static site release.

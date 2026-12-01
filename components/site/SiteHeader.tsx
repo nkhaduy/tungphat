@@ -74,10 +74,10 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
   }, []);
 
   const handleDropdownKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && openDropdown) {
       setOpenDropdown(null);
       event.preventDefault();
-      navigationRef.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+      dropdownTriggerRef.current?.focus();
     } else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && openDropdown) {
       const links = navigationRef.current?.querySelectorAll<HTMLElement>(`#site-navigation-menu-sanpham a`);
       if (!links?.length) return;
@@ -94,18 +94,6 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
     window.addEventListener("scroll", updateScrolled, { passive: true });
     return () => window.removeEventListener("scroll", updateScrolled);
   }, []);
-
-  useEffect(() => {
-    if (!openDropdown) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      setOpenDropdown(null);
-      requestAnimationFrame(() => dropdownTriggerRef.current?.focus());
-    };
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [openDropdown]);
 
   useEffect(() => {
     const closeOnOutsideClick = (event: MouseEvent) => {

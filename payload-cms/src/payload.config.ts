@@ -48,7 +48,7 @@ const cloudflare = isCLI || !isProduction || isNextBuild
   ? await getCloudflareContextFromWrangler(isNextBuild ? { persist: false } : undefined)
   : await getCloudflareContext({ async: true })
 const serverURL = process.env.PAYLOAD_PUBLIC_SERVER_URL ?? 'http://127.0.0.1:3000'
-const siteURL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mdftungphat.com'
+const siteURL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://gotungphat.com'
 
 export default buildConfig({
   admin: {
@@ -62,8 +62,8 @@ export default buildConfig({
       titleSuffix: ' · Tùng Phát CMS',
       description: 'Quản trị nội dung Tùng Phát',
       icons: [
-        { rel: 'icon', url: 'https://mdftungphat.com/favicon.ico' },
-        { rel: 'apple-touch-icon', url: 'https://mdftungphat.com/apple-icon.png' },
+        { rel: 'icon', url: new URL('/favicon.ico', siteURL).toString() },
+        { rel: 'apple-touch-icon', url: new URL('/apple-icon.png', siteURL).toString() },
       ],
     },
     components: {

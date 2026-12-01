@@ -77,7 +77,7 @@ test("floating Zalo hiện trong public product page ngoài homepage", async ({
   await expect(contact).toHaveAttribute("href", /zalo/iu);
 });
 
-test("floating Zalo nhường chỗ cho CTA chính khi CTA đang hiện trên mobile", async ({
+test("floating Zalo remains visible and moves clear of the detail CTA on mobile", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -86,5 +86,119 @@ test("floating Zalo nhường chỗ cho CTA chính khi CTA đang hiện trên mo
   const primaryContact = page.locator("#noi-dung-chinh a[href*='zalo']");
   const floatingContact = page.locator(".floating-zalo");
   await expect(primaryContact).toBeInViewport();
-  await expect(floatingContact).toHaveAttribute("aria-hidden", "true");
+  await expect(floatingContact).toBeVisible();
+  const overlapsPrimaryContact = await floatingContact.evaluate((floating) => {
+    const primary = document.querySelector("#noi-dung-chinh a[href*='zalo']");
+    if (!primary) return false;
+    const floatingRect = floating.getBoundingClientRect();
+    const primaryRect = primary.getBoundingClientRect();
+    return floatingRect.left < primaryRect.right
+      && floatingRect.right > primaryRect.left
+      && floatingRect.top < primaryRect.bottom
+      && floatingRect.bottom > primaryRect.top;
+  });
+  expect(overlapsPrimaryContact).toBe(false);
+});
+
+test("floating Zalo stays available near the footer without covering footer links", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/catalogue/thanh-thuy/melamine/0330/");
+  await page.locator("footer").scrollIntoViewIfNeeded();
+
+  const floatingContact = page.locator(".floating-zalo");
+  await expect(floatingContact).toBeVisible();
+  const overlapsFooterLink = await floatingContact.evaluate((floating) => {
+    const floatingRect = floating.getBoundingClientRect();
+    return Array.from(document.querySelectorAll("footer a, footer button")).some((target) => {
+      const targetRect = target.getBoundingClientRect();
+      const visible = targetRect.width > 0 && targetRect.height > 0
+        && targetRect.bottom > 0 && targetRect.top < window.innerHeight;
+      return visible
+        && floatingRect.left < targetRect.right
+        && floatingRect.right > targetRect.left
+        && floatingRect.top < targetRect.bottom
+        && floatingRect.bottom > targetRect.top;
+    });
+  });
+  expect(overlapsFooterLink).toBe(false);
+});
+
+test("detail layout keeps the floating contact clear at every required viewport", async ({
+  page,
+}) => {
+  await page.goto("/catalogue/thanh-thuy/melamine/0330/");
+  for (const width of [360, 390, 768, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(documentWidth, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(width);
+
+    const floatingContact = page.locator(".floating-zalo");
+    await expect(floatingContact, `floating contact at ${width}px`).toBeVisible();
+    const overlapsPrimaryContact = async () => floatingContact.evaluate((floating) => {
+      const primary = document.querySelector("#noi-dung-chinh a[href*='zalo']");
+      if (!primary) return false;
+      const floatingRect = floating.getBoundingClientRect();
+      const primaryRect = primary.getBoundingClientRect();
+      return floatingRect.left < primaryRect.right
+        && floatingRect.right > primaryRect.left
+        && floatingRect.top < primaryRect.bottom
+        && floatingRect.bottom > primaryRect.top;
+    });
+    await expect.poll(overlapsPrimaryContact, {
+      message: `floating contact overlaps detail CTA at ${width}px`,
+    }).toBe(false);
+  }
+});
+
+test("all supplier detail templates retain complete names, logos and useful fields", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const samples = [
+    { route: "/catalogue/thanh-thuy/melamine/0029/", logo: "Logo Thanh Thuỳ" },
+    { route: "/catalogue/ba-thanh/melamine/bt04/", logo: "Logo Ba Thanh" },
+    { route: "/catalogue/an-cuong/melamine/mfc-ms-01012-t/", logo: "Logo An Cường" },
+    { route: "/catalogue/an-cuong/laminate/lf-dh019-srm/", logo: "Logo An Cường" },
+  ];
+
+  for (const sample of samples) {
+    await page.goto(sample.route);
+    const heading = page.getByRole("heading", { level: 1 });
+    await expect(heading).toBeVisible();
+    await expect(heading).not.toContainText("…");
+    await expect(page.getByRole("img", { name: sample.logo })).toBeVisible();
+    await expect(page.locator("#noi-dung-chinh").getByRole("link", { name: "Liên hệ Zalo" })).toBeVisible();
+    await expect(page.getByText("Nguồn catalogue")).toHaveCount(0);
+    await expect(page.getByText(/Chưa công bố|null|undefined/iu)).toHaveCount(0);
+    const textOverflow = await heading.evaluate((element) => getComputedStyle(element).textOverflow);
+    expect(textOverflow).not.toBe("ellipsis");
+  }
+});
+
+test("floating Zalo is present across public route families and respects reduced motion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const route of [
+    "/",
+    "/catalogue/",
+    "/catalogue/an-cuong/",
+    "/catalogue/thanh-thuy/",
+    "/catalogue/ba-thanh/",
+    "/catalogue/page/2/",
+    "/gia-cong-cnc/",
+    "/bai-viet/chuan-bi-file-cnc/",
+    "/lien-he/",
+  ]) {
+    await page.goto(route);
+    const floatingContact = page.locator(".floating-zalo");
+    await expect(floatingContact, `floating contact on ${route}`).toBeVisible();
+    await expect(floatingContact).toHaveAttribute("href", "https://zalo.me/0909259160");
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".floating-zalo")).toHaveCSS("animation-name", "none");
 });

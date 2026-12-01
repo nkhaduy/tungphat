@@ -307,6 +307,8 @@ textarea:focus-visible {
 }
 
 .floating-zalo {
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom) + var(--floating-zalo-lift, 0px));
   box-shadow: 0 5px 16px rgba(7, 59, 40, 0.17);
   transition:
     transform 180ms var(--ease-out),
@@ -322,9 +324,9 @@ textarea:focus-visible {
   transition-delay: 800ms;
 }
 
-.floating-zalo[data-footer-visible="true"],
-.floating-zalo[data-contact-visible="true"] {
-  display: none;
+.floating-zalo[data-unavailable="true"] {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .floating-zalo:focus-visible .floating-zalo-tooltip {
@@ -335,6 +337,13 @@ textarea:focus-visible {
   .floating-zalo:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(7, 59, 40, 0.2);
+  }
+}
+
+@media (max-width: 767px) {
+  .floating-zalo {
+    right: 16px;
+    bottom: calc(5.25rem + env(safe-area-inset-bottom) + var(--floating-zalo-lift, 0px));
   }
 }
 
