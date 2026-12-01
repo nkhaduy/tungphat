@@ -40,7 +40,7 @@ export const productEditorial: Record<string, MaterialEditorial> = {
   },
   "mdf-chong-am": {
     intro: productIntros["mdf-chong-am" as keyof typeof productIntros],
-    structure: "Ván vẫn có kết cấu từ sợi gỗ và chất kết dính; một số dòng có màu xanh để dễ nhận biết. Các ký hiệu LMR, MMR và HMR cần được đối chiếu theo từng hãng. Màu xanh không thay thế thông tin kỹ thuật, và chống ẩm không có nghĩa là chịu được ngâm nước.",
+    structure: "Ván vẫn có kết cấu từ sợi gỗ và chất kết dính; chống ẩm không đồng nghĩa với chịu được ngâm nước. Các ký hiệu LMR, MMR và HMR cần được đối chiếu theo từng hãng.",
     applications: ["Tủ bếp và tủ lưu trữ ở vị trí phù hợp","Cánh tủ, vách và chi tiết nội thất phủ trang trí","Chi tiết cắt hoặc gia công CNC theo bản vẽ"],
     selection: "Nên phân biệt khu vực khô với vị trí gần chậu rửa hoặc nơi có nguy cơ rò nước. Cạnh cắt, lỗ khoan và mối nối cần được hoàn thiện cẩn thận; những chỗ thường xuyên tiếp xúc với nước cần được xem xét riêng.",
     options: "Khi liên hệ, hãy gửi vị trí sử dụng, loại ván hoặc nhãn tấm nếu đã chọn, cùng mã màu và số lượng. Tùng Phát sẽ kiểm tra dòng hàng và trao đổi phần gia công theo yêu cầu.",
@@ -48,7 +48,7 @@ export const productEditorial: Record<string, MaterialEditorial> = {
   },
   "van-okal": {
     intro: productIntros["van-okal" as keyof typeof productIntros],
-    structure: "Ở cạnh tấm Okal có thể thấy các hạt dăm gỗ; đây là điểm khác với bề mặt sợi nhỏ của MDF. Ván có thể để mộc hoặc được hoàn thiện bằng lớp phủ phù hợp. MFC là ván dăm phủ Melamine, còn MDF phủ Melamine là một sản phẩm khác.",
+    structure: "Ở cạnh tấm Okal có thể thấy các hạt dăm gỗ; đây là điểm khác với bề mặt sợi nhỏ của MDF. Ván có thể để mộc hoặc được hoàn thiện bằng lớp phủ phù hợp.",
     applications: ["Thùng tủ, bàn và kệ nội thất","Chi tiết dạng tấm cần phủ màu hoặc vân gỗ","Đồ nội thất có yêu cầu dán cạnh đồng bộ"],
     selection: "Nên chọn theo môi trường sử dụng, tải trọng và cách liên kết của từng chi tiết. Cạnh sau khi cắt cần được dán hoặc xử lý phù hợp. Nếu chọn MFC, hãy xem mẫu màu thực tế và xác nhận số mặt phủ trước khi đặt.",
     options: "Bạn có thể gửi kích thước, số lượng và mã màu mong muốn. Nếu cần cắt ván hoặc dán cạnh, hãy ghi rõ các cạnh cần hoàn thiện để Tùng Phát kiểm tra và báo giá.",
