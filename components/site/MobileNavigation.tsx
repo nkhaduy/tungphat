@@ -97,7 +97,7 @@ export function MobileNavigation({ open, items, lang, languageLabel, onClose, on
               prefetch={item.prefetch}
               aria-current={item.active ? "page" : undefined}
               onClick={() => onClose(false)}
-              className={`flex min-h-14 items-center justify-between px-1 text-base font-bold ${item.active ? "text-wood-600" : "text-forest-950"}`}
+              className={`flex min-h-14 items-center justify-between px-1 text-base font-semibold ${item.active ? "text-wood-600" : "text-forest-950"}`}
             >
               {item.label}
               {item.active ? <span className="text-xs font-extrabold uppercase tracking-[.14em] text-wood-600">Đang xem</span> : null}
@@ -111,7 +111,7 @@ export function MobileNavigation({ open, items, lang, languageLabel, onClose, on
                     prefetch={child.prefetch}
                     aria-current={child.active ? "page" : undefined}
                     onClick={() => onClose(false)}
-                    className={`flex min-h-11 items-center text-sm font-bold ${child.active ? "text-wood-600" : "text-slate-700"}`}
+                    className={`flex min-h-11 items-center text-sm font-medium ${child.active ? "text-wood-600" : "text-slate-700"}`}
                   >
                     {child.label}
                   </Link>

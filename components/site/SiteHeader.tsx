@@ -190,7 +190,7 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
                   prefetch={item.prefetch}
                   aria-current={item.active ? "page" : undefined}
                   onClick={() => setOpenDropdown(null)}
-                  className={`site-header-nav-link relative inline-flex min-h-11 items-center text-[13px] font-extrabold transition-colors ${item.active ? "site-header-nav-link--active after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:bg-wood-500" : "hover:text-wood-600"}`}
+                  className={`site-header-nav-link relative inline-flex min-h-11 items-center text-[13px] font-semibold transition-colors ${item.active ? "site-header-nav-link--active after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:bg-wood-500" : "hover:text-wood-600"}`}
                 >
                   {item.label}
                 </Link>
