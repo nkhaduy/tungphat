@@ -88,6 +88,33 @@ describe("static Worker analytics forwarding", () => {
   });
 });
 
+describe("static Worker HTTPS normalization", () => {
+  it("permanently upgrades HTTP while preserving the path and query string", async () => {
+    const assetsFetch = vi.fn();
+    const response = await worker.fetch(
+      new Request("http://gotungphat.com/catalogue/page/2/?q=oak&sort=price"),
+      { ASSETS: { fetch: assetsFetch } },
+    );
+
+    expect(response.status).toBe(308);
+    expect(response.headers.get("Location")).toBe(
+      "https://gotungphat.com/catalogue/page/2/?q=oak&sort=price",
+    );
+    expect(assetsFetch).not.toHaveBeenCalled();
+  });
+
+  it("does not redirect HTTPS requests", async () => {
+    const assetsFetch = vi.fn(async () => new Response("ok", { status: 200 }));
+    const response = await worker.fetch(
+      new Request("https://gotungphat.com/catalogue/"),
+      { ASSETS: { fetch: assetsFetch } },
+    );
+
+    expect(response.status).toBe(200);
+    expect(assetsFetch).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("static Worker proxy response headers", () => {
   it("keeps shared security headers and noindex on analytics/media proxy responses", async () => {
     const networkFetch = vi.fn(async () => new Response("ok", { status: 201 }));
