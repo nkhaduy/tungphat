@@ -20,7 +20,9 @@ const staticWorker = {
     const applyWorkerHeaders = (response) => {
       const headers = new Headers(response.headers);
       for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
-        if (!headers.has(name)) headers.set(name, value);
+        if (name === "Content-Security-Policy" || !headers.has(name)) {
+          headers.set(name, value);
+        }
       }
       if (incoming.protocol === "https:" && !headers.has("Strict-Transport-Security")) {
         headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");

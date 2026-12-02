@@ -122,8 +122,16 @@ describe("static Worker HTTPS normalization", () => {
 });
 
 describe("static Worker proxy response headers", () => {
-  it("allows the automatically injected Cloudflare Web Analytics beacon", async () => {
-    const assetsFetch = vi.fn(async () => new Response("<main>Trang kiểm thử</main>"));
+  it("replaces a stale asset CSP so the Web Analytics beacon is allowed", async () => {
+    const assetsFetch = vi.fn(
+      async () =>
+        new Response("<main>Trang kiểm thử</main>", {
+          headers: {
+            "Content-Security-Policy":
+              "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com",
+          },
+        }),
+    );
     const response = await worker.fetch(
       new Request("https://gotungphat.com/"),
       { ASSETS: { fetch: assetsFetch } },
