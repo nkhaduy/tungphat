@@ -8,4 +8,4 @@ The 2026-12-01 production baseline crawl covered every URL in the sitemap (2,724
 
 Search rankings, traffic gains and Google indexation are not claimed. Fourteen duplicate-content pairs remain review candidates only. Product-specific catalog content, 60 paginated heading hierarchy signals, image references not checked in the separate image audit, and other page-by-page editorial refinements remain in the follow-up queue.
 
-**Release is not complete until `npm run verify`, protected PR/CI release, deployment and live verification are recorded in [`release.md`](release.md).**
+**Release status: deployed and production-verified.** The final Worker source, version, 100% traffic allocation, rollback target, protected PR/CI record, live routes and redirects are in [`release.md`](release.md). This verifies the production experience, not a change in rankings or traffic; field Core Web Vitals, Search Console indexation and outcome measurement remain follow-up work.

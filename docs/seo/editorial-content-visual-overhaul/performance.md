@@ -17,11 +17,11 @@ Measured 2026-12-02 in Chromium with Playwright at 1440 × 900, one fresh browse
 | MDF article | 437.1 KiB / 31 | 392.1 KiB / 31 | 92 / 528 ms / 0.000 | 1 / 36 ms / 0.000 |
 | `/acrylic/` | 456.5 KiB / 35 | 377.5 KiB / 35 | 101 / 540 ms / 0.000 | 1 / 32 ms / 0.000 |
 
-Do not treat local and live timing values as a controlled performance comparison: the local server removes network and CDN latency and uses a different cache/compression path. The transfer figures are useful as a same-browser directional check, with cross-origin resources omitted. A post-release live run will use the same route, viewport and script; field LCP/CLS/INP and Google Search Console are not measured here. No ranking or user-outcome gain is inferred.
+Do not treat local and live timing values as a controlled performance comparison: the local server removes network and CDN latency and uses a different cache/compression path. The transfer figures are useful as a same-browser directional check, with cross-origin resources omitted. A post-release Lighthouse/performance run with the same route and viewport has not been recorded; field LCP/CLS/INP and Google Search Console are not measured here. No ranking or user-outcome gain is inferred.
 
 ## Lighthouse before/after protocol
 
-Lighthouse CLI 13.6.0 with Chrome for Testing 1228 was run once per route on 2026-12-02, using mobile emulation and categories Performance, Accessibility, Best Practices, SEO, and Agentic Browsing. The production values below are the current site before release; the local values are from the verified static export and do not share the production Worker/CDN/compression/cache path. Repeat the same command against production after release before drawing performance conclusions.
+Lighthouse CLI 13.6.0 with Chrome for Testing 1228 was run once per route on 2026-12-02, using mobile emulation and categories Performance, Accessibility, Best Practices, SEO, and Agentic Browsing. The production values below are the current site before release; the local values are from the verified static export and do not share the production Worker/CDN/compression/cache path. The production release has since been verified functionally and visually, but the same Lighthouse command has not been repeated against the new production version.
 
 | Route | Production before: Perf / A11y / Best / SEO | Production LCP / CLS / TBT / bytes | Local export: Perf / A11y / Best / SEO | Local LCP / CLS / TBT / bytes |
 | --- | --- | --- | --- | --- |
@@ -33,3 +33,5 @@ Lighthouse CLI 13.6.0 with Chrome for Testing 1228 was run once per route on 202
 | `/acrylic/` | 95 / 100 / 92 / 100 | 2.8 s / 0 / 10 ms / 459 KiB | 91 / 100 / 100 / 100 | 3.5 s / 0 / 0 ms / 363 KiB |
 
 The local run's LCP is 3.0–3.5 seconds and should not be read as a production regression or improvement because it uses a localhost server instead of the production edge path. Best Practices increased from 92 to 100 in the local run. Agentic Browsing is unverified in both runs: Chrome for Testing 1228 resolves to Chrome 149, below the [documented Chrome 150 minimum](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring). Do not interpret the category's emitted 67% and 100% values as scores or validated pass ratios. Re-run this category with a supported browser if that audit is needed. These single-run lab snapshots do not establish field CWV, INP, or SEO ranking outcomes.
+
+Production route, responsive-layout and image checks passed after deployment; details are in [QA results](qa-results.md#post-deployment-production-checks) and [`release.md`](release.md). This is not a post-release lab or field performance measurement. No improvement claim is made for Lighthouse scores, Core Web Vitals, or rankings.

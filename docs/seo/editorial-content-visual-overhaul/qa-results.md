@@ -24,7 +24,7 @@ Scores reflect source-backed general guides that avoid unsupported Tùng Phát s
 ## Internal test evidence
 
 - `npx vitest run tests/article-editorial.test.ts tests/live-seo-migration-baseline.test.ts --maxWorkers=2` — **PASS**, 2 test files and 9 tests.
-- `npm run verify` — **PASS** (2026-12-02): lint, typecheck, 798 app tests, 314 supplier tests, 28 CMS integration tests, CMS Worker dry-run, static export, media and JS budgets, sitemap/canonical/metadata/schema checks, catalogue quality, internal links, exact 2,724-URL sitemap parity, and `git diff --check`.
+- `npm run verify` — **PASS** (2026-12-02): lint, typecheck, 799 app tests, 314 supplier tests, 28 CMS integration tests, CMS Worker dry-run, static export, media and JS budgets, sitemap/canonical/metadata/schema checks, catalogue quality, internal links, exact 2,724-URL sitemap parity, and `git diff --check`.
 - Static output checks: 3,661 routes generated; 2,724 sitemap URLs; 3,650 SEO-audited HTML pages; 0 invalid canonicals, duplicate titles/descriptions, broken internal links, invalid schema, sitemap errors, or AI crawler blockers. Internal-link validation covered 3,652 HTML files and 298,644 links with 0 HTTP errors and 0 redirects.
 - `npm run test:e2e` — **PASS**, 117 scenarios (2026-12-02), including published article layout, article index, homepage CNC carousel, Acrylic diagram, CMS preview, catalogue pagination headings, all three CNC service pages and citations, and material-page references. Responsive checks span 320–1920px; the editorial screenshots cover 390/768/1024/1440px.
 - Axe checks on the article header/reading region, listing header/content, and CNC carousel reported **0 serious or critical violations**. Carousel control targets measured at least 48 × 48px. The run found no page or hydration errors and no horizontal overflow at tested widths.
@@ -33,7 +33,7 @@ Scores reflect source-backed general guides that avoid unsupported Tùng Phát s
 
 ## Web Quality and Lighthouse
 
-Lighthouse CLI 13.6.0 / Chrome for Testing 1228 ran against the verified static export using mobile emulation. Each route was measured once; these are lab snapshots rather than field Core Web Vitals. The matching pre-release production baseline is in `performance.md`; post-release production measurements remain pending.
+Lighthouse CLI 13.6.0 / Chrome for Testing 1228 ran against the verified static export using mobile emulation. Each route was measured once; these are lab snapshots rather than field Core Web Vitals. The matching pre-release production baseline is in `performance.md`; a post-release Lighthouse run on the same route/device setup has not been recorded.
 
 | Route | Performance | Accessibility | Best practices | SEO | Agentic browsing | LCP | CLS | Transferred page bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -44,7 +44,7 @@ Lighthouse CLI 13.6.0 / Chrome for Testing 1228 ran against the verified static 
 | MDF article | 92 | 100 | 100 | 100 | Not verified | 3.4 s | 0.000 | 396 KiB |
 | `/acrylic/` | 91 | 100 | 100 | 100 | Not verified | 3.5 s | 0.000 | 363 KiB |
 
-Local LCP is above Lighthouse's 2.5-second “good” threshold on these six lab runs. The local static server does not use the production Worker/CDN, compression, or cache path, so these LCP values cannot be compared directly with the live baseline. The post-deployment run on the same routes and Lighthouse setup is required to assess release impact. No field LCP, INP, CrUX, or Search Console result is claimed.
+Local LCP is above Lighthouse's 2.5-second “good” threshold on these six lab runs. The local static server does not use the production Worker/CDN, compression, or cache path, so these LCP values cannot be compared directly with the live baseline. A matching post-deployment Lighthouse run is still needed to assess lab performance impact. No field LCP, INP, CrUX, or Search Console result is claimed.
 
 The Agentic Browsing output is **not verified**: the run used Chrome for Testing 1228 (Chrome 149), while the [Lighthouse guidance requires Chrome 150 or later](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring). Its experimental category output is excluded from this QA result. The independent `llms.txt` rewrite is covered by a regression test, and image fetch priority is checked by E2E assertions.
 
@@ -60,4 +60,12 @@ The static web-quality analyzer reported **0 actionable issues** across the four
 | Article listing | captured | captured | captured | captured | Category navigation, cards, image credit, contact/header/footer |
 | Acrylic product page | captured | captured | captured | captured | Concept diagram proportions, caption and overflow |
 
-After screenshots are in `evidence/after/`. The full Playwright suite and local visual checks passed. Post-release production checks, GSC/indexation review, and field Core Web Vitals remain pending deployment.
+Local after screenshots are in `evidence/after/`; production captures are in `evidence/production/2026-12-02/`.
+
+## Post-deployment production checks
+
+The final deployed Worker and production verification evidence are detailed in [`release.md`](release.md), with route-level records in [`evidence/production/2026-12-02/live-audit-summary.json`](evidence/production/2026-12-02/live-audit-summary.json). The final run checked 11 production routes at desktop and mobile widths. All 22 checks returned HTTP 200; the browser reported 0 console errors, page errors, bad responses, broken/incomplete desktop images, broken mobile images, or overflow routes. Internal link validation checked 298,644 links with zero failures.
+
+Production routes included the homepage, article index, all three rewritten articles, Acrylic, catalogue search for 0029, catalogue page 61, the 0029 material-code page, and contact. Search returned two matching products and the detail page loaded. Canonical/robots/schema checks passed on sampled live pages; sitemap had 2,724 unique URLs and all three articles. HTTP to HTTPS redirects passed for static article routes and preserved paths/queries on the current and legacy domains. See the [release record](release.md) for the exact matrix and the resolved CSP precedence issue.
+
+The final screenshots compare production before and after at 1440×900 and 390×900. Visual review found clearer article typography and hierarchy, fuller buyer-intent explanations, topic-matched images and original diagrams, and a cleaner corporate editorial reading layout. No post-release Lighthouse, field Core Web Vitals, Search Console indexation, ranking, traffic, or lead-conversion result is claimed. The separate legacy image URL audit still has 3 persistent 500s, 2 404s, and 1,917 unchecked references; these are not failures in the newly integrated editorial imagery verified above.
