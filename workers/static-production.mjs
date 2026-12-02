@@ -10,6 +10,11 @@ const SECURITY_HEADERS = {
 const staticWorker = {
   async fetch(request, env) {
     const incoming = new URL(request.url);
+    if (incoming.protocol === "http:") {
+      incoming.protocol = "https:";
+      return Response.redirect(incoming.toString(), 308);
+    }
+
     const isReleaseStaging = env.RELEASE_STAGING === "true";
     const isAnalyticsEndpoint = incoming.pathname === "/api/analytics/track";
     const applyWorkerHeaders = (response) => {

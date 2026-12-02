@@ -1,11 +1,27 @@
-const leadEvents = new Set(["click_phone", "click_zalo", "click_email", "click_quote", "form_submit"]);
+type SessionEvent = { event_name: string; session_id: string };
 
-export function countLeadSessions(events: Array<{ event_name: string; session_id: string }>) {
-  return new Set(events.filter((event) => leadEvents.has(event.event_name)).map((event) => event.session_id)).size;
+const contactIntentEvents = new Set(["click_phone", "click_zalo", "click_email", "click_maps"]);
+const quoteIntentEvents = new Set(["click_quote"]);
+const formSubmissionEvents = new Set(["form_submit"]);
+
+function countSessionsWithEvents(events: SessionEvent[], eventNames: Set<string>) {
+  return new Set(events.filter((event) => eventNames.has(event.event_name)).map((event) => event.session_id)).size;
 }
 
-export function conversionRate(leadSessions: number, totalSessions: number) {
-  return totalSessions > 0 ? leadSessions / totalSessions : 0;
+export function countContactIntentSessions(events: SessionEvent[]) {
+  return countSessionsWithEvents(events, contactIntentEvents);
+}
+
+export function countQuoteIntentSessions(events: SessionEvent[]) {
+  return countSessionsWithEvents(events, quoteIntentEvents);
+}
+
+export function countFormSubmissionSessions(events: SessionEvent[]) {
+  return countSessionsWithEvents(events, formSubmissionEvents);
+}
+
+export function conversionRate(actionSessions: number, totalSessions: number) {
+  return totalSessions > 0 ? actionSessions / totalSessions : 0;
 }
 
 export function isAssistedConversion(contentViewedAt: number, contactAt: number) {

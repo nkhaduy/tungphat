@@ -50,7 +50,7 @@ export function MaterialLanding({ product, editorial }: { product: ContentEntry<
         publishedAt={product.sourcePath.startsWith("payload://") ? product.publishedAt : undefined}
       />
       <section data-analytics-content className="section-space bg-white"><div className="container-shell grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
-        <div><p data-answer-block className="mb-8 max-w-[72ch] text-lg leading-8 text-slate-700">{editorial.intro}</p>{product.featuredImage ? <div className="mb-10 max-w-[42rem]"><MaterialGallery key={product.slug} slug={product.slug} /><MaterialPhotoCredit slug={product.slug} /></div> : null}{acrylicBody.length === 2 ? <>
+        <div className="min-w-0"><p data-answer-block className="mb-8 max-w-[72ch] text-lg leading-8 text-slate-700">{editorial.intro}</p>{product.featuredImage ? <div className="mb-10 max-w-[42rem]"><MaterialGallery key={product.slug} slug={product.slug} /><MaterialPhotoCredit slug={product.slug} /></div> : null}{acrylicBody.length === 2 ? <>
           <MarkdownContent className="max-w-[72ch]">{acrylicBody[0]}</MarkdownContent>
           <figure className="my-10 max-w-[42rem]">
             {/* eslint-disable-next-line @next/next/no-img-element -- authored SVG diagram served directly by the static export */}

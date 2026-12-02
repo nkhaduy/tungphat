@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CatalogueMaterialCard } from "@/components/catalog/CatalogueMaterialCard";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -7,6 +6,7 @@ import { CATALOGUE_PAGE_SIZE, getCatalogueListingEntries } from "@/lib/catalog/l
 import { formatCatalogCardTaxonomy, formatCatalogCardTitle } from "@/lib/catalog/ui";
 import { createPageMetadata, ZALO_URL } from "@/lib/seo";
 import { buildSupplierZaloInquiryUrl } from "@/lib/catalog/inquiry";
+import { CataloguePagination } from "@/components/catalog/shared/CataloguePagination";
 
 const pageSize = CATALOGUE_PAGE_SIZE;
 const records = getCatalogueListingEntries();
@@ -33,9 +33,6 @@ export default async function CataloguePage({ params }: { params: Promise<{ page
       <p className="max-w-3xl text-slate-600">Danh sách lấy từ catalogue của các nhà cung cấp. Trang chi tiết từng mã hiển thị thông tin nguồn khi dữ liệu có sẵn.</p>
       <a href={buildSupplierZaloInquiryUrl(ZALO_URL, "Mã màu vật liệu")} target="_blank" rel="noopener noreferrer" className="min-h-11 shrink-0 font-semibold text-forest-900 underline underline-offset-4">Hỏi về mã màu qua Zalo</a>
     </div>
-    <nav aria-label="Các trang mã màu" className="mt-8 flex justify-between border-t border-slate-200 pt-4 text-sm font-bold">
-      {page > 2 ? <Link href={`/catalogue/page/${page - 1}/`}>Trang trước</Link> : <Link href="/catalogue/">Trang đầu</Link>}
-      {page < pageCount ? <Link href={`/catalogue/page/${page + 1}/`}>Trang tiếp</Link> : <span>Đã hết mã màu</span>}
-    </nav>
+    <CataloguePagination currentPage={page} pageCount={pageCount} />
   </PageContainer></main></SiteShell>;
 }

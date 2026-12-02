@@ -5,16 +5,20 @@ export const extraMaterialGuidance: Record<string, string> = {
 Tên HDF cho biết nhóm ván sợi mật độ cao, chưa cho biết tấm đã được hoàn thiện hay có thể dùng trực tiếp làm sàn. Một tấm nền và một sản phẩm sàn hoàn chỉnh có cấu tạo và yêu cầu sử dụng khác nhau. Hãy hỏi loại tấm, mặt hoàn thiện, môi trường sử dụng và tài liệu của đúng nhà sản xuất trước khi chọn.
 
 Với chi tiết có lỗ khoan hoặc cạnh để lộ, gửi bản vẽ và yêu cầu hoàn thiện để kiểm tra phương án gia công. Không suy ra khả năng chịu ẩm từ tên HDF.`,
-  "van-okal": `## Kiểm tra cạnh và vị trí liên kết
+  "van-okal": `## MFC là gì?
+
+MFC là ván dăm phủ bề mặt Melamine. Melamine là lớp trang trí trên mặt ván; phần cốt bên dưới vẫn là ván dăm. MDF phủ Melamine dùng cốt ván sợi, vì vậy hai tên này không chỉ cùng một loại cốt. Xem [bảng so sánh MDF phủ Melamine và MFC](/van-mdf/) hoặc [hướng dẫn chọn MFC](/van-mfc/) để đối chiếu thêm.
+
+## Kiểm tra cạnh và vị trí liên kết
 
 Nhìn cạnh cắt có thể thấy các hạt dăm, nhưng màu và hình thức cạnh không cho biết chính xác loại keo hay cấp chịu ẩm. Nếu dùng làm thùng tủ, hãy cho biết vị trí bản lề, vít và tải dự kiến để chọn loại ván, liên kết và khoảng đỡ phù hợp.
 
 Ván dăm mộc khác với [MFC](/van-mfc/) đã phủ Melamine. Khi hỏi màu, cần xác nhận có cần cả hai mặt phủ và chỉ cạnh đồng màu hay không.`,
-  "van-mfc": `## MFC khác MDF phủ Melamine ở đâu?
+  "van-mfc": `## MFC là gì?
 
-Cả hai có thể có mặt trang trí tương tự, nhưng MFC dùng ván dăm làm nền; MDF phủ Melamine dùng ván sợi. Vì vậy, mẫu màu riêng lẻ không đủ để xác nhận loại ván nền. Hãy xem nhãn tấm hoặc tài liệu của mã đang đặt.
+MFC là ván dăm phủ Melamine. Phần cốt là ván dăm; Melamine là lớp bề mặt trang trí. Khi chọn, hãy xác nhận mã bề mặt, loại cốt, số mặt phủ và cạnh cần hoàn thiện theo đúng sản phẩm.
 
-Khi làm nhiều cánh liền nhau, kiểm tra chiều vân và đối chiếu chỉ cạnh với mẫu thật. Khi làm kệ, xác định nhịp, tải và điểm đỡ trước khi chốt độ dày. Cạnh cắt và lỗ khoan cần được tính đến khi dùng ở khu vực có hơi ẩm.`,
+Khi hỏi hàng, gửi mã bề mặt, kích thước, độ dày và số lượng. Với nhiều cánh liền nhau, ghi thêm chiều vân và cạnh cần dán; với kệ, nêu nhịp và tải dự kiến để trao đổi cách đỡ. Xem [bảng so sánh MFC với MDF phủ Melamine](/van-mdf/) và [bảng mã Melamine](/catalogue/?group=melamine).`,
   "plywood-phu-melamine": `## Chọn phần nền và phần mặt riêng
 
 Ván ép phủ Melamine có thể được chọn vì cần cả cạnh nhiều lớp lẫn mặt màu hoàn thiện. Trước khi đặt, hãy hỏi loại ván ép, mã màu, số mặt phủ và tình trạng cạnh. Nếu muốn để cạnh lộ, nên xem mẫu cạnh thực tế và thống nhất mức chấp nhận mối nối hoặc khe giữa các lớp.

@@ -43,7 +43,19 @@ Khi lau, ưu tiên khăn mềm sạch và làm theo hướng dẫn của dòng b
 
 MDF là ván sợi gỗ được tạo thành bằng cách kết hợp sợi gỗ với chất kết dính rồi ép thành tấm. Mặt ván tương đối phẳng, có thể được hoàn thiện bằng sơn hoặc lớp phủ phù hợp. [HDF](/van-hdf/) cũng thuộc nhóm ván sợi nhưng là nhóm sản phẩm khác; tên gọi không thay thế tài liệu kỹ thuật của từng tấm.
 
-Ván MDF mộc, MDF phủ Melamine và MDF chống ẩm mô tả các đặc điểm khác nhau: một bên là tình trạng bề mặt, một bên là loại ván nền. Vì thế, khi hỏi hàng cần nêu cả ván nền lẫn mặt hoàn thiện. MDF phủ Melamine dùng cốt ván sợi, còn [MFC](/van-mfc/) là ván dăm phủ Melamine; hai tấm có thể trông giống nhau ở mặt ngoài, nên cần xem nhãn và cạnh cắt để xác nhận cốt.
+Ván MDF mộc, MDF phủ Melamine và MDF chống ẩm mô tả các đặc điểm khác nhau: một bên là tình trạng bề mặt, một bên là loại ván nền. Khi hỏi hàng, cần nêu cả ván nền lẫn mặt hoàn thiện.
+
+## MDF phủ Melamine và MFC khác nhau ở điểm nào?
+
+Khác biệt chính nằm ở cốt ván: MDF phủ Melamine dùng cốt ván sợi, còn MFC dùng cốt ván dăm. Cả hai đều có thể dùng Melamine làm bề mặt trang trí; lớp phủ giống nhau không làm cốt ván trở thành cùng một loại.
+
+| Tiêu chí | MDF phủ Melamine | MFC |
+| --- | --- | --- |
+| Cốt ván | Ván sợi MDF | Ván dăm |
+| Bề mặt | Melamine | Melamine |
+| Cần xác nhận | Nhãn hoặc tài liệu đúng sản phẩm | Nhãn hoặc tài liệu đúng sản phẩm |
+
+Màu hoặc mã bề mặt không đủ để xác định cốt. Khi kiểm tra tấm, xem nhãn sản phẩm; cạnh cắt có thể giúp nhận biết cấu tạo nhưng không thay thế tài liệu của đúng mã. Xem thêm [ván dăm phủ Melamine](/van-okal/) và [hướng dẫn chọn MFC](/van-mfc/).
 
 ## Ứng dụng thường gặp
 
@@ -99,9 +111,13 @@ Với mặt bàn hoặc quầy, hãy mô tả vị trí sử dụng và cách ho
 Cạnh tấm giúp quan sát các lớp gỗ và mối nối, nhưng một ảnh cạnh không xác nhận được loại keo hay cấp sử dụng. Khi cạnh sẽ để lộ, nên xem mẫu và thống nhất mức chấp nhận khe, mối nối và mặt nhìn thấy trước khi cắt.
 
 Plywood dùng trong nhà, chịu ẩm hay dùng ngoài trời cần được chọn theo phân loại và hướng dẫn của đúng nhà sản xuất. Cấu tạo nhiều lớp không tự chứng minh tấm phù hợp để ngâm nước hoặc dùng làm kết cấu chịu lực. [APA giới thiệu cấu tạo plywood](https://www.apawood.org/engineered-wood-products/plywood-osb/plywood/); cấp và chứng nhận của sản phẩm cụ thể phải kiểm tra riêng.`,
-  "mdf-chong-am": `## Chọn theo điểm có thể bị ướt
+  "mdf-chong-am": `## Lõi xanh có đủ để xác định MDF thuộc loại chống ẩm nào không?
+
+Không. Màu xanh có thể là dấu hiệu nhận biết ở một số dòng, nhưng không xác định cấp chống ẩm hoặc chỉ tiêu phát thải. Hãy đối chiếu nhãn và tài liệu kỹ thuật của đúng nhà sản xuất, dòng hàng và yêu cầu công trình.
+
+## Chọn theo điểm có thể bị ướt
 
 Hơi ẩm trong phòng và nước rò trực tiếp ở khoang chậu rửa là hai tình huống khác nhau. Hãy xem phần đáy tủ, lỗ khoan, mép cắt và đường ống trước khi chọn cách hoàn thiện. Nếu có thể bị đọng nước lâu, cần xem lại vật liệu và kết cấu của cả chi tiết.
 
-Màu lõi không xác nhận cấp chịu ẩm hoặc phát thải. Hỏi nhãn và tài liệu kỹ thuật theo nhà sản xuất, dòng hàng và yêu cầu công trình; xem [so sánh MDF thường và chống ẩm](/bai-viet/mdf-thuong-va-chong-am/) để lựa chọn theo vị trí.`,
+Xem [so sánh MDF thường và chống ẩm](/bai-viet/mdf-thuong-va-chong-am/) để lựa chọn theo vị trí.`,
 };
