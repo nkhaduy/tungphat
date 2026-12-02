@@ -35,16 +35,18 @@ Lighthouse CLI 13.6.0 / Chrome for Testing 1228 ran against the verified static 
 
 | Route | Performance | Accessibility | Best practices | SEO | Agentic browsing | LCP | CLS | Transferred page bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `/` | 92 | 100 | 100 | 100 | 100 | 3.4 s | 0.000 | 987 KiB |
-| `/bai-viet/` | 94 | 100 | 100 | 100 | 100 | 3.0 s | 0.000 | 876 KiB |
-| CNC article | 91 | 100 | 100 | 100 | 100 | 3.5 s | 0.000 | 405 KiB |
-| Gỗ ghép article | 91 | 100 | 100 | 100 | 100 | 3.5 s | 0.000 | 423 KiB |
-| MDF article | 92 | 100 | 100 | 100 | 100 | 3.4 s | 0.000 | 396 KiB |
-| `/acrylic/` | 91 | 100 | 100 | 100 | 100 | 3.5 s | 0.000 | 363 KiB |
+| `/` | 92 | 100 | 100 | 100 | Not verified | 3.4 s | 0.000 | 987 KiB |
+| `/bai-viet/` | 94 | 100 | 100 | 100 | Not verified | 3.0 s | 0.000 | 876 KiB |
+| CNC article | 91 | 100 | 100 | 100 | Not verified | 3.5 s | 0.000 | 405 KiB |
+| Gỗ ghép article | 91 | 100 | 100 | 100 | Not verified | 3.5 s | 0.000 | 423 KiB |
+| MDF article | 92 | 100 | 100 | 100 | Not verified | 3.4 s | 0.000 | 396 KiB |
+| `/acrylic/` | 91 | 100 | 100 | 100 | Not verified | 3.5 s | 0.000 | 363 KiB |
 
 Local LCP is above Lighthouse's 2.5-second “good” threshold on these six lab runs. The local static server does not use the production Worker/CDN, compression, or cache path, so these LCP values cannot be compared directly with the live baseline. The post-deployment run on the same routes and Lighthouse setup is required to assess release impact. No field LCP, INP, CrUX, or Search Console result is claimed.
 
-The static web-quality analyzer reported **0 actionable issues** across the four article pages, homepage, and Acrylic page. Its 120 warnings were matches for the standard `http://www.w3.org/2000/svg` namespace in inline SVG, confirmed not to be HTTP resources. Lighthouse's previously missing `llms.txt` link signal now passes after the file was rewritten with canonical Markdown links. The hero image discovery audit also passes for image-led routes after adding explicit high fetch priority.
+The Agentic Browsing output is **not verified**: the run used Chrome for Testing 1228 (Chrome 149), while the [Lighthouse guidance requires Chrome 150 or later](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring). Its experimental category output is excluded from this QA result. The independent `llms.txt` rewrite is covered by a regression test, and image fetch priority is checked by E2E assertions.
+
+The static web-quality analyzer reported **0 actionable issues** across the four article pages, homepage, and Acrylic page. Its 120 warnings were matches for the standard `http://www.w3.org/2000/svg` namespace in inline SVG, confirmed not to be HTTP resources.
 
 ## Visual test matrix
 
