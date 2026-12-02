@@ -94,6 +94,7 @@ describe("static Worker HTTPS normalization", () => {
     ["product route without trailing slash", "http://gotungphat.com/san-pham", "https://gotungphat.com/san-pham"],
     ["product route with trailing slash", "http://gotungphat.com/san-pham/", "https://gotungphat.com/san-pham/"],
     ["catalogue hub", "http://gotungphat.com/catalogue/", "https://gotungphat.com/catalogue/"],
+    ["encoded catalogue path", "http://gotungphat.com/catalogue/%E1%BA%A3%2Fsample/", "https://gotungphat.com/catalogue/%E1%BA%A3%2Fsample/"],
     [
       "paginated catalogue and encoded query",
       "http://gotungphat.com/catalogue/page/2/?q=oak&sort=price&phrase=a%2Fb",
