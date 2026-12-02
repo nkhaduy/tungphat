@@ -88,6 +88,39 @@ describe("static Worker analytics forwarding", () => {
   });
 });
 
+describe("static Worker HTTPS normalization", () => {
+  it.each([
+    ["homepage", "http://gotungphat.com/", "https://gotungphat.com/"],
+    ["product route without trailing slash", "http://gotungphat.com/san-pham", "https://gotungphat.com/san-pham"],
+    ["product route with trailing slash", "http://gotungphat.com/san-pham/", "https://gotungphat.com/san-pham/"],
+    ["catalogue hub", "http://gotungphat.com/catalogue/", "https://gotungphat.com/catalogue/"],
+    ["encoded catalogue path", "http://gotungphat.com/catalogue/%E1%BA%A3%2Fsample/", "https://gotungphat.com/catalogue/%E1%BA%A3%2Fsample/"],
+    [
+      "paginated catalogue and encoded query",
+      "http://gotungphat.com/catalogue/page/2/?q=oak&sort=price&phrase=a%2Fb",
+      "https://gotungphat.com/catalogue/page/2/?q=oak&sort=price&phrase=a%2Fb",
+    ],
+  ])("permanently upgrades the HTTP %s URL without changing its destination", async (_label, source, destination) => {
+    const assetsFetch = vi.fn();
+    const response = await worker.fetch(new Request(source), { ASSETS: { fetch: assetsFetch } });
+
+    expect(response.status).toBe(308);
+    expect(response.headers.get("Location")).toBe(destination);
+    expect(assetsFetch).not.toHaveBeenCalled();
+  });
+
+  it("does not redirect HTTPS requests", async () => {
+    const assetsFetch = vi.fn(async () => new Response("ok", { status: 200 }));
+    const response = await worker.fetch(
+      new Request("https://gotungphat.com/catalogue/"),
+      { ASSETS: { fetch: assetsFetch } },
+    );
+
+    expect(response.status).toBe(200);
+    expect(assetsFetch).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("static Worker proxy response headers", () => {
   it("keeps shared security headers and noindex on analytics/media proxy responses", async () => {
     const networkFetch = vi.fn(async () => new Response("ok", { status: 201 }));

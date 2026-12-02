@@ -3,7 +3,7 @@ import { attributionFromUrl, attributionParameters } from "@/lib/analytics/attri
 import { normalizeCtaLocation, sanitizePath, sanitizeText, shouldTrackLocation } from "@/lib/analytics/sanitize";
 import { generateAnonymousId, SESSION_TIMEOUT_MS } from "@/lib/analytics/session";
 import { analyticsEventNames } from "@/lib/analytics/types";
-import { conversionRate, countLeadSessions, isAssistedConversion, recordMilestone, vietnamDayBounds } from "@/lib/analytics/metrics";
+import { conversionRate, countContactIntentSessions, countFormSubmissionSessions, countQuoteIntentSessions, isAssistedConversion, recordMilestone, vietnamDayBounds } from "@/lib/analytics/metrics";
 import { analyticsEndpoint, sendGa4Event } from "@/lib/analytics/client";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -92,16 +92,19 @@ describe("sanitization and exclusions", () => {
   });
 });
 
-describe("business metric definitions", () => {
-  it("deduplicates lead sessions and avoids division by zero", () => {
+describe("analytics funnel metric definitions", () => {
+  it("keeps contact intent, quote intent, and form submissions in separate stages", () => {
     const events = [
       { event_name: "click_zalo", session_id: "a" },
       { event_name: "click_phone", session_id: "a" },
+      { event_name: "click_quote", session_id: "b" },
       { event_name: "page_view", session_id: "b" },
       { event_name: "form_submit", session_id: "c" },
     ];
-    expect(countLeadSessions(events)).toBe(2);
-    expect(conversionRate(2, 4)).toBe(0.5);
+    expect(countContactIntentSessions(events)).toBe(1);
+    expect(countQuoteIntentSessions(events)).toBe(1);
+    expect(countFormSubmissionSessions(events)).toBe(1);
+    expect(conversionRate(countContactIntentSessions(events), 4)).toBe(0.25);
     expect(conversionRate(0, 0)).toBe(0);
   });
 
