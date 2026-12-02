@@ -122,6 +122,21 @@ describe("static Worker HTTPS normalization", () => {
 });
 
 describe("static Worker proxy response headers", () => {
+  it("allows the automatically injected Cloudflare Web Analytics beacon", async () => {
+    const assetsFetch = vi.fn(async () => new Response("<main>Trang kiểm thử</main>"));
+    const response = await worker.fetch(
+      new Request("https://gotungphat.com/"),
+      { ASSETS: { fetch: assetsFetch } },
+    );
+    const contentSecurityPolicy = response.headers.get("Content-Security-Policy") ?? "";
+    const scriptSource = contentSecurityPolicy
+      .split(";")
+      .map((directive) => directive.trim())
+      .find((directive) => directive.startsWith("script-src "));
+
+    expect(scriptSource?.split(/\s+/u)).toContain("https://static.cloudflareinsights.com");
+  });
+
   it("keeps shared security headers and noindex on analytics/media proxy responses", async () => {
     const networkFetch = vi.fn(async () => new Response("ok", { status: 201 }));
     vi.stubGlobal("fetch", networkFetch);
