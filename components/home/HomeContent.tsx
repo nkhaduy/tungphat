@@ -8,6 +8,8 @@ import { branchPathForLocationId } from "@/lib/branch-pages";
 import { buildCatalogueCodeSeo } from "@/lib/catalog/code-seo";
 import { getPublicColorCodes } from "@/lib/catalog/color-codes/public";
 import { getArticles } from "@/lib/content";
+import { applyArticleEditorial, getArticleFeaturedCaption } from "@/lib/editorial/article-editorial";
+import { EditorialImageCredit } from "@/components/editorial/EditorialImageCredit";
 import { locations } from "@/lib/locations";
 import { homeProductCards } from "@/lib/product-taxonomy";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/seo";
@@ -35,7 +37,7 @@ function featuredCodes(supplier: "thanh-thuy" | "ba-thanh", limit: number): Feat
 }
 
 export async function HomeContent() {
-  const articles = (await getArticles()).slice(0, 3);
+  const articles = (await getArticles()).map(applyArticleEditorial).slice(0, 3);
   return (
     <>
       <section id="vat-lieu" className="scroll-mt-24 border-b border-forest-900/10 bg-white py-16 lg:py-24">
@@ -90,7 +92,7 @@ export async function HomeContent() {
         </div>
       </section>
 
-      {articles.length ? <section className="border-b border-forest-900/10 bg-white py-16 lg:py-20"><div className="container-shell"><div className="flex flex-wrap items-end justify-between gap-4"><h2 className="font-display text-3xl font-extrabold tracking-[-.035em] text-forest-950">Bài viết nổi bật</h2><Link href="/bai-viet/" className="text-sm font-bold text-forest-950 underline underline-offset-4">Xem tất cả bài viết</Link></div><div className="mt-7 grid gap-5 md:grid-cols-3">{articles.map((article) => <article key={article.slug} className="rounded-xl border border-forest-900/10 bg-white"><Link href={`/bai-viet/${article.slug}/`} className="relative block aspect-[16/10]"><Image src={article.featuredImage} alt={article.featuredImageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" /></Link><div className="p-5"><p className="text-xs text-slate-500">{article.category}</p><h3 className="mt-2 text-lg font-bold leading-7 text-forest-950"><Link href={`/bai-viet/${article.slug}/`}>{article.title}</Link></h3></div></article>)}</div></div></section> : null}
+      {articles.length ? <section className="border-b border-forest-900/10 bg-white py-16 lg:py-20"><div className="container-shell"><div className="flex flex-wrap items-end justify-between gap-4"><h2 className="font-display text-3xl font-extrabold tracking-[-.035em] text-forest-950 sm:text-4xl">Bài viết nổi bật</h2><Link href="/bai-viet/" className="text-sm font-bold text-forest-950 underline underline-offset-4">Xem tất cả bài viết</Link></div><div className="mt-7 grid gap-5 md:grid-cols-3">{articles.map((article) => { const caption = getArticleFeaturedCaption(article.slug); return <article key={article.slug} className="rounded-xl border border-forest-900/10 bg-white"><Link href={`/bai-viet/${article.slug}/`} className="relative block aspect-[16/10]"><Image src={article.featuredImage} alt={article.featuredImageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" /></Link><div className="p-5"><p className="text-xs text-slate-500">{article.category}</p><h3 className="mt-2 text-lg font-bold leading-7 text-forest-950"><Link href={`/bai-viet/${article.slug}/`}>{article.title}</Link></h3>{caption ? <p className="editorial-card__credit">{caption.text} <EditorialImageCredit caption={caption} /></p> : null}</div></article>; })}</div></div></section> : null}
 
     </>
   );

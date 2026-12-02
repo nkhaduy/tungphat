@@ -1,0 +1,28 @@
+{
+  "sitemap_urls": 2724,
+  "discovered_off_sitemap_destinations": 473,
+  "total_urls_audited": 3197,
+  "classification_counts": {
+    "EDIT": 77,
+    "IMAGE REQUIRED": 6,
+    "REDESIGN": 1,
+    "REWRITE": 3,
+    "FACT CHECK REQUIRED": 3,
+    "KEEP": 3077,
+    "EXPAND": 16,
+    "MERGE CANDIDATE": 23
+  },
+  "near_duplicate_candidate_pairs": 14,
+  "candidate_endpoint_urls": 23,
+  "review_scope_counts": {
+    "Targeted asset and component review": 1,
+    "Targeted visual review": 1,
+    "Individual visual/editorial review": 1,
+    "Individual editorial review": 3,
+    "Template + crawl evidence": 94,
+    "Template + topic map": 16,
+    "Template + record inventory": 2585,
+    "Off-sitemap crawl + template review": 473,
+    "Template + duplicate heuristic": 23
+  }
+}

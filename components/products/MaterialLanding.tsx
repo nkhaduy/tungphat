@@ -51,9 +51,9 @@ export function MaterialLanding({ product, editorial }: { product: ContentEntry<
         <div><p data-answer-block className="mb-8 max-w-[72ch] text-lg leading-8 text-slate-700">{editorial.intro}</p>{product.featuredImage ? <div className="mb-10 max-w-[42rem]"><MaterialGallery key={product.slug} slug={product.slug} /><MaterialPhotoCredit slug={product.slug} /></div> : null}{acrylicBody.length === 2 ? <>
           <MarkdownContent className="max-w-[72ch]">{acrylicBody[0]}</MarkdownContent>
           <figure className="my-10 max-w-[42rem]">
-            {/* eslint-disable-next-line @next/next/no-img-element -- locally generated responsive WebP for static export */}
-            <img src="/images/editorial/acrylic-kitchen-ai-1200.webp" srcSet="/images/editorial/acrylic-kitchen-ai-640.webp 640w, /images/editorial/acrylic-kitchen-ai-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 42rem" width={1200} height={800} loading="lazy" decoding="async" alt="Minh họa AI cánh tủ bếp bóng phản chiếu ánh sáng và dấu tay" className="h-auto w-full rounded-lg" />
-            <figcaption className="mt-3 text-sm leading-6 text-slate-600">Hình minh họa do AI tạo để hình dung độ phản chiếu và dấu tay trên cánh tủ bóng; không phải ảnh sản phẩm hay công trình của Tùng Phát.</figcaption>
+            {/* eslint-disable-next-line @next/next/no-img-element -- authored SVG diagram served directly by the static export */}
+            <img src="/images/editorial/acrylic-panel-construction.svg" width={1200} height={640} loading="lazy" decoding="async" alt="Sơ đồ lớp bề mặt Acrylic gắn trên ván nền và phần cạnh cần hoàn thiện" className="h-auto w-full" />
+            <figcaption className="mt-3 text-sm leading-6 text-slate-600">Sơ đồ khái niệm của một cấu trúc tấm phủ Acrylic gắn trên ván nền; cấu tạo cụ thể thay đổi theo dòng sản phẩm.</figcaption>
           </figure>
           <MarkdownContent className="max-w-[72ch]">{acrylicBody[1]}</MarkdownContent>
         </> : <MarkdownContent className="max-w-[72ch]">{product.body}</MarkdownContent>}{publishedReading.length ? <nav aria-label="Tìm hiểu thêm" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">{publishedReading.map(([href, title]) => <Link key={href} href={href} className="text-sm font-bold text-forest-950 underline underline-offset-4">{title}</Link>)}</nav> : null}</div>
