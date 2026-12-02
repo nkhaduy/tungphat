@@ -134,7 +134,7 @@ describe("static Worker proxy response headers", () => {
       .map((directive) => directive.trim())
       .find((directive) => directive.startsWith("script-src "));
 
-    expect(scriptSource).toContain("https://static.cloudflareinsights.com/beacon.min.js");
+    expect(scriptSource?.split(/\s+/u)).toContain("https://static.cloudflareinsights.com");
   });
 
   it("keeps shared security headers and noindex on analytics/media proxy responses", async () => {
