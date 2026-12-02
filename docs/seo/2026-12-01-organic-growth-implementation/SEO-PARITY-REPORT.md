@@ -29,7 +29,7 @@ Before/after uses the same 2,724 production sitemap nodes and the same static an
 
 All 60 paginated catalogue routes are now at depth 17 or less. Pages 2 and 3 retain their existing destinations; pages 4–61 use the bounded first/last and nearby-page window. All 60 pages render the H1→range H2→card H3 outline. The change retains the `/catalogue/` load-more experience, page URLs, canonicals, indexability rules, and exact sitemap set.
 
-The full static link validator also reported 3,652 HTML documents, 298,642 internal anchors, 235,673 source/destination relationships, zero redirect targets, zero HTTP 4xx/5xx targets, and zero missing trailing slashes.
+The pre-release static link validator reported 3,652 HTML documents, 298,642 internal anchors, 235,673 source/destination relationships, zero redirect targets, zero HTTP 4xx/5xx targets, and zero missing trailing slashes. The final deployment gate later validated 298,644 internal links with zero failures; that production release evidence is recorded in `../editorial-content-visual-overhaul/release.md`.
 
 ## Indexability and metadata
 
@@ -51,6 +51,6 @@ The current `getPublicColorCodes()` source returns 2,910 material records, and t
 
 ## Redirect behavior and production boundary
 
-Local Worker tests cover current-apex HTTP `/`, `/san-pham`, `/san-pham/`, `/catalogue/`, an encoded catalogue path, and a paginated catalogue path with encoded query data. Each receives 308 to the same HTTPS host/path/query and avoids the asset fetch. HTTPS requests continue normally. The live current apex was separately probed and still returns HTTP 200 for `/`, `/san-pham/`, `/catalogue/`, and `/catalogue/page/2/`; no deployment occurred. The legacy host already redirects HTTP to its HTTPS hostname and then to the current host, so its existing routing was left intact.
+Local Worker tests cover current-apex HTTP `/`, `/san-pham`, `/san-pham/`, `/catalogue/`, an encoded catalogue path, and a paginated catalogue path with encoded query data. Each receives 308 to the same HTTPS host/path/query and avoids the asset fetch. After deployment, live checks confirmed HTTP-to-HTTPS normalization for static article routes and other sampled current-host routes, with path/query preservation. Legacy `mdftungphat.com` HTTP and HTTPS routes reach canonical HTTPS `gotungphat.com`. The final static Worker version, exact tested routes, production sitemap result, and browser evidence are in [`../editorial-content-visual-overhaul/release.md`](../editorial-content-visual-overhaul/release.md). The separate complete 32-request matrix across all host/path combinations remains a monitoring follow-up.
 
 See `evidence/final-validation-summary.json` and the selected public-page screenshots in `evidence/screenshots/`.

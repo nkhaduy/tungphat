@@ -10,6 +10,12 @@ The sampled An Cường page is dense and repeats commercial or explanatory prom
 
 The current Tùng Phát desktop article layout already had a restrained corporate identity, breadcrumb, date, reading column and related-content region. The overhaul retained that brand and improved content hierarchy, diagrams, attribution and mobile ordering. It does not reproduce An Cường's colors, logo or page composition.
 
+## Production comparison after release
+
+The comparison is now grounded in the deployed Tùng Phát pages and the dated baseline captures, rather than only in local previews. The live gỗ ghép guide gives construction and joining context, surface selection, use cases and limitations; the MDF article distinguishes substrate and moisture-resistant product scope; the CNC article walks through drawing preparation, CAM and common geometry errors. Across the sampled production captures, these pages have more explicit section hierarchy and custom explanatory visuals than the earlier Tùng Phát pages. The article template preserves Tùng Phát's corporate palette and gives the text a clear reading column on desktop and mobile.
+
+The sampled An Cường reference remains useful for its broader material and product ecosystem, supplier-specific ranges, and commercial contact paths. Tùng Phát's three articles do not replace that breadth or provide a supplier catalogue. They are focused, source-checked learning guides with clearer task-oriented explanations. In the one retained An Cường mobile baseline capture, a chat overlay obscures part of the visible article; that is a session-specific observation, not a claim about every visit. The evidence and screenshots are linked from [`before-after.md`](before-after.md).
+
 ## Topic coverage
 
 | Topic | Reference pages reviewed | Useful pattern | Application / caution |

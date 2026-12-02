@@ -1,14 +1,22 @@
 # Post-release Monitoring Plan
 
-Run this only after the scoped change is authorized and the deployed Worker/source revision is confirmed. Compare against the captured 2026-12-01 sitemap and the audit’s retained GSC, Lighthouse, media, and 30-query AI evidence. Do not promise immediate ranking or AI citation changes.
+The release-day production check was completed on 2026-12-02. The active Worker/source, 100% allocation, rollback target, route results, and redirect behavior are recorded in [`../editorial-content-visual-overhaul/release.md`](../editorial-content-visual-overhaul/release.md). Continue this plan for unmeasured outcomes; compare against the captured 2026-12-01 sitemap and retained GSC, Lighthouse, media, and 30-query AI evidence. Do not promise immediate ranking or AI citation changes.
 
 ## Release day / first 48 hours
 
+### Completed initial production check (2026-12-02)
+
+- Confirmed source SHA `21d90552d26268b9e13d3b7479cad3a5d28ae8ec`, Worker version `39e354cc-6b9b-4495-bec0-5686d89e60a2`, and 100% traffic allocation; pre-deployment rollback target is version `094096dd-6e2f-4be5-8a3e-f0d550c6b6cf`.
+- Checked 11 production routes on desktop and mobile, sitemap/robots/canonical/schema samples, catalogue search and pagination, contact links, media loading, and targeted current/legacy-domain HTTP-to-HTTPS redirects. No browser errors, bad responses, broken images, or overflow were found. The exact route evidence and 16 production screenshots are in `../editorial-content-visual-overhaul/evidence/production/2026-12-02/`.
+- Confirmed the reported static article HTTP-to-HTTPS blocker was fixed. The Cloudflare Insights CSP header precedence issue was also resolved before final acceptance.
+
+### Remaining early monitoring
+
 - Confirm deployed source SHA and Worker version.
-- Repeat the 32-request no-follow matrix across current, `www`, and legacy hosts; verify HTTP redirects, HTTPS destinations, meaningful path/query preservation, status, final canonical, and response body.
+- Run the full 32-request no-follow matrix across current, `www`, and legacy hosts; the initial targeted checks did not cover every host/path combination. Verify HTTP redirects, HTTPS destinations, meaningful path/query preservation, status, final canonical, and response body.
 - Confirm the live sitemap has the same 2,724 URL set and hash; spot-check all 60 catalogue pagination routes for status, canonical, robots, and H1→H2→H3.
 - Check `/van-mdf/`, `/van-okal/`, `/van-mfc/`, `/mdf-chong-am/`, `/catalogue/page/61/`, and `/acrylic/` on desktop and 390px mobile. Confirm the Acrylic page has no broken removed-image requests.
-- Check browser/network errors and the existing CSP/RUM behavior. Do not alter CSP unless the owner has selected the beacon state.
+- Continue observing browser/network errors and CSP/RUM behavior; the final release browser run was clean after the header-precedence fix.
 
 ## 30 days
 
