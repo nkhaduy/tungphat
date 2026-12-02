@@ -5,6 +5,7 @@ import { absolutePageUrl, absoluteUrl } from "@/lib/seo";
 import { resolveMediaUrl } from "@/lib/media";
 import materialDataset from "@/data/materials/materials.json";
 import cncPreflight from "@/data/cnc-preflight-checklist.json";
+import { applyArticleEditorial } from "@/lib/editorial/article-editorial";
 
 type KnowledgePage = {
   url: string;
@@ -52,7 +53,7 @@ export async function buildKnowledgeIndex() {
     updatedAt: entry.updatedAt,
     applications: entry.workItems,
   }));
-  const articles: KnowledgePage[] = articleEntries.map((entry) => ({
+  const articles: KnowledgePage[] = articleEntries.map(applyArticleEditorial).map((entry) => ({
     url: absolutePageUrl(`/bai-viet/${entry.slug}`),
     type: "Article",
     name: entry.title,

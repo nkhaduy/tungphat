@@ -3,6 +3,18 @@ import { resolveMediaUrl } from "@/lib/media";
 type EditorialImageVariant = "featured" | "thumbnail";
 
 const verifiedVariants: Record<string, Record<EditorialImageVariant, string>> = {
+  "cnc-router-woodcut.webp": {
+    featured: "/images/editorial/cnc-router-woodcut.webp",
+    thumbnail: "/images/editorial/cnc-router-woodcut-480.webp",
+  },
+  "edge-glued-panel.webp": {
+    featured: "/images/editorial/edge-glued-panel.webp",
+    thumbnail: "/images/editorial/edge-glued-panel-480.webp",
+  },
+  "mdf-sample.webp": {
+    featured: "/images/editorial/mdf-sample.webp",
+    thumbnail: "/images/editorial/mdf-sample-480.webp",
+  },
   "cnc-service.webp": {
     featured: "/images/editorial/cnc-service.webp",
     thumbnail: "/images/editorial/cnc-service-480.webp",

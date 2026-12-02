@@ -16,12 +16,13 @@ import { buildThanhThuySitemapEntries } from "@/lib/thanh-thuy-sitemap";
 import { getMaterialDataset } from "@/lib/materials";
 import { branchPathForLocationId } from "@/lib/branch-pages";
 import { locations } from "@/lib/locations";
+import { applyArticleEditorial } from "@/lib/editorial/article-editorial";
 
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const materialDataset = getMaterialDataset();
-  const articles = await getPublishedArticles();
+  const articles = (await getPublishedArticles()).map(applyArticleEditorial);
   const projects = await getPublishedProjects();
   const staticRouteRules = [
     { route: "/", include: true },

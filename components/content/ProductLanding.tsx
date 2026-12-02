@@ -17,6 +17,7 @@ import type { ProductFrontmatter } from "@/lib/content-schema";
 import { getLocalSeoCopy } from "@/lib/local-seo";
 import { absoluteMediaUrl, resolveMediaUrl } from "@/lib/media";
 import { getProductContent } from "@/lib/product-content-overrides";
+import { resolveMaterialEditorialReferences } from "@/lib/material-editorial-references";
 import { PHONE_DISPLAY, PHONE_HREF, SITE_URL, ZALO_URL, absolutePageUrl, breadcrumbSchema, schemaPageId, webPageSchema } from "@/lib/seo";
 
 const waveOneProductSlugs = new Set(["go-ghep", "go-ghep-cao-su", "go-ghep-tram", "van-mdf", "mdf-chong-am", "van-go-cong-nghiep"]);
@@ -31,6 +32,9 @@ export function ProductLanding({ product }: { product: ContentEntry<ProductFront
   const pageDescription = localCopy?.heroDescription ?? product.excerpt;
   const isGuide = product.status === "guide";
   const content = getProductContent(product.slug, { orderingSteps: product.orderingSteps, faq: product.faq });
+  const materialReferences = product.slug === "go-ghep"
+    ? resolveMaterialEditorialReferences(["wood-panel-dataholz", "wood-handbook"]).filter(({ url }) => !product.body.includes(`](${url})`))
+    : [];
   const entityId = isGuide ? undefined : schemaPageId(productPath, "product");
   const productSchema = isGuide
     ? null
@@ -117,7 +121,7 @@ export function ProductLanding({ product }: { product: ContentEntry<ProductFront
 
         <section className="section-space bg-white">
           <div className="container-shell grid gap-10 lg:grid-cols-[1fr_.42fr]">
-            <MarkdownContent className="prose-lg">{product.body}</MarkdownContent>
+            <div><MarkdownContent className="prose-lg">{product.body}</MarkdownContent>{materialReferences.length ? <section aria-labelledby="product-material-references-title" className="mt-10 border-t border-forest-900/10 pt-6"><h2 id="product-material-references-title" className="text-xl font-bold text-forest-950">Tài liệu tham khảo</h2><ul className="mt-4 grid gap-3 text-sm leading-6">{materialReferences.map(({ title, publisher, url }) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest-900 underline underline-offset-4">{title}</a><span className="ml-2 text-slate-600">— {publisher}</span></li>)}</ul></section> : null}</div>
             <aside className="h-fit border border-forest-900/10 bg-[#edf4ef] p-7 lg:sticky lg:top-32">
               <h2 className="text-xl font-extrabold text-forest-950">Quy trình đặt hàng</h2>
               <ol className="mt-5 space-y-4 text-sm leading-6 text-slate-700">

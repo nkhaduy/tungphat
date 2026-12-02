@@ -61,14 +61,16 @@ describe("catalogue pagination discovery", () => {
     expect(last.match(/aria-current="page"/gu)).toHaveLength(1);
   });
 
-  it("places the existing item range at H2 before product card H3 headings", async () => {
+  it("keeps the item range and adds a descriptive H2 before product card H3 headings", async () => {
     const markup = await renderCataloguePage(2);
     const h1Index = markup.indexOf("<h1");
-    const h2Index = markup.indexOf(">Các mã 49–96 trong 2.910 mã màu.</h2>");
+    const rangeIndex = markup.indexOf(">Các mã 49–96 trong 2.910 mã màu.</p>");
+    const h2Index = markup.indexOf(">Danh sách mã màu trên trang 2</h2>");
     const h3Index = markup.indexOf("<h3");
 
     expect(h1Index).toBeGreaterThanOrEqual(0);
-    expect(h2Index).toBeGreaterThan(h1Index);
+    expect(rangeIndex).toBeGreaterThan(h1Index);
+    expect(h2Index).toBeGreaterThan(rangeIndex);
     expect(h3Index).toBeGreaterThan(h2Index);
     expect(markup.match(/<h1\b/gu)).toHaveLength(1);
   });

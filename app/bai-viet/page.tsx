@@ -7,10 +7,11 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getArticles } from "@/lib/content";
 import { slugifyEditorialText } from "@/lib/editorial/headings";
+import { applyArticleEditorial } from "@/lib/editorial/article-editorial";
 import { breadcrumbSchema, createPageMetadata, webPageSchema } from "@/lib/seo";
 
 export default async function ArticlesPage() {
-  const articles = await getArticles();
+  const articles = (await getArticles()).map(applyArticleEditorial);
   const categories: Array<{ label: string; id: string; articles: typeof articles }> = [];
   const byCategory = new Map<string, (typeof categories)[number]>();
   const usedIds = new Set<string>();
@@ -31,13 +32,13 @@ export default async function ArticlesPage() {
 
   return (
     <>
-      <JsonLd data={[webPageSchema({ path: "/bai-viet", name: "Kiến thức vật liệu và CNC", description: "Các bài viết ngắn về cách chọn vật liệu gỗ và chuẩn bị yêu cầu gia công CNC.", type: "CollectionPage" }), breadcrumbSchema([{ name: "Trang chủ", path: "/" }, { name: "Bài viết", path: "/bai-viet" }])]} />
+      <JsonLd data={[webPageSchema({ path: "/bai-viet", name: "Kiến thức vật liệu và CNC", description: "Bài viết về cấu tạo gỗ ghép, cách chọn MDF theo môi trường và cách kiểm tra bản vẽ trước khi gia công CNC.", type: "CollectionPage" }), breadcrumbSchema([{ name: "Trang chủ", path: "/" }, { name: "Bài viết", path: "/bai-viet" }])]} />
       <SiteShell>
         <header className="editorial-listing-header border-b border-forest-900/10 bg-white">
           <div className="container-shell">
             <Breadcrumbs items={[{ label: "Trang chủ", href: "/" }, { label: "Bài viết" }]} compact ariaLabel="Đường dẫn" />
             <h1 className="editorial-listing-header__title">Kiến thức vật liệu và CNC</h1>
-            <p className="editorial-listing-header__intro">Đọc nhanh cách nhận biết gỗ ghép, chọn MDF theo môi trường và chuẩn bị thông tin trước khi gửi file cho xưởng.</p>
+            <p className="editorial-listing-header__intro">Bài viết về cấu tạo gỗ ghép, cách chọn MDF theo môi trường và cách kiểm tra bản vẽ trước khi gia công CNC.</p>
           </div>
         </header>
         <section className="editorial-listing-main" aria-label="Bài viết theo chủ đề">
@@ -61,5 +62,5 @@ export default async function ArticlesPage() {
 
 export async function generateMetadata() {
   const articles = await getArticles();
-  return createPageMetadata({ title: "Kiến thức vật liệu gỗ và gia công CNC", description: "Gợi ý chọn gỗ ghép, MDF thường hay chống ẩm và chuẩn bị thông tin khi gửi yêu cầu cắt CNC.", path: "/bai-viet", noIndex: articles.length === 0, followWhenNoIndex: true });
+  return createPageMetadata({ title: "Kiến thức vật liệu gỗ và gia công CNC", description: "Bài viết về cấu tạo gỗ ghép, cách chọn MDF theo môi trường và cách kiểm tra bản vẽ trước khi gia công CNC.", path: "/bai-viet", noIndex: articles.length === 0, followWhenNoIndex: true });
 }

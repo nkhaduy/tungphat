@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+<title id="title">Cấu tạo khái niệm của tấm phủ Acrylic</title>
+<desc id="desc">Minh họa lớp bề mặt Acrylic trên ván nền và cạnh được hoàn thiện riêng; cấu tạo và vật liệu nền tùy sản phẩm.</desc>
+<rect width="1200" height="640" fill="#f7f8f6"/>
+<text x="64" y="76" fill="#123e2f" font-family="Arial,sans-serif" font-size="36" font-weight="700">Bề mặt, ván nền và cạnh là các phần riêng</text>
+<text x="64" y="116" fill="#58645f" font-family="Arial,sans-serif" font-size="20">Sơ đồ khái niệm cho một hệ tấm phủ Acrylic; không theo tỉ lệ.</text>
+<rect x="105" y="235" width="635" height="58" rx="3" fill="#174d39"/>
+<rect x="105" y="293" width="635" height="232" fill="#c29a68" stroke="#8c6538" stroke-width="2"/>
+<rect x="105" y="525" width="635" height="24" fill="#a65a25"/>
+<path d="M430 235V187H768" fill="none" stroke="#174d39" stroke-width="3"/>
+<circle cx="430" cy="235" r="6" fill="#174d39"/>
+<text x="794" y="192" fill="#123e2f" font-family="Arial,sans-serif" font-size="23" font-weight="700">Lớp bề mặt Acrylic</text>
+<text x="794" y="223" fill="#58645f" font-family="Arial,sans-serif" font-size="18">Độ bóng, màu và cấu tạo tùy dòng.</text>
+<path d="M570 405H770L816 364" fill="none" stroke="#8c6538" stroke-width="3"/>
+<circle cx="570" cy="405" r="6" fill="#8c6538"/>
+<text x="838" y="366" fill="#694a2a" font-family="Arial,sans-serif" font-size="23" font-weight="700">Ván nền</text>
+<text x="838" y="397" fill="#58645f" font-family="Arial,sans-serif" font-size="18">Loại cốt được xác nhận theo sản phẩm.</text>
+<path d="M740 536H775L816 497" fill="none" stroke="#a65a25" stroke-width="3"/>
+<circle cx="740" cy="536" r="6" fill="#a65a25"/>
+<text x="838" y="500" fill="#7a431f" font-family="Arial,sans-serif" font-size="23" font-weight="700">Cạnh sau khi cắt</text>
+<text x="838" y="531" fill="#58645f" font-family="Arial,sans-serif" font-size="18">Hoàn thiện riêng theo vị trí và thiết kế.</text>
+<rect x="105" y="575" width="1000" height="1" fill="#d4ddd7"/>
+<text x="105" y="612" fill="#58645f" font-family="Arial,sans-serif" font-size="17">Không suy ra loại cốt, khả năng chống ẩm hoặc quy cách chỉ cạnh chỉ từ tên Acrylic.</text>
+</svg>

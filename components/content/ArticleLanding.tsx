@@ -5,6 +5,7 @@ import { FaqList } from "@/components/content/FaqList";
 import { MarkdownContent } from "@/components/content/MarkdownContent";
 import { ArticleHeader } from "@/components/editorial/ArticleHeader";
 import { ArticleRelatedContent } from "@/components/editorial/ArticleRelatedContent";
+import { EditorialImageCredit } from "@/components/editorial/EditorialImageCredit";
 import type { EditorialRelatedItem } from "@/lib/editorial/related-content";
 import { ArticleTableOfContents } from "@/components/editorial/ArticleTableOfContents";
 import { SiteShell } from "@/components/site/SiteShell";
@@ -15,12 +16,13 @@ import type { ContentEntry } from "@/lib/content";
 import type { ArticleFrontmatter } from "@/lib/content-schema";
 import { absoluteMediaUrl } from "@/lib/media";
 import { SITE_URL, absolutePageUrl, breadcrumbSchema, schemaPageId, webPageSchema } from "@/lib/seo";
+import { getArticleFeaturedCaption } from "@/lib/editorial/article-editorial";
 
 const articleCtas: Record<string, { eyebrow: string; title: string; description: string; zaloLabel: string }> = {
   "chuan-bi-file-cnc": {
     eyebrow: "Gửi file CNC",
     title: "Đã có file cần báo giá?",
-    description: "Gửi file hoặc bản vẽ kèm vật liệu, độ dày, số lượng và những điểm còn cần trao đổi.",
+    description: "Gửi bản vẽ đang dùng kèm vật liệu, độ dày và số lượng. Các phần chưa chốt có thể trao đổi trước khi gia công.",
     zaloLabel: "Gửi file qua Zalo",
   },
   "go-ghep-la-gi": {
@@ -37,11 +39,12 @@ const articleCtas: Record<string, { eyebrow: string; title: string; description:
   },
 };
 
-export function ArticleLanding({ article, relatedItems = [] }: { article: ContentEntry<ArticleFrontmatter>; relatedItems?: EditorialRelatedItem[] }) {
+export function ArticleLanding({ article, relatedItems = [], editorialMediaCaptions = false }: { article: ContentEntry<ArticleFrontmatter>; relatedItems?: EditorialRelatedItem[]; editorialMediaCaptions?: boolean }) {
   const articlePath = `/bai-viet/${article.slug}`;
   const articleHeadings = extractMarkdownHeadings(article.body);
   const articleUrl = absolutePageUrl(articlePath);
   const articleId = schemaPageId(articlePath, "article");
+  const featuredCaption = editorialMediaCaptions ? getArticleFeaturedCaption(article.slug) : null;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -76,11 +79,14 @@ export function ArticleLanding({ article, relatedItems = [] }: { article: Conten
             <div className={`container-shell editorial-layout${hasSidebar ? " editorial-layout--with-sidebar" : " editorial-layout--without-sidebar"}`}>
               {hasSidebar ? <aside className="editorial-sidebar" aria-label="Điều hướng bài viết">
                 <ArticleTableOfContents headings={articleHeadings} />
-                <ArticleRelatedContent items={relatedItems} />
+                {relatedItems.length ? <div className="hidden lg:block"><ArticleRelatedContent items={relatedItems} /></div> : null}
               </aside> : null}
               <div id="article-content" className="editorial-content">
-                {article.featuredImage ? <figure className="editorial-featured-media">
-                  <Image src={resolveEditorialMedia(article.featuredImage, "featured")} alt={article.featuredImageAlt} fill priority sizes="(max-width: 1023px) 100vw, 48rem" className="object-cover" />
+                {article.featuredImage ? <figure className="editorial-featured-figure">
+                  <div className="editorial-featured-media">
+                    <Image src={resolveEditorialMedia(article.featuredImage, "featured")} alt={article.featuredImageAlt} fill priority fetchPriority="high" sizes="(max-width: 1023px) 100vw, 48rem" className="object-cover" />
+                  </div>
+                  {featuredCaption ? <figcaption className="editorial-featured-caption">{featuredCaption.text} <EditorialImageCredit caption={featuredCaption} /></figcaption> : null}
                 </figure> : null}
                 <div data-answer-block>
                   {markdown(article.body)}
@@ -88,6 +94,7 @@ export function ArticleLanding({ article, relatedItems = [] }: { article: Conten
               </div>
             </div>
           </section>
+          {relatedItems.length ? <div className="editorial-related-mobile container-shell lg:hidden"><ArticleRelatedContent items={relatedItems} /></div> : null}
         </article>
         <FaqList items={article.faq} />
         <ContactCTA eyebrow={cta.eyebrow} title={cta.title} description={cta.description} zaloLabel={cta.zaloLabel} />

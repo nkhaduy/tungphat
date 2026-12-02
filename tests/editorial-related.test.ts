@@ -18,4 +18,16 @@ describe("editorial related content", () => {
       { href: "/service", label: "Gia công CNC", kind: "Dịch vụ" },
     ]);
   });
+
+  it("uses editorial titles for linked articles when CMS metadata is older", () => {
+    const result = resolveArticleRelatedItems({ slug: "current", relatedProducts: [], relatedArticles: ["go-ghep-la-gi"] }, {
+      articles: [entry<ArticleFrontmatter>({ slug: "go-ghep-la-gi", title: "Gỗ ghép là gì?" })],
+      products: [],
+      servicePages: [],
+    });
+
+    expect(result).toEqual([
+      { href: "/bai-viet/go-ghep-la-gi", label: "Gỗ ghép thanh: cấu tạo, cách ghép và ứng dụng", kind: "Bài viết" },
+    ]);
+  });
 });

@@ -19,6 +19,24 @@ describe("createSocialImage", () => {
     });
   });
 
+  it("uses registered dimensions for the new editorial photographs", () => {
+    expect(createSocialImage({ url: "/images/editorial/cnc-router-woodcut.webp", alt: "Ảnh CNC" })).toMatchObject({
+      width: 1600,
+      height: 1067,
+      type: "image/webp",
+    });
+    expect(createSocialImage({ url: "/images/editorial/edge-glued-panel.webp", alt: "Ảnh gỗ ghép" })).toMatchObject({
+      width: 901,
+      height: 1000,
+      type: "image/webp",
+    });
+    expect(createSocialImage({ url: "/images/editorial/mdf-sample.webp", alt: "Ảnh MDF" })).toMatchObject({
+      width: 1280,
+      height: 960,
+      type: "image/webp",
+    });
+  });
+
   it("uses registered dimensions for the default PNG", () => {
     expect(createSocialImage({ url: "/og-logo.png", alt: "Logo Tùng Phát" })).toMatchObject({
       url: "/og-logo.png",

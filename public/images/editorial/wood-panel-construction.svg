@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Hai cách nối thanh trong panel gỗ ghép</title>
+  <desc id="desc">Bên trái là các thanh gỗ ghép cạnh thành tấm. Bên phải minh họa finger joint nối các đoạn gỗ theo chiều dài trước khi các thanh ghép cạnh.</desc>
+  <rect width="1200" height="640" fill="#f7f8f5"/>
+  <text x="62" y="70" fill="#062b1d" font-family="Arial, sans-serif" font-size="32" font-weight="700">Thanh gỗ nối cạnh và nối dài</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="62" y="115" width="516" height="456" rx="8" fill="#fff" stroke="#d7dfd9" stroke-width="2"/>
+    <text x="94" y="161" fill="#062b1d" font-size="24" font-weight="700">Ghép cạnh</text>
+    <text x="94" y="190" fill="#52615a" font-size="17">Nối các thanh song song để tạo bề rộng tấm</text>
+    <rect x="104" y="235" width="420" height="72" fill="#d9bb8f" stroke="#9b7549" stroke-width="2"/>
+    <rect x="104" y="307" width="420" height="72" fill="#e5cfaa" stroke="#9b7549" stroke-width="2"/>
+    <rect x="104" y="379" width="420" height="72" fill="#cba77b" stroke="#9b7549" stroke-width="2"/>
+    <rect x="104" y="451" width="420" height="72" fill="#e0c49a" stroke="#9b7549" stroke-width="2"/>
+    <path d="M132 271c90-28 176 28 273-1M136 344c88 25 201-23 359 1M133 414c103-21 196 20 353-3M129 484c99 26 222-23 360 0" fill="none" stroke="#aa8051" stroke-width="2" opacity=".65"/>
+
+    <rect x="622" y="115" width="516" height="456" rx="8" fill="#fff" stroke="#d7dfd9" stroke-width="2"/>
+    <text x="654" y="161" fill="#062b1d" font-size="24" font-weight="700">Finger joint</text>
+    <text x="654" y="190" fill="#52615a" font-size="17">Nối đầu các đoạn gỗ theo chiều dài</text>
+    <path d="M686 274h164v-26h30v26h30v-26h30v26h30v-26h30v26h44v82H686z" fill="#d9bb8f" stroke="#9b7549" stroke-width="2"/>
+    <path d="M686 390h164v-26h30v26h30v-26h30v26h30v-26h30v26h44v82H686z" fill="#e5cfaa" stroke="#9b7549" stroke-width="2"/>
+    <path d="M857 233v36m0-8-9 8 9 8 9-8-9-8m0 8 9 8m-9-8-9 8" fill="none" stroke="#9b4d19" stroke-width="3"/>
+    <text x="912" y="523" text-anchor="middle" fill="#34423a" font-size="17">Các thanh sau đó có thể được ghép cạnh thành panel</text>
+  </g>
+</svg>

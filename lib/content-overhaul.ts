@@ -90,43 +90,6 @@ Gửi kích thước, số lượng, vị trí sử dụng và lớp phủ dự 
 [MEDITE MR](https://mdfosb.com/en/products/medite-mr) mô tả phạm vi sử dụng của một dòng MDF chịu ẩm; không áp dụng thông số của sản phẩm đó cho mọi loại MDF.`,
 };
 
-export const articleBodyOverrides: Record<string, string> = {
-  "mdf-thuong-va-chong-am": `## Bắt đầu từ nguồn ẩm, không phải màu lõi
-
-MDF thường phù hợp để cân nhắc cho tủ áo, bàn hay kệ trong phòng khô. MDF chống ẩm được thiết kế cho điều kiện ẩm theo phạm vi của từng dòng. MDF chống ẩm không đồng nghĩa chống nước. Một tấm đặt cạnh chậu rửa, có nguy cơ bị rò nước và ngấm ở lỗ khoan, cần được xem xét khác với cánh tủ ở phía xa nguồn nước.
-
-## So sánh theo vị trí sử dụng
-
-| Tình huống | Cách cân nhắc |
-| --- | --- |
-| Tủ áo trong phòng khô | Xem MDF thường, đồng thời chọn độ dày và cách đỡ theo kích thước chi tiết. |
-| Tủ bếp ở khu vực có hơi ẩm | Xem dòng MDF chống ẩm phù hợp; kiểm tra cách hoàn thiện cạnh và mối nối. |
-| Khoang gần chậu rửa | Xem nguy cơ bắn nước, rò nước, đáy tủ và các lỗ khoan; không dựa riêng vào tên ván. |
-| Nơi thường xuyên ướt hoặc có nước đọng | Xem lại toàn bộ vật liệu và thiết kế; không mặc định MDF chống ẩm chịu được điều kiện này. |
-
-Đây là hướng đánh giá ban đầu; hãy kiểm tra chỉ dẫn ứng dụng cho từng sản phẩm. Xem [ván MDF](/van-mdf/) và [MDF chống ẩm](/mdf-chong-am/) để đối chiếu thêm.
-
-## Phân biệt ván nền, lớp phủ và cạnh
-
-Ván nền là phần ở bên trong; Melamine, Acrylic hoặc các lớp hoàn thiện khác nằm ở bề mặt. Cùng một màu Melamine có thể đi với các loại ván nền khác nhau. Khi cắt hoặc khoan, phần bên trong bị lộ ở cạnh và lỗ; cần tính cách hoàn thiện phù hợp với vị trí sử dụng.
-
-Một số tấm chống ẩm có màu xanh để dễ nhận biết. Màu này không đủ để xác định tính năng, cấp phát thải hay tiêu chuẩn của tấm. Xem nhãn và tài liệu kỹ thuật của đúng nhà sản xuất, dòng hàng và phiên bản trước khi ghi vào hồ sơ vật tư.
-
-## Hai ví dụ chọn vật liệu
-
-**Kệ sách trong phòng khô:** xác định chiều dài nhịp, tải sách và khoảng đỡ trước khi chốt độ dày. Chọn MDF chống ẩm chỉ vì lõi có màu xanh không giải quyết được vấn đề võng kệ.
-
-**Tủ dưới chậu rửa:** ngoài việc xem dòng ván phù hợp, hãy kiểm tra vị trí đường nước, nguy cơ rò rỉ, mặt đáy, cạnh cắt và mối nối. Nếu nước có thể đọng lâu, cần trao đổi lại vật liệu và cấu tạo của cả khoang tủ.
-
-## Gửi gì để kiểm tra đúng loại ván?
-
-Ghi hạng mục, môi trường sử dụng, loại ván nền, bề mặt, kích thước, độ dày và số lượng. Với chi tiết cần gia công, gửi thêm bản vẽ, mặt nhìn thấy và các cạnh cần dán. Nếu công trình có yêu cầu về phát thải hoặc thử nghiệm, nêu rõ chỉ tiêu để kiểm tra tài liệu tương ứng.
-
-## Nguồn tham khảo
-
-[MEDITE MR – thông tin sản phẩm](https://mdfosb.com/en/products/medite-mr) mô tả một dòng MDF chịu ẩm và giới hạn sử dụng của dòng đó. Thông tin sản phẩm này không phải chứng nhận cho các dòng ván khác.`,
-};
-
 /** Additional guidance is inserted into each existing guide before its ordering section. */
 export const materialAdditionalSections: Record<string, string> = {
   melamine: `## Chọn mặt ván và chỉ cạnh cùng lúc
@@ -157,24 +120,4 @@ Không. Màu xanh có thể là dấu hiệu nhận biết ở một số dòng,
 Hơi ẩm trong phòng và nước rò trực tiếp ở khoang chậu rửa là hai tình huống khác nhau. Hãy xem phần đáy tủ, lỗ khoan, mép cắt và đường ống trước khi chọn cách hoàn thiện. Nếu có thể bị đọng nước lâu, cần xem lại vật liệu và kết cấu của cả chi tiết.
 
 Xem [so sánh MDF thường và chống ẩm](/bai-viet/mdf-thuong-va-chong-am/) để lựa chọn theo vị trí.`,
-};
-
-/** These sections complement the live CMS article; publication remains controlled by CMS. */
-export const articleAdditionalSections: Record<string, { before: string; text: string }> = {
-  "chuan-bi-file-cnc": {
-    before: "## Gửi yêu cầu để báo giá",
-    text: `## Ví dụ kiểm tra một chi tiết trước khi gửi
-
-Với một cánh tủ có lỗ bản lề, ghi kích thước thành phẩm và số lượng, chỉ rõ mặt ngoài, vị trí tâm lỗ tính từ các cạnh chuẩn và chiều sâu lỗ. Nếu có rãnh ở mặt sau, thể hiện riêng mặt sau hoặc ghi chú hướng lật để tránh nhầm với hình nhìn từ mặt trước. Các con số cụ thể cần lấy từ bản vẽ và phụ kiện được chọn.
-
-Trước khi xuất file, kiểm tra đường bao đã khép kín, đường trùng và chi tiết bị thiếu. Đừng tự cộng hay trừ đường kính dao vào kích thước thành phẩm nếu chưa thống nhất quy ước với bên gia công; ghi rõ phần nào là kích thước yêu cầu và hỏi xưởng cách chuẩn bị file phù hợp.`,
-  },
-  "go-ghep-la-gi": {
-    before: "__END_OF_ARTICLE__",
-    text: `## Chọn mặt bàn hay cánh tủ cần xem gì khác nhau?
-
-Với mặt bàn, xem hướng thanh, các mối ghép trên mặt nhìn thấy, độ phẳng, cạnh và cách liên kết với khung đỡ. Với nhiều cánh tủ đặt cạnh nhau, nên đối chiếu màu và hướng thanh giữa các chi tiết trước khi cắt; mỗi tấm có thể khác nhau về vân và mắt gỗ.
-
-Gỗ thay đổi kích thước theo độ ẩm môi trường. Lớp hoàn thiện và cách liên kết cần tính đến đặc điểm đó; xem [USDA Wood Handbook](https://research.fs.usda.gov/fpl/wood-handbook) để tìm hiểu thêm về gỗ và độ ẩm. Không suy ra tuổi thọ hay khả năng dùng ngoài trời chỉ từ tên gỗ ghép.`,
-  },
 };

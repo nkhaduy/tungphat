@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+<title id="title">Ví dụ đường bao đúng và ba lỗi bản vẽ CNC thường gặp</title>
+<desc id="desc">Bên trái là chi tiết có đường bao kín, lỗ, rãnh và đơn vị milimét. Bên phải minh họa khe hở ở đường bao, đường bị vẽ trùng và kích thước thiếu đơn vị.</desc>
+<rect width="1200" height="590" fill="#f7f8f6"/>
+<text x="56" y="68" fill="#123e2f" font-family="Arial,sans-serif" font-size="34" font-weight="700">Ba lỗi hình học dễ bỏ sót trước CAM</text>
+<text x="56" y="105" fill="#58645f" font-family="Arial,sans-serif" font-size="20">Ví dụ sơ đồ: kiểm tra đường kín, nét trùng và đơn vị kích thước.</text>
+<rect x="56" y="142" width="390" height="390" rx="12" fill="#fff" stroke="#c8d4ce" stroke-width="2"/>
+<text x="84" y="190" fill="#123e2f" font-family="Arial,sans-serif" font-size="22" font-weight="700">BẢN VẼ RÕ</text>
+<rect x="85" y="225" width="270" height="190" fill="#f8faf8" stroke="#0b4a37" stroke-width="7"/>
+<circle cx="145" cy="280" r="20" fill="none" stroke="#a65a25" stroke-width="6"/>
+<rect x="215" y="315" width="82" height="24" rx="12" fill="none" stroke="#a65a25" stroke-width="6"/>
+<path d="M85 445H355" stroke="#596761" stroke-width="2"/>
+<path d="M85 435V455M355 435V455" stroke="#596761" stroke-width="2"/>
+<text x="185" y="478" fill="#394741" font-family="Arial,sans-serif" font-size="18">600 mm · đường bao khép kín</text>
+<circle cx="391" cy="178" r="19" fill="#0b4a37"/><path d="M382 178l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="514" fill="#58645f" font-family="Arial,sans-serif" font-size="17">Lỗ, rãnh và cạnh chuẩn tách bạch</text>
+<text x="490" y="190" fill="#7a431f" font-family="Arial,sans-serif" font-size="22" font-weight="700">LỖI CẦN KIỂM TRA</text>
+<g transform="translate(490 220)">
+  <rect width="208" height="292" rx="12" fill="#fff" stroke="#e1d6ca" stroke-width="2"/>
+  <text x="20" y="38" fill="#26352f" font-family="Arial,sans-serif" font-size="19" font-weight="700">Khe hở</text>
+  <path d="M42 90V190H160V90M42 90H118" fill="none" stroke="#a65a25" stroke-width="6" stroke-linecap="round"/>
+  <path d="M118 90l11 0" stroke="#a65a25" stroke-width="3" stroke-dasharray="4 4"/>
+  <circle cx="139" cy="90" r="19" fill="#fff2e8" stroke="#a65a25" stroke-width="2"/><path d="M132 83l14 14m0-14l-14 14" stroke="#a65a25" stroke-width="3"/>
+  <text x="20" y="232" fill="#58645f" font-family="Arial,sans-serif" font-size="16">Hai đầu chưa chạm nhau</text>
+</g>
+<g transform="translate(720 220)">
+  <rect width="208" height="292" rx="12" fill="#fff" stroke="#e1d6ca" stroke-width="2"/>
+  <text x="20" y="38" fill="#26352f" font-family="Arial,sans-serif" font-size="19" font-weight="700">Đường trùng</text>
+  <path d="M42 92H166V188H42Z" fill="none" stroke="#a65a25" stroke-width="6"/>
+  <path d="M42 198H166" stroke="#a65a25" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="140" cy="92" r="19" fill="#fff2e8" stroke="#a65a25" stroke-width="2"/><path d="M133 85l14 14m0-14l-14 14" stroke="#a65a25" stroke-width="3"/>
+  <text x="20" y="232" fill="#58645f" font-family="Arial,sans-serif" font-size="16">Một nét bị lặp đúng vị trí</text>
+</g>
+<g transform="translate(950 220)">
+  <rect width="208" height="292" rx="12" fill="#fff" stroke="#e1d6ca" stroke-width="2"/>
+  <text x="20" y="38" fill="#26352f" font-family="Arial,sans-serif" font-size="19" font-weight="700">Thiếu đơn vị</text>
+  <path d="M42 110H166M42 100V120M166 100V120" fill="none" stroke="#a65a25" stroke-width="3"/>
+  <text x="84" y="96" fill="#7a431f" font-family="Arial,sans-serif" font-size="28" font-weight="700">600?</text>
+  <circle cx="140" cy="155" r="19" fill="#fff2e8" stroke="#a65a25" stroke-width="2"/><path d="M140 145v12m0 7v2" stroke="#a65a25" stroke-width="3" stroke-linecap="round"/>
+  <text x="20" y="232" fill="#58645f" font-family="Arial,sans-serif" font-size="16">Không rõ mm hay inch</text>
+</g>
+<text x="56" y="566" fill="#58645f" font-family="Arial,sans-serif" font-size="15">Màu chỉ để phân biệt trong sơ đồ; không đại diện quy ước layer hay gia công của một xưởng cụ thể.</text>
+</svg>

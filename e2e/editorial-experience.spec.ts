@@ -4,11 +4,20 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const screenshotDirectory = join(process.cwd(), "output", "playwright");
-const viewportWidths = [320, 390, 768, 1280, 1440, 1536];
+const visualEvidenceDirectory = join(process.cwd(), "docs/seo/editorial-content-visual-overhaul/evidence/after");
+const viewportWidths = [320, 390, 768, 1024, 1280, 1440, 1536];
+const screenshotWidths = [390, 768, 1024, 1440];
 
 async function expectNoHorizontalOverflow(page: Page, width: number) {
   await page.setViewportSize({ width, height: 900 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), { message: `No page overflow at ${width}px` }).toBe(true);
+}
+
+async function captureViewport(page: Page, name: string, width: number) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await mkdir(visualEvidenceDirectory, { recursive: true });
+  await page.screenshot({ path: join(visualEvidenceDirectory, `${name}-${width}x900.jpeg`), type: "jpeg", quality: 86 });
 }
 
 function articlePathsFromSitemap(xml: string) {
@@ -16,11 +25,28 @@ function articlePathsFromSitemap(xml: string) {
     .map((match) => `/bai-viet/${match[1]}/`);
 }
 
+function sitemapLastModifiedByPath(xml: string) {
+  return new Map([...xml.matchAll(/<url>([\s\S]*?)<\/url>/gu)].flatMap((match) => {
+    const path = match[1].match(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/u)?.[1];
+    const lastModified = match[1].match(/<lastmod>([^<]+)<\/lastmod>/u)?.[1];
+    return path && lastModified ? [[path, lastModified] as const] : [];
+  }));
+}
+
 test("every published article uses the shared editorial layout and remains responsive", async ({ page, request }) => {
   const sitemapResponse = await request.get("/sitemap.xml");
   expect(sitemapResponse.ok()).toBe(true);
-  const paths = articlePathsFromSitemap(await sitemapResponse.text());
+  const sitemapXml = await sitemapResponse.text();
+  const paths = articlePathsFromSitemap(sitemapXml);
   expect(paths.length).toBeGreaterThan(0);
+  const lastModifiedByPath = sitemapLastModifiedByPath(sitemapXml);
+  for (const path of [
+    "/bai-viet/chuan-bi-file-cnc/",
+    "/bai-viet/go-ghep-la-gi/",
+    "/bai-viet/mdf-thuong-va-chong-am/",
+  ]) {
+    expect(lastModifiedByPath.get(path), `${path} sitemap lastmod`).toBe("2026-12-02");
+  }
 
   const hydrationErrors: string[] = [];
   const pageErrors: string[] = [];
@@ -77,6 +103,7 @@ test("every published article uses the shared editorial layout and remains respo
 
     const articleImages = page.locator("#article-content img");
     await expect(page.locator(".editorial-featured-media img")).toHaveAttribute("src", /^\/images\/editorial\/.+\.webp$/u);
+    await expect(page.locator(".editorial-featured-media img")).toHaveAttribute("fetchpriority", "high");
     for (const image of await articleImages.all()) {
       await expect(image).toHaveAttribute("alt");
     }
@@ -87,6 +114,7 @@ test("every published article uses the shared editorial layout and remains respo
 
     for (const width of viewportWidths) {
       await expectNoHorizontalOverflow(page, width);
+      if (screenshotWidths.includes(width)) await captureViewport(page, path.split("/").filter(Boolean).join("-"), width);
       if (width <= 390) {
         for (const table of await page.locator(".editorial-table-scroll").all()) {
           await expect(table).toHaveAttribute("tabindex", "0");
@@ -187,10 +215,60 @@ test("article listing uses real categories and crawlable article links", async (
   await page.screenshot({ path: join(screenshotDirectory, "editorial-redesign-listing-desktop.png"), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: join(screenshotDirectory, "editorial-redesign-listing-mobile.png"), fullPage: true });
-  for (const width of viewportWidths) await expectNoHorizontalOverflow(page, width);
+  for (const width of viewportWidths) {
+    await expectNoHorizontalOverflow(page, width);
+    if (screenshotWidths.includes(width)) await captureViewport(page, "bai-viet", width);
+  }
 
   const listingAxe = await new AxeBuilder({ page }).include(".editorial-listing-header").include(".editorial-listing-main").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(listingAxe.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical")).toEqual([]);
+});
+
+test("homepage CNC carousel uses credited, non-AI media with accessible touch controls", async ({ page }) => {
+  const response = await page.goto("/", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(200);
+  const carousel = page.getByRole("region", { name: "Hình ảnh gia công và bản vẽ CNC" });
+  await expect(carousel).toBeVisible();
+  const caption = carousel.locator("p").first();
+  await expect(caption).toContainText("Gerda Feldmeier-Bold");
+  await expect(caption).toContainText("CC BY-SA 4.0");
+  await expect(caption.getByRole("link", { name: "Nguồn ảnh" })).toHaveAttribute("href", /commons\.wikimedia\.org/u);
+  expect(await page.locator('img[src*="/images/cnc/"], img[src*="acrylic-kitchen-ai"]').count()).toBe(0);
+
+  for (const width of viewportWidths) {
+    await expectNoHorizontalOverflow(page, width);
+    if (screenshotWidths.includes(width)) await captureViewport(page, "homepage", width);
+  }
+
+  await page.setViewportSize({ width: 390, height: 900 });
+  for (const button of await carousel.locator("button").all()) {
+    const bounds = await button.boundingBox();
+    expect(bounds?.width).toBeGreaterThanOrEqual(48);
+    expect(bounds?.height).toBeGreaterThanOrEqual(48);
+  }
+
+  await carousel.getByRole("button", { name: "Ảnh CNC tiếp theo" }).click();
+  await expect(caption).toContainText("Sơ đồ khái quát CAD");
+  await expect(carousel.locator('img[alt^="Sơ đồ các bước"]')).toBeVisible();
+  await carousel.getByRole("button", { name: /Ảnh 3:/u }).click();
+  await expect(caption).toContainText("Sơ đồ do Tùng Phát tự dựng");
+
+  const carouselAxe = await new AxeBuilder({ page }).include('[aria-label="Hình ảnh gia công và bản vẽ CNC"]').withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(carouselAxe.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical")).toEqual([]);
+});
+
+test("Acrylic diagram is labeled and remains responsive", async ({ page }) => {
+  const response = await page.goto("/acrylic/", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(200);
+  const diagram = page.locator('img[src="/images/editorial/acrylic-panel-construction.svg"]');
+  await expect(page.locator("main#noi-dung-chinh section.relative.isolate > img")).toHaveAttribute("fetchpriority", "high");
+  await expect(diagram).toHaveAttribute("alt", /lớp bề mặt Acrylic/u);
+  await expect(page.locator("figure").filter({ has: diagram }).locator("figcaption")).toContainText("cấu tạo cụ thể thay đổi theo dòng sản phẩm");
+  await expect.poll(() => diagram.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBe(1200);
+  for (const width of viewportWidths) {
+    await expectNoHorizontalOverflow(page, width);
+    if (screenshotWidths.includes(width)) await captureViewport(page, "acrylic", width);
+  }
 });
 
 test("CMS preview stays noindex and waits for a trusted draft", async ({ page }) => {
@@ -199,4 +277,44 @@ test("CMS preview stays noindex and waits for a trusted draft", async ({ page })
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.getByText("Mở một nội dung trong CMS để xem bản nháp.")).toBeVisible();
   await expect(page.locator("[data-cms-preview='true']")).toHaveCount(0);
+});
+
+test("catalogue pagination headings follow a continuous hierarchy", async ({ page }) => {
+  const response = await page.goto("/catalogue/page/2/", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(200);
+  const levels = await page.locator("main h1, main h2, main h3").evaluateAll((headings) => headings.map((heading) => Number(heading.tagName.slice(1))));
+  expect(levels[0]).toBe(1);
+  expect(levels).toContain(2);
+  expect(levels.some((level, index) => index > 0 && level > levels[index - 1] + 1)).toBe(false);
+});
+
+test("CNC service pages explain distinct work scopes and cite technical sources", async ({ page }) => {
+  const routes = [
+    ["/gia-cong-cnc/", "Từ bản vẽ đến đường chạy dao"],
+    ["/cat-cnc-go/", "Đường bao, lỗ và rãnh trên chi tiết"],
+    ["/gia-cong-cnc-mdf/", "Cốt ván, mặt phủ và cạnh sau gia công"],
+  ] as const;
+  for (const [path, sectionTitle] of routes) {
+    const response = await page.goto(path, { waitUntil: "networkidle" });
+    expect(response?.status(), path).toBe(200);
+    await expect(page.getByRole("heading", { level: 2, name: sectionTitle })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "Tài liệu kỹ thuật liên quan" })).toBeVisible();
+    await expect(page.locator('a[href^="https://help.autodesk.com/"]').first()).toBeVisible();
+  }
+});
+
+test("material landing pages expose technical sources without duplicating body citations", async ({ page }) => {
+  const response = await page.goto("/van-mfc/", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(200);
+  const sources = page.getByRole("region", { name: "Tài liệu tham khảo" });
+  await expect(sources).toBeVisible();
+  await expect(sources.getByRole("link", { name: "Particleboard" })).toHaveAttribute("href", "https://www.compositepanel.org/products/particleboard/");
+  await expect(sources.getByRole("link", { name: "Thermally fused laminates (TFL)" })).toBeVisible();
+});
+
+test("CMS-managed solid wood panel page exposes technical references", async ({ page }) => {
+  const response = await page.goto("/go-ghep/", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(200);
+  const sources = page.getByRole("region", { name: "Tài liệu tham khảo" });
+  await expect(sources.getByRole("link", { name: "Solid wood panels: technical data sheet" })).toHaveAttribute("href", "https://www.dataholz.eu/fileadmin/dataholz/media/baustoffe/Datenblaetter_en/swp_en_01.pdf");
 });
