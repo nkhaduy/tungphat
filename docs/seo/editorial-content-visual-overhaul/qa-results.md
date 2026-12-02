@@ -6,6 +6,8 @@
 - The reference list distinguishes standards/guidance from product-specific claims. MEDITE MR is clearly one manufacturer's example, not a universal MDF claim.
 - No inventory, capability or machine acceptance promise was added. The CNC copy reflects the current service-page intake guidance and calls out that a CAD-extension list is not published there.
 - The URL inventory contains 3,197 records: 2,724 sitemap routes and 473 discovered off-sitemap internal destinations. Per-row assessment scope is included so template checks are not represented as human copy review.
+- Follow-up review completed the remaining scoped actions: three CNC service pages now have distinct, source-backed guidance; 13 concise material pages were reviewed and kept with visible technical references; 60 paginated catalogue routes gained an H2 before card H3s; and 15 supplier listings were verified as already having a continuous heading hierarchy.
+- The 23 duplicate-heuristic Laminate URLs were checked against the local supplier records: each has a distinct An Cường code, canonical route and supplier source URL. They remain separate lookup pages; no redirect or canonical consolidation was warranted.
 
 ### Internal editorial rubric
 
@@ -17,14 +19,14 @@ The following scores are internal editorial estimates against the requested 100-
 | Gỗ ghép thanh | 15 | 18 | 19 | 14 | 14 | 9 | 4 | **93** |
 | MDF thường / chống ẩm | 15 | 19 | 20 | 14 | 14 | 9 | 4 | **95** |
 
-Scores reflect a source-backed general guide that avoids unsupported Tùng Phát specifications. Product-specific catalog facts and route-specific revisions remain follow-up work; they are not implied by these three pilot scores.
+Scores reflect source-backed general guides that avoid unsupported Tùng Phát specifications. They cover these three articles only; product-page and service-page editorial decisions are recorded separately in the URL audit and are not included in the article scores.
 
 ## Internal test evidence
 
 - `npx vitest run tests/article-editorial.test.ts tests/live-seo-migration-baseline.test.ts --maxWorkers=2` — **PASS**, 2 test files and 9 tests.
-- `npm run verify` — **PASS** (2026-12-02): lint, typecheck, 763 app tests, 314 supplier tests, 28 CMS integration tests, CMS Worker dry-run, static export, media and JS budgets, sitemap/canonical/metadata/schema checks, catalogue quality, internal links, and `git diff --check`.
+- `npm run verify` — **PASS** (2026-12-02): lint, typecheck, 779 app tests, 314 supplier tests, 28 CMS integration tests, CMS Worker dry-run, static export, media and JS budgets, sitemap/canonical/metadata/schema checks, catalogue quality, internal links, and `git diff --check`.
 - Static output checks: 3,661 routes generated; 2,724 sitemap URLs; 3,650 SEO-audited HTML pages; 0 invalid canonicals, duplicate titles/descriptions, broken internal links, invalid schema, sitemap errors, or AI crawler blockers. Internal-link validation covered 3,652 HTML files and 298,407 links with 0 HTTP errors and 0 redirects.
-- `npx playwright test e2e/editorial-experience.spec.ts --reporter=list` — **PASS**, 5 scenarios (2026-12-02): published article layout, article index, homepage CNC carousel, Acrylic diagram, and CMS preview. Responsive checks span 320–1536px; screenshots cover 390/768/1024/1440px. Assertions also verify all three article sitemap `lastmod` dates, high fetch priority for article and Acrylic hero images, and CMS preview rendering.
+- `npm run test:e2e` — **PASS**, 117 scenarios (2026-12-02), including published article layout, article index, homepage CNC carousel, Acrylic diagram, CMS preview, catalogue pagination headings, all three CNC service pages and citations, and material-page references. Responsive checks span 320–1920px; the editorial screenshots cover 390/768/1024/1440px.
 - Axe checks on the article header/reading region, listing header/content, and CNC carousel reported **0 serious or critical violations**. Carousel control targets measured at least 48 × 48px. The run found no page or hydration errors and no horizontal overflow at tested widths.
 - Impeccable detector run against changed editorial components and CSS — **0 findings**. Manual Hallmark review of the changed article, listing, carousel and Acrylic illustration surface found no critical, major, or minor anti-patterns; the existing Tùng Phát visual identity and reading structure remain intact.
 - `npm run images:check` — **PASS** for the delivered assets; it still reports unrelated oversized legacy source PNGs in the wider repository.
@@ -58,4 +60,4 @@ The static web-quality analyzer reported **0 actionable issues** across the four
 | Article listing | captured | captured | captured | captured | Category navigation, cards, image credit, contact/header/footer |
 | Acrylic product page | captured | captured | captured | captured | Concept diagram proportions, caption and overflow |
 
-After screenshots are in `evidence/after/`. The focused editorial Playwright suite and local visual checks passed; full-suite E2E, post-release production checks, GSC/indexation review, and field Core Web Vitals are not claimed by this pre-release QA run.
+After screenshots are in `evidence/after/`. The full Playwright suite and local visual checks passed. Post-release production checks, GSC/indexation review, and field Core Web Vitals remain pending deployment.

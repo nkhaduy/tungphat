@@ -27,6 +27,7 @@ export default async function CataloguePage({ params }: { params: Promise<{ page
     <Breadcrumbs compact items={[{ label: "Trang chủ", href: "/" }, { label: "Mã màu", href: "/catalogue/" }, { label: `Trang ${page}` }]} />
     <h1 className="mt-4 text-3xl font-extrabold text-forest-950">Mã màu vật liệu · trang {page}</h1>
     <p className="mt-2 text-sm text-slate-700">Các mã {((page - 1) * pageSize + 1).toLocaleString("vi-VN")}–{Math.min(page * pageSize, records.length).toLocaleString("vi-VN")} trong {records.length.toLocaleString("vi-VN")} mã màu.</p>
+    <h2 className="mt-8 text-xl font-bold text-forest-950">Danh sách mã màu trên trang {page}</h2>
     <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{items.map((entry) => <CatalogueMaterialCard key={entry.id} deferImages href={entry.canonicalRoute} supplierId={entry.supplierId} supplierName={entry.supplierName} code={entry.code} title={formatCatalogCardTitle(entry)} taxonomy={formatCatalogCardTaxonomy(entry)} thumbnail={entry.thumbnail} showSupplierName />)}</div>
     <div className="mt-8 flex flex-col gap-3 border-y border-slate-200 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p className="max-w-3xl text-slate-600">Danh sách lấy từ catalogue của các nhà cung cấp. Trang chi tiết từng mã hiển thị thông tin nguồn khi dữ liệu có sẵn.</p>

@@ -278,3 +278,43 @@ test("CMS preview stays noindex and waits for a trusted draft", async ({ page })
   await expect(page.getByText("Mở một nội dung trong CMS để xem bản nháp.")).toBeVisible();
   await expect(page.locator("[data-cms-preview='true']")).toHaveCount(0);
 });
+
+test("catalogue pagination headings follow a continuous hierarchy", async ({ page }) => {
+  const response = await page.goto("/catalogue/page/2/", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(200);
+  const levels = await page.locator("main h1, main h2, main h3").evaluateAll((headings) => headings.map((heading) => Number(heading.tagName.slice(1))));
+  expect(levels[0]).toBe(1);
+  expect(levels).toContain(2);
+  expect(levels.some((level, index) => index > 0 && level > levels[index - 1] + 1)).toBe(false);
+});
+
+test("CNC service pages explain distinct work scopes and cite technical sources", async ({ page }) => {
+  const routes = [
+    ["/gia-cong-cnc/", "Từ bản vẽ đến đường chạy dao"],
+    ["/cat-cnc-go/", "Đường bao, lỗ và rãnh trên chi tiết"],
+    ["/gia-cong-cnc-mdf/", "Cốt ván, mặt phủ và cạnh sau gia công"],
+  ] as const;
+  for (const [path, sectionTitle] of routes) {
+    const response = await page.goto(path, { waitUntil: "networkidle" });
+    expect(response?.status(), path).toBe(200);
+    await expect(page.getByRole("heading", { level: 2, name: sectionTitle })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "Tài liệu kỹ thuật liên quan" })).toBeVisible();
+    await expect(page.locator('a[href^="https://help.autodesk.com/"]').first()).toBeVisible();
+  }
+});
+
+test("material landing pages expose technical sources without duplicating body citations", async ({ page }) => {
+  const response = await page.goto("/van-mfc/", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(200);
+  const sources = page.getByRole("region", { name: "Tài liệu tham khảo" });
+  await expect(sources).toBeVisible();
+  await expect(sources.getByRole("link", { name: "Particleboard" })).toHaveAttribute("href", "https://www.compositepanel.org/products/particleboard/");
+  await expect(sources.getByRole("link", { name: "Thermally fused laminates (TFL)" })).toBeVisible();
+});
+
+test("CMS-managed solid wood panel page exposes technical references", async ({ page }) => {
+  const response = await page.goto("/go-ghep/", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(200);
+  const sources = page.getByRole("region", { name: "Tài liệu tham khảo" });
+  await expect(sources.getByRole("link", { name: "Solid wood panels: technical data sheet" })).toHaveAttribute("href", "https://www.dataholz.eu/fileadmin/dataholz/media/baustoffe/Datenblaetter_en/swp_en_01.pdf");
+});

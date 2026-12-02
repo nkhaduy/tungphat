@@ -12,6 +12,7 @@ import { ContentHero } from "@/components/content/ContentHero";
 import type { ContentEntry } from "@/lib/content";
 import type { ProductFrontmatter } from "@/lib/content-schema";
 import type { MaterialEditorial } from "@/lib/product-editorial";
+import { resolveMaterialEditorialReferences } from "@/lib/material-editorial-references";
 import { buildProductLandingSchema } from "@/lib/content-jsonld";
 import { allMaterialCards, homeProductCards } from "@/lib/product-taxonomy";
 import { absoluteMediaUrl } from "@/lib/media";
@@ -31,6 +32,7 @@ export function MaterialLanding({ product, editorial }: { product: ContentEntry<
   const publishedReading = (furtherReading[product.slug] ?? []).filter(([href]) => allMaterialCards.some((card) => card.href === href));
   const related = editorial.related.flatMap((slug) => homeProductCards.filter((card) => card.href === `/${slug}/`));
   const acrylicBody = product.slug === "acrylic" ? splitEditorialImage(product.body, "## Lưu ý khi lựa chọn") : [];
+  const references = resolveMaterialEditorialReferences(editorial.references).filter(({ url }) => !product.body.includes(`](${url})`));
   const productSchema = product.status === "guide" ? null : buildProductLandingSchema(product);
   const pageSchema = {
     ...webPageSchema({ path, name: product.title, description: product.excerpt, type: productSchema ? "WebPage" : "CollectionPage", primaryEntityId: productSchema ? schemaPageId(path, "product") : undefined }),
@@ -56,7 +58,7 @@ export function MaterialLanding({ product, editorial }: { product: ContentEntry<
             <figcaption className="mt-3 text-sm leading-6 text-slate-600">Sơ đồ khái niệm của một cấu trúc tấm phủ Acrylic gắn trên ván nền; cấu tạo cụ thể thay đổi theo dòng sản phẩm.</figcaption>
           </figure>
           <MarkdownContent className="max-w-[72ch]">{acrylicBody[1]}</MarkdownContent>
-        </> : <MarkdownContent className="max-w-[72ch]">{product.body}</MarkdownContent>}{publishedReading.length ? <nav aria-label="Tìm hiểu thêm" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">{publishedReading.map(([href, title]) => <Link key={href} href={href} className="text-sm font-bold text-forest-950 underline underline-offset-4">{title}</Link>)}</nav> : null}</div>
+        </> : <MarkdownContent className="max-w-[72ch]">{product.body}</MarkdownContent>}{publishedReading.length ? <nav aria-label="Tìm hiểu thêm" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">{publishedReading.map(([href, title]) => <Link key={href} href={href} className="text-sm font-bold text-forest-950 underline underline-offset-4">{title}</Link>)}</nav> : null}{references.length ? <section aria-labelledby="material-references-title" className="mt-10 border-t border-forest-900/10 pt-6"><h2 id="material-references-title" className="text-xl font-bold text-forest-950">Tài liệu tham khảo</h2><ul className="mt-4 grid gap-3 text-sm leading-6">{references.map(({ title, publisher, url }) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest-900 underline underline-offset-4">{title}</a><span className="ml-2 text-slate-600">— {publisher}</span></li>)}</ul></section> : null}</div>
         <aside className="rounded-xl border border-forest-900/15 bg-[#f7f8f5] p-6 lg:sticky lg:top-28" aria-labelledby="material-consult-title"><h2 id="material-consult-title" className="text-xl font-bold text-forest-950">Tư vấn {product.title}</h2><p className="mt-4 text-sm leading-7 text-slate-700">Gửi hạng mục, quy cách và số lượng cần dùng. Nếu có mã màu, ảnh mẫu hoặc bản vẽ, gửi kèm để trao đổi đúng vật liệu.</p>
           <div className="mt-5 grid gap-2"><Link href="/bao-gia/" className="inline-flex min-h-12 items-center justify-center gap-2 bg-forest-900 px-5 text-sm font-bold text-white hover:bg-forest-800">Gửi yêu cầu báo giá <ArrowRight size={17} aria-hidden="true" /></Link><TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="click_zalo" eventProperties={{ location: `${product.slug}_detail` }} className="inline-flex min-h-12 items-center justify-center gap-2 border border-forest-900/25 px-5 text-sm font-bold text-forest-950 hover:bg-white"><MessageCircle size={17} aria-hidden="true" />Liên hệ tư vấn</TrackedLink></div>
           <TrackedLink href={PHONE_HREF} eventName="click_phone" eventProperties={{ location: `${product.slug}_aside` }} className="mt-5 flex min-h-12 items-center gap-2 text-sm font-bold text-forest-950"><Phone size={17} aria-hidden="true" />{PHONE_DISPLAY}</TrackedLink>
