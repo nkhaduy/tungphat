@@ -19,5 +19,26 @@ describe("machine-readable knowledge index", () => {
       "https://cdn.mdftungphat.com/uploads/chi-nhanh-1.webp",
       "https://cdn.mdftungphat.com/uploads/chi-nhanh-2.webp",
     ]);
+
+    const expectedEditorialArticles = [
+      {
+        url: "https://gotungphat.com/bai-viet/chuan-bi-file-cnc/",
+        name: "File CNC gỗ: Từ bản vẽ CAD đến đường chạy dao",
+        description: "Bản vẽ CAD mô tả hình học và kích thước. CAM chọn cách cắt và tạo đường chạy dao; kiểm tra đơn vị, đường bao, lỗ, rãnh và mặt chuẩn trước khi gửi gia công.",
+      },
+      {
+        url: "https://gotungphat.com/bai-viet/go-ghep-la-gi/",
+        name: "Gỗ ghép thanh: cấu tạo, cách ghép và ứng dụng",
+        description: "Gỗ ghép thanh là tấm tạo từ nhiều thanh gỗ liên kết bằng keo. Cấu trúc ghép, hướng vân, mặt gỗ và điều kiện sử dụng quyết định cách chọn cho từng hạng mục.",
+      },
+      {
+        url: "https://gotungphat.com/bai-viet/mdf-thuong-va-chong-am/",
+        name: "MDF thường và MDF chống ẩm: khác nhau ở đâu?",
+        description: "MDF thường phù hợp để cân nhắc cho nội thất khô; loại chống ẩm được phân loại cho điều kiện ẩm theo từng sản phẩm. Cả cốt, lớp phủ và cạnh đều cần xem riêng.",
+      },
+    ];
+    for (const expected of expectedEditorialArticles) {
+      expect(index.pages.find((page) => page.url === expected.url)).toMatchObject({ ...expected, updatedAt: "2026-12-02" });
+    }
   });
 });

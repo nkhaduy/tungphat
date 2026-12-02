@@ -15,4 +15,4 @@ The source layout already used Tùng Phát's restrained green-and-neutral brand.
 
 ## Visual evidence
 
-Baseline screenshots in [`evidence/before/`](evidence/before/) cover the CNC, gỗ ghép, MDF and listing routes at 390, 768, 1024 and 1440px (An Cường gỗ ghép at 390 and 1440px). After screenshots at the same representative widths belong in [`evidence/after/`](evidence/after/); the route/viewport matrix and findings are recorded in [QA results](qa-results.md).
+Baseline screenshots in [`evidence/before/`](evidence/before/) cover the CNC, gỗ ghép, MDF and listing routes at 390, 768, 1024 and 1440px (An Cường gỗ ghép at 390 and 1440px). After screenshots for the three articles, article listing, homepage and Acrylic page at 390, 768, 1024 and 1440px are in [`evidence/after/`](evidence/after/); the route/viewport matrix and findings are recorded in [QA results](qa-results.md).

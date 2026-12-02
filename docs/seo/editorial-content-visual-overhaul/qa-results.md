@@ -22,12 +22,29 @@ Scores reflect a source-backed general guide that avoids unsupported Tùng Phát
 ## Internal test evidence
 
 - `npx vitest run tests/article-editorial.test.ts tests/live-seo-migration-baseline.test.ts --maxWorkers=2` — **PASS**, 2 test files and 9 tests.
-- `npm run verify` — **PASS** (2026-12-02): lint, typecheck, 761 app tests, 314 supplier tests, 28 CMS integration tests, CMS Worker dry-run, static export, media and JS budgets, sitemap/canonical/metadata/schema checks, catalogue quality, internal links, and `git diff --check`.
+- `npm run verify` — **PASS** (2026-12-02): lint, typecheck, 763 app tests, 314 supplier tests, 28 CMS integration tests, CMS Worker dry-run, static export, media and JS budgets, sitemap/canonical/metadata/schema checks, catalogue quality, internal links, and `git diff --check`.
 - Static output checks: 3,661 routes generated; 2,724 sitemap URLs; 3,650 SEO-audited HTML pages; 0 invalid canonicals, duplicate titles/descriptions, broken internal links, invalid schema, sitemap errors, or AI crawler blockers. Internal-link validation covered 3,652 HTML files and 298,407 links with 0 HTTP errors and 0 redirects.
-- `npx playwright test e2e/editorial-experience.spec.ts --reporter=list` — **PASS**, 5 scenarios (2026-12-02): published article layout, article index, homepage CNC carousel, Acrylic diagram, and CMS preview. Responsive checks span 320–1536px; screenshots cover 390/768/1024/1440px.
+- `npx playwright test e2e/editorial-experience.spec.ts --reporter=list` — **PASS**, 5 scenarios (2026-12-02): published article layout, article index, homepage CNC carousel, Acrylic diagram, and CMS preview. Responsive checks span 320–1536px; screenshots cover 390/768/1024/1440px. Assertions also verify all three article sitemap `lastmod` dates, high fetch priority for article and Acrylic hero images, and CMS preview rendering.
 - Axe checks on the article header/reading region, listing header/content, and CNC carousel reported **0 serious or critical violations**. Carousel control targets measured at least 48 × 48px. The run found no page or hydration errors and no horizontal overflow at tested widths.
 - Impeccable detector run against changed editorial components and CSS — **0 findings**. Manual Hallmark review of the changed article, listing, carousel and Acrylic illustration surface found no critical, major, or minor anti-patterns; the existing Tùng Phát visual identity and reading structure remain intact.
 - `npm run images:check` — **PASS** for the delivered assets; it still reports unrelated oversized legacy source PNGs in the wider repository.
+
+## Web Quality and Lighthouse
+
+Lighthouse CLI 13.6.0 / Chrome for Testing 1228 ran against the verified static export using mobile emulation. Each route was measured once; these are lab snapshots rather than field Core Web Vitals. The matching pre-release production baseline is in `performance.md`; post-release production measurements remain pending.
+
+| Route | Performance | Accessibility | Best practices | SEO | Agentic browsing | LCP | CLS | Transferred page bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | 92 | 100 | 100 | 100 | 100 | 3.4 s | 0.000 | 987 KiB |
+| `/bai-viet/` | 94 | 100 | 100 | 100 | 100 | 3.0 s | 0.000 | 876 KiB |
+| CNC article | 91 | 100 | 100 | 100 | 100 | 3.5 s | 0.000 | 405 KiB |
+| Gỗ ghép article | 91 | 100 | 100 | 100 | 100 | 3.5 s | 0.000 | 423 KiB |
+| MDF article | 92 | 100 | 100 | 100 | 100 | 3.4 s | 0.000 | 396 KiB |
+| `/acrylic/` | 91 | 100 | 100 | 100 | 100 | 3.5 s | 0.000 | 363 KiB |
+
+Local LCP is above Lighthouse's 2.5-second “good” threshold on these six lab runs. The local static server does not use the production Worker/CDN, compression, or cache path, so these LCP values cannot be compared directly with the live baseline. The post-deployment run on the same routes and Lighthouse setup is required to assess release impact. No field LCP, INP, CrUX, or Search Console result is claimed.
+
+The static web-quality analyzer reported **0 actionable issues** across the four article pages, homepage, and Acrylic page. Its 120 warnings were matches for the standard `http://www.w3.org/2000/svg` namespace in inline SVG, confirmed not to be HTTP resources. Lighthouse's previously missing `llms.txt` link signal now passes after the file was rewritten with canonical Markdown links. The hero image discovery audit also passes for image-led routes after adding explicit high fetch priority.
 
 ## Visual test matrix
 
@@ -39,4 +56,4 @@ Scores reflect a source-backed general guide that avoids unsupported Tùng Phát
 | Article listing | captured | captured | captured | captured | Category navigation, cards, image credit, contact/header/footer |
 | Acrylic product page | captured | captured | captured | captured | Concept diagram proportions, caption and overflow |
 
-After screenshots are in `evidence/after/`. Full Playwright E2E suite, production visual checks, GSC/indexation review, and field Core Web Vitals are not claimed by this QA run.
+After screenshots are in `evidence/after/`. The focused editorial Playwright suite and local visual checks passed; full-suite E2E, post-release production checks, GSC/indexation review, and field Core Web Vitals are not claimed by this pre-release QA run.

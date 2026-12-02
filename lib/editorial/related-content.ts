@@ -1,5 +1,6 @@
 import type { ArticleFrontmatter, ProductFrontmatter, ServicePageFrontmatter } from "@/lib/content-schema";
 import type { ContentEntry } from "@/lib/content";
+import { applyArticleEditorial } from "@/lib/editorial/article-editorial";
 
 export type EditorialRelatedItem = { href: string; label: string; kind: "Bài viết" | "Vật liệu" | "Dịch vụ" };
 type RelatedSources = {
@@ -9,7 +10,7 @@ type RelatedSources = {
 };
 
 export function resolveArticleRelatedItems(article: Pick<ArticleFrontmatter, "slug" | "relatedArticles" | "relatedProducts">, sources: RelatedSources): EditorialRelatedItem[] {
-  const articles = new Map(sources.articles.map((entry) => [entry.slug, entry]));
+  const articles = new Map(sources.articles.map(applyArticleEditorial).map((entry) => [entry.slug, entry]));
   const products = new Map(sources.products.map((entry) => [entry.slug, entry]));
   const servicePages = new Map(sources.servicePages.map((entry) => [entry.slug, entry]));
   const items: EditorialRelatedItem[] = [];

@@ -18,3 +18,18 @@ Measured 2026-12-02 in Chromium with Playwright at 1440 × 900, one fresh browse
 | `/acrylic/` | 456.5 KiB / 35 | 377.5 KiB / 35 | 101 / 540 ms / 0.000 | 1 / 32 ms / 0.000 |
 
 Do not treat local and live timing values as a controlled performance comparison: the local server removes network and CDN latency and uses a different cache/compression path. The transfer figures are useful as a same-browser directional check, with cross-origin resources omitted. A post-release live run will use the same route, viewport and script; field LCP/CLS/INP and Google Search Console are not measured here. No ranking or user-outcome gain is inferred.
+
+## Lighthouse before/after protocol
+
+Lighthouse CLI 13.6.0 with Chrome for Testing 1228 was run once per route on 2026-12-02, using mobile emulation and categories Performance, Accessibility, Best Practices, SEO, and Agentic Browsing. The production values below are the current site before release; the local values are from the verified static export and do not share the production Worker/CDN/compression/cache path. Repeat the same command against production after release before drawing performance conclusions.
+
+| Route | Production before: Perf / A11y / Best / SEO / Agentic | Production LCP / CLS / TBT / bytes | Local export: Perf / A11y / Best / SEO / Agentic | Local LCP / CLS / TBT / bytes |
+| --- | --- | --- | --- | --- |
+| `/` | 92 / 100 / 92 / 100 / 67 | 3.1 s / 0 / 0 ms / 1,028 KiB | 92 / 100 / 100 / 100 / 100 | 3.4 s / 0 / 10 ms / 987 KiB |
+| `/bai-viet/` | 97 / 100 / 92 / 100 / 67 | 2.0 s / 0 / 10 ms / 905 KiB | 94 / 100 / 100 / 100 / 100 | 3.0 s / 0 / 0 ms / 876 KiB |
+| CNC article | 98 / 100 / 92 / 100 / 67 | 1.8 s / 0 / 10 ms / 526 KiB | 91 / 100 / 100 / 100 / 100 | 3.5 s / 0 / 0 ms / 405 KiB |
+| Gỗ ghép article | 98 / 100 / 92 / 100 / 67 | 1.9 s / 0 / 0 ms / 522 KiB | 91 / 100 / 100 / 100 / 100 | 3.5 s / 0 / 0 ms / 423 KiB |
+| MDF article | 99 / 100 / 92 / 100 / 67 | 1.7 s / 0.023 / 10 ms / 496 KiB | 92 / 100 / 100 / 100 / 100 | 3.4 s / 0 / 0 ms / 396 KiB |
+| `/acrylic/` | 95 / 100 / 92 / 100 / 67 | 2.8 s / 0 / 10 ms / 459 KiB | 91 / 100 / 100 / 100 / 100 | 3.5 s / 0 / 0 ms / 363 KiB |
+
+The local run confirms all audited categories and image-discovery checks, but its LCP is 3.0–3.5 seconds and should not be read as a production regression or improvement. It includes a localhost server path instead of the production edge path. Agentic Browsing rose from 67 to 100 locally after `public/llms.txt` was updated to use canonical Markdown links; Best Practices rose from 92 to 100. Re-run Lighthouse live after deploying. These single-run lab snapshots do not establish field CWV, INP, or SEO ranking outcomes.

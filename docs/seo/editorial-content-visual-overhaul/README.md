@@ -6,7 +6,7 @@
 
 The complete production sitemap inventory contains **2,724 URLs**. An additional crawl checked **473 off-sitemap internal destinations**, for **3,197 URL records** in [`content-url-audit.csv`](content-url-audit.csv). All 2,724 sitemap URLs returned HTTP 200, self-canonicalized and had one H1 in the baseline crawl. Google indexation was not verified; sitemap presence is not proof of indexation. See the separate [executive summary](executive-summary.md).
 
-The three published knowledge articles were rewritten to answer their material or CNC search intent, cite technical sources, and use licensed photographs and original diagrams. The article index and shared article presentation were improved; mobile related links now follow the article body. The homepage CNC carousel and Acrylic page no longer use the pre-existing AI visuals found in those components. Six diagrams were authored as SVGs and delivered as WebP; three sourced photographs were optimized and integrated with visible credit and license information.
+The three published knowledge articles were rewritten to answer their material or CNC search intent, cite technical sources, and use licensed photographs and original diagrams. The article index and shared article presentation were improved; mobile related links now follow the article body. The homepage CNC carousel and Acrylic page no longer use the pre-existing AI visuals found in those components. Six diagrams were authored and are served directly as compact SVGs; three sourced photographs were optimized and integrated with visible credit, license and modification information.
 
 The site-wide route map is complete as a crawl and template-level disposition, with individual editorial review clearly distinguished from automated route evidence. The three published articles, article index and selected image/component changes received individual review. Most catalogue and other content URLs were reviewed through their route/template evidence, not line-by-line by an editor. See the CSV's `content_review_scope` column. In this inventory, `KEEP` means preserve in this release; it does not certify content quality. Classifications are triage recommendations grounded in route/template evidence and must not be read as 3,197 pages individually copy-edited.
 
@@ -30,7 +30,7 @@ The site-wide route map is complete as a crawl and template-level disposition, w
 - [Design system](design-system.md) · [SEO regression report](seo-regression.md)
 - [QA results](qa-results.md) · [performance comparison](performance.md)
 - [Release and rollback record](release.md)
-- [Before screenshots](evidence/before/) · after screenshots will be recorded in `evidence/after/` during browser QA.
+- [Before screenshots](evidence/before/) · [after screenshots](evidence/after/) cover the three articles, article index, homepage and Acrylic page at 390, 768, 1024 and 1440px.
 
 ## Release state
 

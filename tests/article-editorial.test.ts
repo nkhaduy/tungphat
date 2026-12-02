@@ -69,11 +69,13 @@ describe("article editorial overrides", () => {
 
   it("returns license and source captions for all Wikimedia photographs", () => {
     expect(getArticleFeaturedCaption("go-ghep-la-gi")).toMatchObject({
+      text: expect.stringContaining("đã thu nhỏ và chuyển sang WebP"),
       credit: "Kai Kemmann",
       license: "CC BY-SA 4.0",
       sourceUrl: expect.stringContaining("commons.wikimedia.org"),
     });
     expect(getArticleFeaturedCaption("mdf-thuong-va-chong-am")).toMatchObject({
+      text: expect.stringContaining("đã thu nhỏ và chuyển sang WebP"),
       credit: "Vaderluck",
       license: "CC BY-SA 3.0",
       sourceUrl: expect.stringContaining("commons.wikimedia.org"),
@@ -92,12 +94,19 @@ describe("article editorial overrides", () => {
       relatedItems: [{ href: "/go-ghep/", label: "Gỗ ghép", kind: "Vật liệu" }],
       editorialMediaCaptions: true,
     }));
+    const mdfHtml = renderToStaticMarkup(createElement(ArticleLanding, {
+      article: applyArticleEditorial(makeArticle("mdf-thuong-va-chong-am")),
+      relatedItems: [],
+      editorialMediaCaptions: true,
+    }));
     const contentStart = html.indexOf('id="article-content"');
     const contentEnd = html.indexOf("</section>", contentStart);
     const mobileRelated = html.indexOf('class="editorial-related-mobile container-shell lg:hidden"');
 
     expect(html).toContain("Kai Kemmann · CC BY-SA 4.0");
     expect(html).toContain('href="https://creativecommons.org/licenses/by-sa/4.0/"');
+    expect(html).toContain("Ảnh đã thu nhỏ và chuyển sang WebP");
+    expect(mdfHtml).toContain("Ảnh đã thu nhỏ và chuyển sang WebP");
     expect(mobileRelated).toBeGreaterThan(contentEnd);
     expect(html).toContain('class="hidden lg:block"');
   });

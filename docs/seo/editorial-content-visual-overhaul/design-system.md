@@ -9,7 +9,7 @@ Keep the existing Tùng Phát corporate palette and site header/footer. Treat ar
 - Existing `ArticleLanding` remains the shared server-rendered article view; `EditorialArticleCard` serves the listing and homepage.
 - Breadcrumb, H1, excerpt and publication metadata remain in the article header. No extra badges or repetitive CTA blocks were added.
 - TOC behavior remains conditional on article headings. Desktop keeps its sticky contents column; mobile retains the disclosure and puts related links after the body.
-- Markdown figures use their explanatory alt text and caption. Licensed photo credits link to both the source page and license. Original SVG diagrams are maintained with WebP delivery derivatives.
+- Markdown figures use their explanatory alt text and caption. Licensed photo credits link to both the source page and license. Original SVG diagrams are served directly; no raster derivatives are retained because the authored files are small.
 - Comparison tables use the existing scroll wrapper, avoiding page-wide horizontal overflow on narrow screens.
 - Listing cards use the CMS/editorial title and description with the new credited thumbnail. Related products and the contact flow remain unchanged.
 
@@ -19,4 +19,4 @@ Use the repository's existing Vietnamese-capable font stack and tokens; no font 
 
 ## Asset conventions
 
-Prefer responsive WebP for display and keep authored SVG source files alongside it. Every sourced photograph needs an adjacent visible author/source/license credit. Captions must say when an image is illustrative and must not imply that it depicts Tùng Phát equipment, stock or product batches. The acrylic diagram states that substrate and edge details vary by product.
+Use responsive WebP for photographs and serve small authored SVG diagrams directly from their source files. Every sourced photograph needs an adjacent visible author/source/license credit and a note when it has been modified. Captions must say when an image is illustrative and must not imply that it depicts Tùng Phát equipment, stock or product batches. The acrylic diagram states that substrate and edge details vary by product.

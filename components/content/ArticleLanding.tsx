@@ -84,7 +84,7 @@ export function ArticleLanding({ article, relatedItems = [], editorialMediaCapti
               <div id="article-content" className="editorial-content">
                 {article.featuredImage ? <figure className="editorial-featured-figure">
                   <div className="editorial-featured-media">
-                    <Image src={resolveEditorialMedia(article.featuredImage, "featured")} alt={article.featuredImageAlt} fill priority sizes="(max-width: 1023px) 100vw, 48rem" className="object-cover" />
+                    <Image src={resolveEditorialMedia(article.featuredImage, "featured")} alt={article.featuredImageAlt} fill priority fetchPriority="high" sizes="(max-width: 1023px) 100vw, 48rem" className="object-cover" />
                   </div>
                   {featuredCaption ? <figcaption className="editorial-featured-caption">{featuredCaption.text} <EditorialImageCredit caption={featuredCaption} /></figcaption> : null}
                 </figure> : null}

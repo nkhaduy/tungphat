@@ -25,11 +25,28 @@ function articlePathsFromSitemap(xml: string) {
     .map((match) => `/bai-viet/${match[1]}/`);
 }
 
+function sitemapLastModifiedByPath(xml: string) {
+  return new Map([...xml.matchAll(/<url>([\s\S]*?)<\/url>/gu)].flatMap((match) => {
+    const path = match[1].match(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/u)?.[1];
+    const lastModified = match[1].match(/<lastmod>([^<]+)<\/lastmod>/u)?.[1];
+    return path && lastModified ? [[path, lastModified] as const] : [];
+  }));
+}
+
 test("every published article uses the shared editorial layout and remains responsive", async ({ page, request }) => {
   const sitemapResponse = await request.get("/sitemap.xml");
   expect(sitemapResponse.ok()).toBe(true);
-  const paths = articlePathsFromSitemap(await sitemapResponse.text());
+  const sitemapXml = await sitemapResponse.text();
+  const paths = articlePathsFromSitemap(sitemapXml);
   expect(paths.length).toBeGreaterThan(0);
+  const lastModifiedByPath = sitemapLastModifiedByPath(sitemapXml);
+  for (const path of [
+    "/bai-viet/chuan-bi-file-cnc/",
+    "/bai-viet/go-ghep-la-gi/",
+    "/bai-viet/mdf-thuong-va-chong-am/",
+  ]) {
+    expect(lastModifiedByPath.get(path), `${path} sitemap lastmod`).toBe("2026-12-02");
+  }
 
   const hydrationErrors: string[] = [];
   const pageErrors: string[] = [];
@@ -86,6 +103,7 @@ test("every published article uses the shared editorial layout and remains respo
 
     const articleImages = page.locator("#article-content img");
     await expect(page.locator(".editorial-featured-media img")).toHaveAttribute("src", /^\/images\/editorial\/.+\.webp$/u);
+    await expect(page.locator(".editorial-featured-media img")).toHaveAttribute("fetchpriority", "high");
     for (const image of await articleImages.all()) {
       await expect(image).toHaveAttribute("alt");
     }
@@ -243,6 +261,7 @@ test("Acrylic diagram is labeled and remains responsive", async ({ page }) => {
   const response = await page.goto("/acrylic/", { waitUntil: "networkidle" });
   expect(response?.status()).toBe(200);
   const diagram = page.locator('img[src="/images/editorial/acrylic-panel-construction.svg"]');
+  await expect(page.locator("main#noi-dung-chinh section.relative.isolate > img")).toHaveAttribute("fetchpriority", "high");
   await expect(diagram).toHaveAttribute("alt", /lớp bề mặt Acrylic/u);
   await expect(page.locator("figure").filter({ has: diagram }).locator("figcaption")).toContainText("cấu tạo cụ thể thay đổi theo dòng sản phẩm");
   await expect.poll(() => diagram.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBe(1200);

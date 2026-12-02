@@ -16,4 +16,12 @@ Automated heading analysis found 60 paginated listing pages with an H1-to-H3 ski
 
 ## Post-build checks
 
-Record output from `npm run verify` and the built static metadata/link checks here after execution. After deployment, record live response, canonical, robots, schema, sitemap and redirects in `release.md`. Until those checks run, post-release SEO status is pending.
+`npm run verify` passed on 2026-12-02 after the editorial and metadata fixes:
+
+- Static export generated 3,661 routes and validated 2,724 sitemap URLs.
+- 3,650 HTML pages were audited: 2,724 indexable and 926 noindex, with 0 invalid canonicals, duplicate title/description metadata, broken internal links, schema errors, sitemap errors, or AI crawler blockers.
+- Structured data validation covered 3,651 documents. Internal link validation covered 3,652 HTML files and 298,407 links with 0 HTTP errors or redirects.
+- Targeted regression tests cover article display dates, `knowledge.json` title/excerpt/date, related-article labels, sitemap `lastmod`, hero image fetch priority, image adaptation captions, and canonical Markdown links in `llms.txt`.
+- Focused Playwright checks passed for the published pages, responsive widths, metadata, sitemap dates, image priority and CMS preview. Lighthouse SEO scored 100 on all six audited routes.
+
+These are pre-release build results. Live response, canonical, robots, schema, sitemap, knowledge endpoint, `llms.txt`, and legacy-domain redirect checks remain pending in `release.md`. GSC indexed status is unknown; Lighthouse is a lab audit and does not establish rankings or field CWV.

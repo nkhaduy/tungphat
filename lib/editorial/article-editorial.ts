@@ -227,14 +227,14 @@ const articleFeaturedCaptions: Record<string, EditorialImageCaption> = {
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   "go-ghep-la-gi": {
-    text: "Tấm gỗ ghép cạnh với các thanh liền kề và lỗ khoan trên mẫu. Ảnh minh họa, không phải mẫu hàng Tùng Phát.",
+    text: "Ảnh đã thu nhỏ và chuyển sang WebP để sử dụng trên trang. Minh họa vật liệu, không phải mẫu hàng Tùng Phát.",
     credit: "Kai Kemmann",
     license: "CC BY-SA 4.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Ahorn_Leimholzplatte_(ehemals_Seitenteil_eines_Betts)_02.jpg",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   "mdf-thuong-va-chong-am": {
-    text: "Tấm MDF mộc nhìn rõ mặt và cạnh có lõi sợi. Ảnh minh họa vật liệu, không đại diện một mã hàng cụ thể.",
+    text: "Ảnh đã thu nhỏ và chuyển sang WebP để sử dụng trên trang. Minh họa vật liệu, không đại diện một mã hàng cụ thể.",
     credit: "Vaderluck",
     license: "CC BY-SA 3.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:MDF_Sample.jpg",
