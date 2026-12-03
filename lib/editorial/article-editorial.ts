@@ -21,7 +21,7 @@ export const articleEditorialOverrides: Record<string, ArticleOverride> = {
     seoTitle: "Chuẩn bị file CNC gỗ: bản vẽ và đường gia công | Tùng Phát",
     seoDescription: "Phân biệt bản vẽ CAD với chương trình CNC, cách ghi đơn vị, đường bao, lỗ và rãnh để xưởng đọc đúng ý đồ gia công.",
     featuredImage: "/images/editorial/photography/cnc-machine-woodshop.webp",
-    featuredImageAlt: "Máy CNC đang gia công một tấm gỗ trong xưởng mộc",
+    featuredImageAlt: "Ảnh minh họa máy CNC gia công ván gỗ",
     updatedAt: "2026-12-02",
     body: `## Bản vẽ CAD và chương trình CNC có vai trò khác nhau
 
@@ -87,19 +87,17 @@ Một tấm thường gồm các thanh gỗ đã được xẻ, sấy và gia c�
 
 Trên mặt tấm, đường nối dài giữa hai thanh cho biết vị trí ghép cạnh. Một mối finger joint nằm dọc theo chiều dài của thanh sẽ tạo các đường răng lược nhỏ. Hai dấu ghép này có thể cùng xuất hiện trên một tấm: finger joint nối chiều dài thanh, còn ghép cạnh kết hợp nhiều thanh thành bề rộng.
 
-![Các thanh gỗ xẻ được trưng bày trong xưởng mộc](/images/editorial/photography/wooden-boards-workshop.webp)
+## Gỗ nguyên liệu làm gỗ ghép thanh
 
-*Thanh gỗ xẻ trong xưởng mộc*
+Nguyên liệu là gỗ tự nhiên được xẻ thành thanh, sấy và kiểm tra trước khi ghép. Nhà sản xuất chọn phôi theo chiều dày, màu sắc, mắt gỗ và tình trạng nứt; sau đó bào phẳng mặt và xén cạnh để các thanh tiếp xúc đều. Cách chọn phôi ảnh hưởng đến nhịp vân trên tấm và độ đồng đều của bề mặt sau khi hoàn thiện.
+
+![Các tấm gỗ xẻ trong xưởng mộc](/images/editorial/photography/wooden-boards-workshop.webp)
+
+*Các tấm gỗ xẻ trong xưởng mộc*
 
 ## Quy trình sản xuất gỗ ghép thanh
 
-Người sản xuất bắt đầu bằng việc xẻ gỗ thành thanh có kích thước phù hợp, sau đó sấy và phân loại theo chất lượng. Độ ẩm, mắt gỗ, nứt đầu và sắc độ đều ảnh hưởng đến việc thanh nào được giữ lại, cắt ngắn hoặc xếp cùng một mặt.
-
-Nếu thanh gỗ chưa đủ chiều dài, đầu thanh được phay răng lược, phủ keo và ép nối thành đoạn dài hơn. Những thanh đạt yêu cầu tiếp tục được bào cạnh, trải keo ở mặt ghép rồi xếp song song để tạo bề rộng tấm. Máy ép giữ các thanh sát nhau trong thời gian keo đóng rắn; công đoạn cuối thường gồm bào phẳng, chà nhám và kiểm tra kích thước.
-
-![Thanh gỗ di chuyển trên dây chuyền sản xuất](/images/editorial/photography/wood-processing-conveyor.webp)
-
-*Thanh gỗ trên dây chuyền sản xuất*
+Thanh đã được chọn và gia công cạnh sẽ được nối đầu nếu cần tăng chiều dài. Đầu thanh được phay răng lược, phủ keo rồi ép thành đoạn dài hơn. Những thanh này được xếp song song, ghép cạnh để tạo bề rộng tấm và ép giữ đến khi keo đóng rắn. Công đoạn hoàn thiện gồm bào phẳng hai mặt, chà nhám và kiểm tra kích thước.
 
 ## Các phương pháp ghép gỗ phổ biến
 
@@ -150,10 +148,6 @@ Khi thiết kế mặt bàn, cánh tủ hoặc kệ, kích thước tấm chỉ 
 Mặt bàn làm việc, bàn ăn và mặt kệ là những ứng dụng dễ thấy vì bề mặt rộng để lộ rõ đường vân và nhịp ghép. Tấm có thể được cắt theo hình chữ nhật, bo góc hoặc tạo biên dạng; cạnh để mộc, soi cạnh hay sơn phủ sẽ cho hình thức khác nhau.
 
 Trong tủ và kệ, gỗ ghép có thể dùng cho cánh, mặt ngăn kéo, đợt kệ và vách trang trí. Với kệ dài, kết cấu đỡ và tải sử dụng cần được tính cùng độ dày; với cánh tủ, màu sắc và hướng thanh ảnh hưởng đến vẻ liền mạch giữa các cánh đặt cạnh nhau.
-
-![Bàn làm việc và hệ tủ trong không gian nội thất](/images/editorial/photography/wooden-furniture-interior.webp)
-
-*Bàn làm việc và hệ tủ trong không gian nội thất*
 
 ## Gỗ ghép thanh khác MDF và plywood thế nào?
 
@@ -222,7 +216,7 @@ Khi cần cắt hoặc CNC, đánh dấu mặt nhìn thấy, cạnh cần hoàn 
 
 const articleFeaturedCaptions: Record<string, EditorialImageCaption> = {
   "chuan-bi-file-cnc": {
-    text: "Máy CNC đang gia công tấm gỗ",
+    text: "Ảnh minh họa máy CNC",
     credit: "",
   },
   "go-ghep-la-gi": {

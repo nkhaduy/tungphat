@@ -59,6 +59,9 @@ describe("article editorial overrides", () => {
     expect(panel.body).toContain("finger joint");
     expect(panel.body).toContain("Các phương pháp ghép gỗ phổ biến");
     expect(panel.body).toContain("finger joint nối chiều dài thanh");
+    expect(panel.body).toContain("Các tấm gỗ xẻ trong xưởng mộc");
+    expect(panel.body).not.toContain("wood-processing-conveyor.webp");
+    expect(panel.body).not.toContain("wooden-furniture-interior.webp");
     expect(panel.body).not.toContain("wood-panel-construction.svg");
     expect(panel.featuredImage).toBe("/sanpham-media/go-ghep-cao-su.webp");
     expect(mdf.body).toContain("MDF.H");
@@ -78,7 +81,7 @@ describe("article editorial overrides", () => {
       credit: "",
     });
     expect(getArticleFeaturedCaption("chuan-bi-file-cnc")).toMatchObject({
-      text: "Máy CNC đang gia công tấm gỗ",
+      text: "Ảnh minh họa máy CNC",
       credit: "",
     });
   });

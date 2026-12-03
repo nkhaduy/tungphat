@@ -163,6 +163,8 @@ const materialSectionLabels: Record<string, { structure: string; applications: s
   "go-ghep-tram": { structure: "Đặc điểm tấm gỗ ghép tràm", applications: "Ứng dụng gỗ ghép tràm", selection: "Chọn gỗ ghép tràm theo mặt sử dụng" },
   "acrylic": { structure: "Cấu tạo bề mặt Acrylic", applications: "Acrylic trong thiết kế nội thất", selection: "Chọn màu và bề mặt Acrylic" },
   "van-plywood": { structure: "Cấu tạo các lớp của Plywood", applications: "Ứng dụng Plywood trong nội thất", selection: "Chọn Plywood theo cấu tạo tấm" },
+  "pvc-film-pet": { structure: "Phân biệt PVC Film và PET", applications: "Ứng dụng của PVC Film và PET", selection: "Chọn màng theo ván nền và cách hoàn thiện" },
+  "chi-nep-nhua": { structure: "Vật liệu và màu sắc chỉ dán cạnh", applications: "Ứng dụng của chỉ dán cạnh", selection: "Chọn chỉ cạnh theo màu và độ dày tấm" },
 };
 
 /** One public record per slug. CMS owns visibility and lifecycle for existing records;
@@ -181,8 +183,8 @@ export function mergeProductEditorial(cmsProducts: ContentEntry<ProductFrontmatt
     if (cmsManaged.has(slug) && !cms) continue;
     const image = imageIndex[slug as keyof typeof imageIndex];
     const headings = materialSectionLabels[slug] ?? {
-      structure: `Đặc điểm cấu tạo của ${card.title}`,
-      applications: `${card.title} trong sản xuất nội thất`,
+      structure: `Đặc điểm của ${card.title}`,
+      applications: `Ứng dụng của ${card.title}`,
       selection: `Chọn ${card.title} theo hạng mục sử dụng`,
     };
     const body = [

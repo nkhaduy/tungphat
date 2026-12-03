@@ -236,7 +236,9 @@ test("homepage CNC feature uses a real photograph with a short caption", async (
   expect(response?.status()).toBe(200);
   const feature = page.locator("figure").filter({ has: page.locator('img[src*="cnc-machine-woodshop.webp"]') });
   await expect(feature).toBeVisible();
-  await expect(feature.locator("figcaption")).toHaveText("Máy CNC gia công tấm gỗ");
+  await expect(feature.locator("figcaption")).toHaveText("Ảnh minh họa máy CNC");
+  await expect(page.getByText(/Tùng Phát cắt ván thành hông, nóc, đáy và đợt kệ/)).toBeVisible();
+  await expect(page.getByText(/đáp ứng nhu cầu gia công vật liệu gỗ cho nhiều hạng mục nội thất/)).toHaveCount(0);
   expect(await page.locator('img[src*="/images/cnc/"], img[src*="acrylic-kitchen-ai"]').count()).toBe(0);
   expect(await page.locator('figure img[src$=".svg"]').count()).toBe(0);
 
