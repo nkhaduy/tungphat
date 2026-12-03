@@ -35,7 +35,7 @@ test("homepage matches the approved hero, ten cards, navigation, and Zalo quote 
 
   const hero = page.locator("#trang-chu");
   const heading = (await hero.getByRole("heading", { level: 1 }).innerText()).replace(/\s+/gu, " ").trim();
-  expect(heading).toMatch(/^Ván gỗ công nghiệp\s*&\s*gia công CNC$/u);
+  expect(heading).toMatch(/^Ván gỗ công nghiệp\s+và gia công CNC$/u);
   await expect(hero.getByText(/Tùng Phát chuyên cung cấp đa dạng vật liệu gỗ công nghiệp/u)).toBeVisible();
   await expect(hero.getByRole("link", { name: /Xem mã màu/u })).toBeVisible();
   await expect(hero.getByRole("link", { name: /Liên hệ báo giá/u })).toHaveAttribute("href", /zalo\.me/u);
