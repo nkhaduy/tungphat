@@ -3,13 +3,14 @@ import { materialBodyOverrides, materialAdditionalSections } from "@/lib/content
 import { extraMaterialGuidance } from "@/lib/material-wave2";
 import fs from "node:fs";
 
-describe("mapped AEO material answers", () => {
-  it("defines MDF and compares the substrate separately from the Melamine surface", () => {
+describe("mapped material editorial copy", () => {
+  it("defines MDF in prose and compares the substrate separately from the Melamine surface", () => {
     const body = materialBodyOverrides["van-mdf"];
-    expect(body).toMatch(/MDF là ván sợi gỗ/u);
-    expect(body).toMatch(/## MDF phủ Melamine và MFC khác nhau ở điểm nào\?/u);
-    expect(body).toMatch(/\| Cốt ván \| Ván sợi MDF \| Ván dăm \|/u);
-    expect(body).toMatch(/\| Bề mặt \| Melamine \| Melamine \|/u);
+    expect(body).toMatch(/MDF là tấm ván được ép từ sợi gỗ và chất kết dính/u);
+    expect(body).toMatch(/## MDF là gì\?/u);
+    expect(body).toMatch(/## MDF phủ Melamine và MFC khác nhau ở phần cốt/u);
+    expect(body).toMatch(/\| Cốt ván \| Sợi gỗ ép thành tấm MDF \| Hạt dăm gỗ ép thành tấm \|/u);
+    expect(body).toMatch(/\| Bề mặt \| Lớp Melamine trang trí \| Lớp Melamine trang trí \|/u);
   });
 
   it("directly defines MFC on the mapped Okal page and links to the MDF comparison", () => {
@@ -19,9 +20,13 @@ describe("mapped AEO material answers", () => {
     expect(extraMaterialGuidance["van-mfc"]).not.toMatch(/^\|/mu);
   });
 
-  it("answers the green-core identification question directly", () => {
-    expect(materialAdditionalSections["mdf-chong-am"]).toMatch(/## Lõi xanh có đủ để xác định MDF thuộc loại chống ẩm nào không\?/u);
-    expect(materialAdditionalSections["mdf-chong-am"]).toMatch(/Không\./u);
+  it("explains green-core identification in a topic-led section", () => {
+    const body = materialBodyOverrides["mdf-chong-am"];
+    expect(body).toMatch(/## Lõi xanh và nhãn sản phẩm/u);
+    expect(body).toMatch(/Màu sắc giúp phân biệt nhanh trên mẫu/u);
+    expect(body).toMatch(/MEDITE MR.*MDF\.H/u);
+    expect(body).not.toMatch(/## Lõi xanh có đủ để xác định MDF thuộc loại chống ẩm nào không\?/u);
+    expect(materialAdditionalSections["mdf-chong-am"]).not.toMatch(/## Lõi xanh có đủ để xác định MDF thuộc loại chống ẩm nào không\?/u);
   });
 
   it("lets material guide content shrink around scrollable Markdown tables", () => {

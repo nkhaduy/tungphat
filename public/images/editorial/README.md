@@ -1,7 +1,5 @@
-# Editorial image assets
+# Editorial photography
 
-The editorial photo derivatives and original technical diagrams here are tracked in [`image-asset-manifest.csv`](../../../docs/seo/editorial-content-visual-overhaul/image-asset-manifest.csv) and [`image-licensing.md`](../../../docs/seo/editorial-content-visual-overhaul/image-licensing.md).
+Current editorial photographs and their reuse records are listed in [`image-asset-manifest.csv`](../../../docs/seo/editorial-quality-correction/image-asset-manifest.csv). The previous release's Commons photographs and hand-drawn SVG diagrams are historical only; the diagrams and their visible credits have been removed from the current pages.
 
-- Three Wikimedia photographs are delivered as optimized WebP and credited visibly in article/carousel UI.
-- Six original SVG diagrams are served directly; they are small, responsive vectors. No AI image generation was used.
-- The six unused WebP diagram conversions were removed because they were larger than the source SVG.
+No AI-generated or AI-edited image is used by the editorial correction. If no accurate photograph has verified commercial reuse terms, the page explains the detail in prose and records the image gap rather than substituting a synthetic image or diagram.

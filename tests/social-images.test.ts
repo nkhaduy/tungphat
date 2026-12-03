@@ -19,20 +19,20 @@ describe("createSocialImage", () => {
     });
   });
 
-  it("uses registered dimensions for the new editorial photographs", () => {
-    expect(createSocialImage({ url: "/images/editorial/cnc-router-woodcut.webp", alt: "Ảnh CNC" })).toMatchObject({
-      width: 1600,
-      height: 1067,
+  it("uses registered dimensions for the corrected article photographs", () => {
+    expect(createSocialImage({ url: "/images/editorial/photography/cnc-machine-woodshop.webp", alt: "Máy CNC gia công gỗ" })).toMatchObject({
+      width: 1800,
+      height: 1200,
       type: "image/webp",
     });
-    expect(createSocialImage({ url: "/images/editorial/edge-glued-panel.webp", alt: "Ảnh gỗ ghép" })).toMatchObject({
-      width: 901,
-      height: 1000,
+    expect(createSocialImage({ url: "/sanpham-media/go-ghep-cao-su.webp", alt: "Bề mặt gỗ ghép cao su" })).toMatchObject({
+      width: 1200,
+      height: 677,
       type: "image/webp",
     });
-    expect(createSocialImage({ url: "/images/editorial/mdf-sample.webp", alt: "Ảnh MDF" })).toMatchObject({
-      width: 1280,
-      height: 960,
+    expect(createSocialImage({ url: "/sanpham-media/mdf-chong-am.webp", alt: "MDF chống ẩm" })).toMatchObject({
+      width: 1200,
+      height: 1200,
       type: "image/webp",
     });
   });

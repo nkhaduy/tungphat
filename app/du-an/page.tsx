@@ -22,13 +22,6 @@ export default async function ProjectsPage() {
       <JsonLd data={[webPageSchema({ path: "/du-an", name: projectsTitle, description: projectsDescription, type: "CollectionPage" }), breadcrumbSchema([{ name: "Trang chủ", path: "/" }, { name: "Xưởng thực tế", path: "/du-an" }])]} />
       <SiteShell>
         <PageHero compact breadcrumbs={[{ label: "Trang chủ", href: "/" }, { label: "Xưởng thực tế" }]} eyebrow="Hình ảnh thực tế" title={projectsTitle} description="Xem máy CNC, mặt tiền hai chi nhánh và các dự án đã được phép giới thiệu. Ảnh cho bạn hình dung phần việc và nơi liên hệ trước khi gửi file hoặc quy cách." />
-        <section data-answer-block className="border-b border-forest-900/10 bg-[#edf4ef] py-8" aria-labelledby="projects-answer-title">
-          <div className="container-shell max-w-4xl">
-            <p className="text-xs font-extrabold uppercase tracking-[.15em] text-wood-600">Trả lời nhanh</p>
-            <h2 id="projects-answer-title" className="mt-2 text-2xl font-extrabold text-forest-950">Bạn sẽ xem được gì trên trang này?</h2>
-            <p className="mt-3 text-base leading-8 text-slate-700">Có ảnh máy CNC tham khảo, mặt tiền tại 14 Tam Bình và 81B Tam Bình, cùng các dự án có thông tin được phép chia sẻ. Hãy xem ảnh để nhận diện nhóm công việc, sau đó gửi file hoặc quy cách nếu cần trao đổi chi tiết.</p>
-          </div>
-        </section>
         <section className="section-space bg-[#f7f8f5]">
           <div className="container-shell">
             <SectionHeader eyebrow="Kho, xưởng và chi nhánh" title="Những gì có thể nhìn thấy từ ảnh" description="Ảnh được chú thích theo nội dung quan sát được: máy CNC tham khảo và mặt tiền hai địa điểm trên đường Tam Bình." />

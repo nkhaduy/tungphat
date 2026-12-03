@@ -1,4 +1,6 @@
-# Editorial, content and visual overhaul
+# Editorial, content and visual overhaul — historical release record
+
+This directory records the previous release and its screenshots, image sources, and verification. The previous release's visitor-facing SVG diagrams and Wikimedia image captions have since been retired. Current editorial corrections, asset permissions, and release verification are maintained in [`editorial-quality-correction`](../editorial-quality-correction/README.md).
 
 **Scope:** production website `https://gotungphat.com/` and the static-site source that serves it. **Baseline:** production crawl captured 2026-12-01; visual snapshots are in [`evidence/before/`](evidence/before/). This release does not change routes, canonical domains, publication dates, catalogue data, CMS records, redirects or robots directives.
 

@@ -1,6 +1,6 @@
 ---
 name: tung-phat-writing
-description: Write, rewrite, audit, or SEO-optimize Vietnamese content for Tùng Phát (MDF, MFC, Plywood, gỗ ghép, Melamine/Laminate/Acrylic/Veneer, CNC, category/product/service/local/knowledge pages). Use a natural trade-expert voice, buyer-first structure, local Thủ Đức context, and strict fact safety. Avoid generic AI/SEO copy.
+description: Use when writing or auditing Vietnamese Tùng Phát website copy, especially when headings sound answer-like, prose feels generic or repetitive, caveats or CTAs repeat, captions expose asset notes, or material explanations lack trade-specific depth.
 ---
 
 # Tùng Phát Writing
@@ -13,7 +13,7 @@ The target voice is:
 
 > **Người bán ván hiểu vật liệu và xưởng, nói rõ cho khách chọn đúng – gọn, thực tế, có kinh nghiệm, không tự tâng bốc.**
 
-The reader should feel that Tùng Phát understands what they are buying, what can go wrong in fabrication, what information is needed for a quote, and which option is practical for the job.
+The reader should understand the material, how its construction or finish affects use, and which distinctions matter for the page's subject. Explain quote inputs only on a page whose purpose includes preparing or requesting a job.
 
 ## When to use this skill
 
@@ -59,61 +59,36 @@ Avoid switching between “bạn”, “quý khách”, “khách hàng”, “n
 
 ---
 
-## 2. What to learn from competitors — and what NOT to copy
+## 2. Editorial benchmarks
 
-Competitors are references for **communication patterns only**, never a source of Tùng Phát facts.
+Competitor sites are references for **editorial and visual patterns only**, never a source of Tùng Phát facts.
 
-### KES Group — keep
+### Primary benchmark: ACC Panel
 
-- answer the section question early;
-- explain technical distinctions clearly;
-- use tables only when comparison genuinely becomes easier;
-- connect material properties to real applications.
+The primary reference is the ACC Panel article about gỗ ghép thanh: https://accpanel.vn/go-ghep-thanh-la-gi-uu-nhuoc-diem-phan-loai-va-ung-dung-tai-da-nang/
 
-### KES Group — avoid
+Study its Vietnamese trade-publication voice, natural lead, readable paragraphs, topic-led heading hierarchy, practical explanations, placement of photographs, concise captions, and restrained editorial layout. These are patterns to learn from, not a mandatory section template. The benchmark is a style reference: do not borrow its product claims, measurements, standards, or distinctive wording.
 
-- repeated formula: “X gồm … Sau đây … giúp bạn …”;
-- starting every H2 with a dictionary-style definition;
-- turning every paragraph into a perfectly symmetrical SEO block;
-- repeating the brand/product series in every section.
+### Secondary benchmarks: An Cường and Gỗ Minh Long
 
-### Hoàng Sơn Lâm — keep
+- An Cường: https://ancuong.com/kien-thuc/vat-lieu/go-ghep-thanh.html
+- Gỗ Minh Long: https://gominhlong.com/gia-go-ghep/
 
-- direct commercial language;
-- product-first hierarchy;
-- clear local/service-area context;
-- easy movement from product interest to contact.
+Use these as secondary examples of organizing material education and showing the relationship between construction, surface, use, and product context. Their factual claims still require independent verification.
 
-### Hoàng Sơn Lâm — avoid
+### Keep
 
-- keyword-stuffed titles or location chains;
-- unsupported “giá cạnh tranh”, “tiêu chuẩn khắt khe”, etc.;
-- copying category wording just because it ranks.
+- Explain what a material is, how it is constructed, what a reader can see on a sample, and where the distinction matters.
+- Use complete Vietnamese paragraphs and images placed beside the explanation they support.
+- Use a table when the reader is comparing materially different features or applications.
+- Let article length and structure follow the subject; a useful section need not end with a summary.
 
-### Vật Liệu Lộc Phát — keep
+### Avoid
 
-- conversational transitions;
-- practical explanations for non-specialists;
-- straightforward product → use case → price/contact flow.
-
-### Vật Liệu Lộc Phát — avoid
-
-- generic openers such as “Ngày nay…”, “Đặc biệt là…”;
-- absolute claims like lifespan, health safety, termite/water resistance without evidence;
-- filler conclusions and sales clichés.
-
-### Hoàng Gia — keep
-
-- short benefit blocks;
-- scannable product/use-case sections;
-- simple wording that does not require specialist knowledge.
-
-### Hoàng Gia — avoid
-
-- “đơn vị hàng đầu”, “hoàn hảo”, “tối ưu”, “bền đẹp”, “đồng hành cùng bạn” style claims;
-- decorative adjectives that do not help a purchasing decision.
-
-Never imitate a competitor's distinctive wording sentence-for-sentence.
+- Copying distinctive wording, heading sequences, graphics, or images.
+- Treating a benchmark page as technical evidence.
+- Turning a readable article into a search-result outline, sales checklist, or catalogue of warnings.
+- Reusing one identical heading template for every material.
 
 ---
 
@@ -155,7 +130,7 @@ Do not repeat words like:
 
 These are allowed only where uncertainty truly matters: **stock, current price, exact supplier SKU, lot-dependent dimensions/finish, machining feasibility, lead time**.
 
-If several uncertainties apply to one page, consolidate them into **one natural note near the quote/contact CTA** instead of adding a caveat to every section.
+If several uncertainties apply to a commercial page, consolidate them into **one natural note near an existing quote/contact CTA** instead of adding a caveat to every section. Do not add a CTA merely to create a place for a disclaimer.
 
 Example:
 
@@ -229,8 +204,9 @@ If an exact fact is not verified, either omit it or write the useful stable fact
 
 Prefer:
 
-- “MDF chống ẩm chịu môi trường ẩm tốt hơn MDF thường; không nên hiểu là ván chống nước hoàn toàn.”
+- “MDF chống ẩm được dùng cho một số hạng mục ở nơi có độ ẩm cao hơn phòng khô. Đây không phải ván chống nước và không phù hợp để ngâm nước.”
 - “Melamine là lớp bề mặt trang trí; khả năng chịu ẩm còn phụ thuộc cốt ván, cạnh và điều kiện sử dụng.”
+- “MFC là cách gọi thương mại phổ biến cho ván dăm phủ Melamine; kiểm tra cấu tạo của đúng dòng sản phẩm khi cần mô tả chính xác.”
 
 Avoid:
 
@@ -257,17 +233,20 @@ Write for that intent first. Keywords should follow naturally.
 
 ### Heading rules
 
-- H1: one clear topic + useful modifier/location only when needed.
-- H2: answer real buyer questions.
+- Use one H1 that names the subject and, when useful, the main aspects covered.
+- Use H2 and H3 as clear labels for the material, process, comparison, or application in the section below.
+- A natural question is allowed when it reads like a real reader's question. Do not force every heading into a question or put a summary answer inside the heading.
+- Prefer topic headings such as “Cấu tạo của gỗ ghép thanh” and “Các phương pháp ghép gỗ phổ biến” when those labels are clearer.
+- The section must add useful explanation below the heading; do not write a heading that already contains its complete answer.
 - Avoid putting “Thủ Đức”, “TP.HCM”, “giá rẻ”, “uy tín” into every heading.
-- Do not create a heading just because an SEO outline expects another keyword variation.
+- Do not add a heading merely to meet an SEO outline or repeat a keyword variation.
 
 Good H2 examples:
 
-- “MDF thường và MDF chống ẩm khác nhau ở đâu?”
-- “Làm tủ bếp nên chọn cốt nào?”
-- “Gửi gì cho xưởng để báo giá CNC?”
-- “Khi nào nên chọn Plywood thay vì MDF?”
+- “Cấu tạo của MDF chống ẩm”
+- “Các cốt ván thường dùng cho tủ bếp”
+- “Thông tin bản vẽ CNC cần thể hiện”
+- “Plywood khác MDF ở cấu tạo nào?”
 
 ### Keyword use
 
@@ -323,7 +302,7 @@ Do not make the homepage read like a compliance notice. Stable facts should be s
 
 ### Product/category page
 
-Preferred flow:
+Possible topics, selected and ordered for the page's actual intent:
 
 1. what the material is in plain language;
 2. when it is a good fit;
@@ -332,37 +311,49 @@ Preferred flow:
 5. practical applications;
 6. how to choose;
 7. current product/mã links if available;
-8. quote CTA.
+8. quote CTA, only when the page serves a purchase or enquiry intent.
 
-Do not pad with a long manufacturing history unless search intent genuinely asks for it.
+This is a menu, not a mandatory outline. Omit topics that do not add value, vary the structure by material, and do not add a generic “how to choose” section or quote CTA just to complete the sequence. Do not pad with a long manufacturing history unless search intent genuinely asks for it.
 
 ### CNC/service page
 
-Write from the job flow, not from marketing adjectives:
+For a service page, choose the useful job details below without turning the whole page into an intake checklist:
 
 1. what Tùng Phát can do;
 2. compatible inputs/material context;
 3. what file/spec the customer should send;
 4. checks before machining;
 5. common job types;
-6. quote/contact CTA.
+6. quote/contact CTA, only where the page's purpose calls for one.
 
 Use workshop vocabulary accurately and plainly.
 
 ### Knowledge article
 
-Answer the query in the first 1–2 paragraphs. Then explain only what helps the reader make a decision.
+Use the opening to establish the subject and its relevance. Then build the explanation in the order a reader needs: construction, process, visible differences, practical strengths or limits, and applications when relevant.
 
-A useful article often includes:
+Give each heading enough specific prose to explain the point. Explain causes and consequences in complete paragraphs; use a list for actual steps or a table for a useful comparison. Do not add short generic sections just to cover every possible keyword.
 
-- plain definition;
-- key distinction;
-- where it works / where it does not;
-- comparison table if useful;
-- buying/fabrication advice;
-- Tùng Phát CTA that matches the article intent.
+Do not repeat the lead in later sections, write a summary sentence at the end of every section, add an FAQ when the article already answers likely questions, or append a quote checklist to an informational article. Keep at most one article-level contact action when it serves the reader's intent.
 
-Do not force every article into the same outline.
+Use technical caution only where the detail changes a decision or prevents a serious misunderstanding. State the verified fact directly; do not turn a paragraph into repeated reminders to verify, compare, or contact the company.
+
+SEO should protect discoverability and clarify search intent. It does not decide every heading, sentence, internal link, section, FAQ, or CTA.
+
+### Real photography, captions, and image rights
+
+- Never use AI tools to generate, extend, replace, retouch, or alter image content. Do not use synthetic material textures or hand-drawn SVG/CSS diagrams as substitutes for real product photographs or sourced technical illustrations.
+- Search proactively through Google Images and other image search tools using Vietnamese and English industry terms. Google Images discovers candidates; it is not a license. Open the original source, inspect the image, confirm the pictured subject, and verify commercial reuse rights before download.
+- If a task makes a real photograph mandatory and no suitable, permitted image can be verified, record that gap clearly. Never silently substitute a drawing or an unverified image.
+- Prefer user-approved supplier photography, manufacturer media with reuse permission, public-domain/CC0 material, or sources whose commercial license permits the intended use without a public attribution line.
+- Never imply a stock image shows Tùng Phát's facility, equipment, products, or work. A caption and surrounding copy must describe only what the photograph actually shows.
+- If the image is illustrative but the pictured material or process is unconfirmed, do not use it to prove that product claim. Find a better image or explain the point in prose.
+- Record the source URL, creator or owner, exact license or written permission, commercial-use scope, required attribution wording and placement, modification rules, original dimensions, processing, local file, and page uses in the internal asset manifest. A search result or a general site statement is not enough to establish rights for a particular asset.
+- Follow every license condition. Never remove a required credit to keep a caption clean; find another image if the credit cannot be placed where the license permits. If rights remain unverified, leave the image out and record the gap.
+- Do not expose filenames, conversion steps, resize/crop history, or developer notes in customer copy.
+- Captions identify the visible material or activity in a short phrase, usually 2–10 words. They are not credits, alt text, legal notes, or a second paragraph.
+- Keep descriptive alt text separate from captions. Place legally required credit and license information in a separate, unobtrusive line at a location allowed by the license. Prefer another photo if the required public attribution would overwhelm the editorial presentation.
+- Use sourced technical illustrations only when they come from a real, relevant, permitted source. If no suitable image is available, explain the detail in prose instead of inventing a diagram.
 
 ### Meta title / description
 

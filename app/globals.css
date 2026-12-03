@@ -906,6 +906,7 @@ select:focus {
   overflow: hidden;
   background: #f7f8f5;
 }
+.editorial-featured-media--square { aspect-ratio: 1; }
 
 .editorial-featured-caption {
   margin-top: 0.55rem;

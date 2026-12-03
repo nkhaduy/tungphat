@@ -3,17 +3,17 @@ import { resolveMediaUrl } from "@/lib/media";
 type EditorialImageVariant = "featured" | "thumbnail";
 
 const verifiedVariants: Record<string, Record<EditorialImageVariant, string>> = {
-  "cnc-router-woodcut.webp": {
-    featured: "/images/editorial/cnc-router-woodcut.webp",
-    thumbnail: "/images/editorial/cnc-router-woodcut-480.webp",
+  "cnc-machine-woodshop.webp": {
+    featured: "/images/editorial/photography/cnc-machine-woodshop.webp",
+    thumbnail: "/images/editorial/photography/cnc-machine-woodshop-480.webp",
   },
-  "edge-glued-panel.webp": {
-    featured: "/images/editorial/edge-glued-panel.webp",
-    thumbnail: "/images/editorial/edge-glued-panel-480.webp",
+  "go-ghep-cao-su.webp": {
+    featured: "/sanpham-media/go-ghep-cao-su.webp",
+    thumbnail: "/sanpham-media/go-ghep-cao-su-400.webp",
   },
-  "mdf-sample.webp": {
-    featured: "/images/editorial/mdf-sample.webp",
-    thumbnail: "/images/editorial/mdf-sample-480.webp",
+  "mdf-chong-am.webp": {
+    featured: "/sanpham-media/mdf-chong-am.webp",
+    thumbnail: "/sanpham-media/mdf-chong-am-400.webp",
   },
   "cnc-service.webp": {
     featured: "/images/editorial/cnc-service.webp",

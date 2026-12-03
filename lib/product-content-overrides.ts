@@ -80,36 +80,10 @@ const moneyPageOverrides: Record<string, ProductContent> = {
 
 const servicePageOverrides: Record<string, ServiceContent> = {
   "cat-cnc-go": {
-    faq: [
-      {
-        question: "Cần chuẩn bị gì khi gửi yêu cầu cắt CNC gỗ?",
-        answer: "Chuẩn bị vật liệu, độ dày, kích thước, số lượng, đơn vị đo và file hoặc bản vẽ. Ghi rõ lỗ, rãnh, mặt gia công và cạnh để lộ nếu có.",
-      },
-      {
-        question: "Website có thể xác nhận ngay định dạng file, dung sai, thời gian và giá không?",
-        answer: "Các mục này cần được xem cùng file, vật liệu, kích thước và số lượng cụ thể. Gửi đủ thông tin để xưởng trao đổi đúng phạm vi thay vì đoán theo tên hạng mục.",
-      },
-    ],
+    faq: [],
   },
   "gia-cong-cnc-mdf": {
-    faq: [
-      {
-        question: "Cần gửi gì để Tùng Phát kiểm tra yêu cầu CNC MDF?",
-        answer: "Gửi loại MDF, độ dày, kích thước, số lượng, đơn vị đo và file hoặc bản phác thảo. Ghi thêm đường cắt, lỗ, rãnh và mặt gia công.",
-      },
-      {
-        question: "Tấm MDF đã có bề mặt hoặc lớp phủ cần lưu ý gì?",
-        answer: "Nêu mã hoặc ảnh bề mặt, mặt cần gia công và cạnh để lộ. Những thông tin này giúp trao đổi cách đặt tấm và phần hoàn thiện sau khi cắt.",
-      },
-      {
-        question: "MDF chống ẩm có cần xác nhận riêng trước khi gia công không?",
-        answer: "Có. Hãy ghi rõ cốt MDF chống ẩm, vị trí sử dụng, độ dày, bề mặt và phần việc cần làm để kiểm tra đúng vật liệu trước khi trao đổi CNC.",
-      },
-      {
-        question: "Vì sao chưa thể báo giá CNC MDF khi chưa xem file và vật liệu?",
-        answer: "Phạm vi gia công phụ thuộc vào vật liệu, độ dày, kích thước, đường cắt, lỗ, rãnh và số lượng. File hoặc bản phác thảo giúp xác định đúng phần việc cần trao đổi.",
-      },
-    ],
+    faq: [],
   },
 };
 

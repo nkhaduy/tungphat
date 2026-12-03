@@ -35,18 +35,16 @@ function makeArticle(slug: string): ContentEntry<ArticleFrontmatter> {
 }
 
 describe("article editorial overrides", () => {
-  it("replaces CNC intake copy with a technical guide while preserving CMS identity and publication date", () => {
+  it("replaces CNC intake copy with a clear technical guide while preserving CMS identity and publication date", () => {
     const original = makeArticle("chuan-bi-file-cnc");
     const article = applyArticleEditorial(original);
 
-    expect(article.title).toContain("CAD");
+    expect(article.title).toContain("CNC");
     expect(article.body).toContain("CAD");
     expect(article.body).toContain("CAM");
-    expect(article.body).toContain("Phân lớp đường bao và nhóm chi tiết");
-    expect(article.body).toContain("cnc-file-errors.svg");
-    expect(article.body).toContain("Đường bao phải khép kín");
-    expect(article.body).toContain("Tùng Phát chưa công bố");
-    expect(article.featuredImage).toBe("/images/editorial/cnc-router-woodcut.webp");
+    expect(article.body).toContain("Đường bao, lỗ và rãnh cần đọc riêng");
+    expect(article.body).not.toContain(".svg");
+    expect(article.featuredImage).toBe("/images/editorial/photography/cnc-machine-woodshop.webp");
     expect(article.faq).toEqual([]);
     expect(article.publishedAt).toBe(original.publishedAt);
     expect(article.updatedAt).toBe("2026-12-02");
@@ -54,40 +52,38 @@ describe("article editorial overrides", () => {
     expect(article.sourcePath).toBe(original.sourcePath);
   });
 
-  it("uses verified real-photo assets and fact-safe copy for gỗ ghép and MDF", () => {
+  it("uses verified real-photo assets and clear technical copy for gỗ ghép and MDF", () => {
     const panel = applyArticleEditorial(makeArticle("go-ghep-la-gi"));
     const mdf = applyArticleEditorial(makeArticle("mdf-thuong-va-chong-am"));
 
     expect(panel.body).toContain("finger joint");
-    expect(panel.body).toContain("Không mặc định panel nội thất là tấm chịu lực kết cấu");
-    expect(panel.featuredImage).toBe("/images/editorial/edge-glued-panel.webp");
+    expect(panel.body).toContain("Các phương pháp ghép gỗ phổ biến");
+    expect(panel.body).toContain("finger joint nối chiều dài thanh");
+    expect(panel.body).not.toContain("wood-panel-construction.svg");
+    expect(panel.featuredImage).toBe("/sanpham-media/go-ghep-cao-su.webp");
     expect(mdf.body).toContain("MDF.H");
-    expect(mdf.body).toContain("không có nghĩa tấm chịu được ngâm nước");
-    expect(mdf.featuredImage).toBe("/images/editorial/mdf-sample.webp");
+    expect(mdf.body).toContain("Cốt ván khác lớp phủ");
+    expect(mdf.body).not.toContain("MDF thường thường");
+    expect(mdf.featuredImage).toBe("/sanpham-media/mdf-chong-am.webp");
     expect(mdf.faq).toEqual([]);
   });
 
-  it("returns license and source captions for all Wikimedia photographs", () => {
+  it("returns concise descriptive captions without public processing notes", () => {
     expect(getArticleFeaturedCaption("go-ghep-la-gi")).toMatchObject({
-      text: expect.stringContaining("đã thu nhỏ và chuyển sang WebP"),
-      credit: "Kai Kemmann",
-      license: "CC BY-SA 4.0",
-      sourceUrl: expect.stringContaining("commons.wikimedia.org"),
+      text: "Bề mặt tấm gỗ ghép cao su",
+      credit: "",
     });
     expect(getArticleFeaturedCaption("mdf-thuong-va-chong-am")).toMatchObject({
-      text: expect.stringContaining("đã thu nhỏ và chuyển sang WebP"),
-      credit: "Vaderluck",
-      license: "CC BY-SA 3.0",
-      sourceUrl: expect.stringContaining("commons.wikimedia.org"),
+      text: "MDF chống ẩm lõi xanh",
+      credit: "",
     });
     expect(getArticleFeaturedCaption("chuan-bi-file-cnc")).toMatchObject({
-      credit: "Gerda Feldmeier-Bold",
-      license: "CC BY-SA 4.0",
-      sourceUrl: expect.stringContaining("commons.wikimedia.org"),
+      text: "Máy CNC đang gia công tấm gỗ",
+      credit: "",
     });
   });
 
-  it("shows article image credits and places mobile related links after the article body", () => {
+  it("shows clean image captions and places mobile related links after the article body", () => {
     const article = applyArticleEditorial(makeArticle("go-ghep-la-gi"));
     const html = renderToStaticMarkup(createElement(ArticleLanding, {
       article,
@@ -103,10 +99,10 @@ describe("article editorial overrides", () => {
     const contentEnd = html.indexOf("</section>", contentStart);
     const mobileRelated = html.indexOf('class="editorial-related-mobile container-shell lg:hidden"');
 
-    expect(html).toContain("Kai Kemmann · CC BY-SA 4.0");
-    expect(html).toContain('href="https://creativecommons.org/licenses/by-sa/4.0/"');
-    expect(html).toContain("Ảnh đã thu nhỏ và chuyển sang WebP");
-    expect(mdfHtml).toContain("Ảnh đã thu nhỏ và chuyển sang WebP");
+    expect(html).toContain("Bề mặt tấm gỗ ghép cao su");
+    expect(html).not.toContain("CC BY-SA");
+    expect(html).not.toContain("đã thu nhỏ");
+    expect(mdfHtml).toContain("MDF chống ẩm lõi xanh");
     expect(mobileRelated).toBeGreaterThan(contentEnd);
     expect(html).toContain('class="hidden lg:block"');
   });

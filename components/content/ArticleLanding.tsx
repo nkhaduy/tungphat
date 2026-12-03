@@ -5,7 +5,6 @@ import { FaqList } from "@/components/content/FaqList";
 import { MarkdownContent } from "@/components/content/MarkdownContent";
 import { ArticleHeader } from "@/components/editorial/ArticleHeader";
 import { ArticleRelatedContent } from "@/components/editorial/ArticleRelatedContent";
-import { EditorialImageCredit } from "@/components/editorial/EditorialImageCredit";
 import type { EditorialRelatedItem } from "@/lib/editorial/related-content";
 import { ArticleTableOfContents } from "@/components/editorial/ArticleTableOfContents";
 import { SiteShell } from "@/components/site/SiteShell";
@@ -22,19 +21,19 @@ const articleCtas: Record<string, { eyebrow: string; title: string; description:
   "chuan-bi-file-cnc": {
     eyebrow: "Gửi file CNC",
     title: "Đã có file cần báo giá?",
-    description: "Gửi bản vẽ đang dùng kèm vật liệu, độ dày và số lượng. Các phần chưa chốt có thể trao đổi trước khi gia công.",
+    description: "Gửi bản vẽ đang dùng để trao đổi đường gia công và báo giá theo vật liệu.",
     zaloLabel: "Gửi file qua Zalo",
   },
   "go-ghep-la-gi": {
     eyebrow: "Gửi quy cách gỗ",
     title: "Đang chọn gỗ ghép cho hạng mục?",
-    description: "Gửi loại gỗ dự kiến, mặt sử dụng, kích thước, độ dày và số lượng để trao đổi đúng tấm cần tìm.",
+    description: "Gửi ảnh mẫu hoặc kích thước dự kiến để trao đổi thêm về loại gỗ và cách gia công.",
     zaloLabel: "Gửi quy cách qua Zalo",
   },
   "mdf-thuong-va-chong-am": {
     eyebrow: "Chọn cốt MDF",
     title: "Chưa biết chọn MDF thường hay chống ẩm?",
-    description: "Gửi hạng mục, môi trường sử dụng, bề mặt, độ dày và số lượng để trao đổi hướng vật liệu phù hợp.",
+    description: "Cho biết vị trí sử dụng để Tùng Phát trao đổi dòng MDF phù hợp với hạng mục.",
     zaloLabel: "Gửi quy cách qua Zalo",
   },
 };
@@ -83,10 +82,10 @@ export function ArticleLanding({ article, relatedItems = [], editorialMediaCapti
               </aside> : null}
               <div id="article-content" className="editorial-content">
                 {article.featuredImage ? <figure className="editorial-featured-figure">
-                  <div className="editorial-featured-media">
+                  <div className={`editorial-featured-media${article.featuredImage.includes("mdf-chong-am") ? " editorial-featured-media--square" : ""}`}>
                     <Image src={resolveEditorialMedia(article.featuredImage, "featured")} alt={article.featuredImageAlt} fill priority fetchPriority="high" sizes="(max-width: 1023px) 100vw, 48rem" className="object-cover" />
                   </div>
-                  {featuredCaption ? <figcaption className="editorial-featured-caption">{featuredCaption.text} <EditorialImageCredit caption={featuredCaption} /></figcaption> : null}
+                  {featuredCaption ? <figcaption className="editorial-featured-caption">{featuredCaption.text}</figcaption> : null}
                 </figure> : null}
                 <div data-answer-block>
                   {markdown(article.body)}
