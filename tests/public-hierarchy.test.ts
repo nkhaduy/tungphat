@@ -9,7 +9,7 @@ describe("public SEO and UX hierarchy", () => {
   it("keeps local material and CNC intent with two working actions", () => {
     expect(page).toContain("Tùng Phát | Ván gỗ công nghiệp & Gia công CNC tại Thủ Đức");
     expect(hero).toContain("Ván gỗ công nghiệp");
-    expect(hero).toContain("&amp; gia công CNC");
+    expect(hero).toContain("và gia công CNC");
     expect(hero).not.toContain("gia công CNC tại Thủ Đức");
     expect(hero).toContain("DEFAULT_CATALOGUE_URL");
     expect(hero).toContain("ZALO_URL");

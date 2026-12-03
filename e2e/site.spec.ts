@@ -194,7 +194,7 @@ test("homepage có hero ván gỗ, hai CTA và một ảnh LCP ưu tiên", async
   await expect(
     hero.getByRole("heading", {
       level: 1,
-      name: "Ván gỗ công nghiệp & gia công CNC",
+      name: "Ván gỗ công nghiệp và gia công CNC",
     }),
   ).toBeVisible();
   await expect(hero.getByRole("link")).toHaveCount(2);

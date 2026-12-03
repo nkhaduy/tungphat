@@ -43,7 +43,7 @@ describe("production homepage baseline", () => {
     expect(homeProductCards.every(({ image }) => image.startsWith("/sanpham-media/"))).toBe(true);
   });
 
-  it("renders the exact pre-release hero H1 and description", () => {
+  it("renders a natural homepage H1 and the approved description", () => {
     const html = renderToStaticMarkup(createElement(HomeHero));
     const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "";
     const visibleHeading = heading
@@ -52,7 +52,7 @@ describe("production homepage baseline", () => {
       .replace(/\s+/g, " ")
       .trim();
 
-    expect(visibleHeading).toBe("Ván gỗ công nghiệp& gia công CNC");
+    expect(visibleHeading).toBe("Ván gỗ công nghiệp và gia công CNC");
     expect(html).toContain(heroDescription);
   });
 

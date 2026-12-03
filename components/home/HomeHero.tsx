@@ -54,8 +54,8 @@ export function HomeHero() {
         <div className="home-hero-copy max-w-[47rem] pb-10 pt-[calc(3.25rem+var(--site-header-height))] sm:pb-12 sm:pt-[calc(3.75rem+var(--site-header-height))] lg:pb-14 lg:pt-[calc(4.25rem+var(--site-header-height))]">
           <p className="eyebrow">Công ty TNHH TMDV Gỗ Tùng Phát</p>
           <h1 className="text-balance mt-4 max-w-[42rem] font-display text-[clamp(2.35rem,6.5vw,4.25rem)] font-extrabold leading-[1.12] tracking-[-.04em] text-forest-950">
-            Ván gỗ công nghiệp
-            <span className="block text-wood-600">&amp; gia công CNC</span>
+            Ván gỗ công nghiệp{" "}
+            <span className="block text-wood-600">và gia công CNC</span>
           </h1>
           <p className="text-pretty mt-5 max-w-[39rem] text-[15px] leading-7 text-slate-700 sm:text-[1.0625rem] sm:leading-8">
             {COMPANY_DESCRIPTION}

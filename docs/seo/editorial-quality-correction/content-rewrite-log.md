@@ -14,6 +14,7 @@
 - Replaced answer-first local product/service blocks with topic-led section titles and explanatory prose.
 - Removed repeated image-credit/processing text from editorial cards and public photo-credit output.
 - Replaced the homepage CNC diagram carousel with one real CNC photograph, explicitly labeled as illustrative, and replaced generic service copy with examples of cabinet parts and the cutting, CNC, and edge-banding operations used to make them.
+- Corrected the homepage hero heading to read naturally as “Ván gỗ công nghiệp và gia công CNC”.
 - Replaced generated construction headings on fallback material pages with topic headings and added dedicated headings for PVC Film/PET and edge-banding materials.
 - Deleted the six customer-facing SVG diagrams and retired the former external Commons image derivatives from active use.
 
