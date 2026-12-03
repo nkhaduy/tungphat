@@ -40,12 +40,12 @@ test("every published article uses the shared editorial layout and remains respo
   const paths = articlePathsFromSitemap(sitemapXml);
   expect(paths.length).toBeGreaterThan(0);
   const lastModifiedByPath = sitemapLastModifiedByPath(sitemapXml);
-  for (const path of [
-    "/bai-viet/chuan-bi-file-cnc/",
-    "/bai-viet/go-ghep-la-gi/",
-    "/bai-viet/mdf-thuong-va-chong-am/",
+  for (const [path, lastModified] of [
+    ["/bai-viet/chuan-bi-file-cnc/", "2026-12-03"],
+    ["/bai-viet/go-ghep-la-gi/", "2026-12-03"],
+    ["/bai-viet/mdf-thuong-va-chong-am/", "2026-12-03"],
   ]) {
-    expect(lastModifiedByPath.get(path), `${path} sitemap lastmod`).toBe("2026-12-02");
+    expect(lastModifiedByPath.get(path), `${path} sitemap lastmod`).toBe(lastModified);
   }
 
   const hydrationErrors: string[] = [];
@@ -155,19 +155,11 @@ test("every published article uses the shared editorial layout and remains respo
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(path, { waitUntil: "networkidle" });
       const sidebar = page.locator(".editorial-sidebar");
-      const stickyToc = page.locator(".editorial-toc__desktop");
+      const desktopToc = page.locator(".editorial-toc__desktop");
       await expect(sidebar).toBeVisible();
-      expect(await stickyToc.evaluate((element) => getComputedStyle(element).position)).toBe("sticky");
-      await bodyHeadings.nth(Math.floor((await bodyHeadings.count()) / 2)).scrollIntoViewIfNeeded();
-      const stickyTocTop = await stickyToc.evaluate((element) => element.getBoundingClientRect().top);
-      expect(stickyTocTop).toBeGreaterThanOrEqual(79);
-      await bodyHeadings.last().scrollIntoViewIfNeeded();
-      const containment = await page.evaluate(() => {
-        const section = document.querySelector(".editorial-reading-section")!.getBoundingClientRect();
-        const toc = document.querySelector(".editorial-toc__desktop")!.getBoundingClientRect();
-        return { sectionBottom: section.bottom, tocBottom: toc.bottom };
-      });
-      expect(containment.tocBottom).toBeLessThanOrEqual(containment.sectionBottom + 1);
+      expect(await desktopToc.evaluate((element) => getComputedStyle(element).position)).toBe("static");
+      expect(await desktopToc.evaluate((element) => getComputedStyle(element).overflowY)).toBe("visible");
+      expect(await desktopToc.evaluate((element) => getComputedStyle(element).padding)).toBe("0px");
     }
 
     if (path.endsWith("/chuan-bi-file-cnc/")) {

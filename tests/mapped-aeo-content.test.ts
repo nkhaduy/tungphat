@@ -15,7 +15,7 @@ describe("mapped material editorial copy", () => {
 
   it("directly defines MFC on the mapped Okal page and links to the MDF comparison", () => {
     const body = extraMaterialGuidance["van-okal"];
-    expect(body).toMatch(/MFC là ván dăm phủ bề mặt Melamine/u);
+    expect(body).toMatch(/MFC là tên thường dùng cho ván dăm phủ Melamine/u);
     expect(body).toMatch(/\]\(\/van-mdf\/\)/u);
     expect(extraMaterialGuidance["van-mfc"]).not.toMatch(/^\|/mu);
   });

@@ -334,6 +334,8 @@ Use the opening to establish the subject and its relevance. Then build the expla
 
 Give each heading enough specific prose to explain the point. Explain causes and consequences in complete paragraphs; use a list for actual steps or a table for a useful comparison. Do not add short generic sections just to cover every possible keyword.
 
+For a broad material article, read the finished page from its lead through the related links as a customer would. Headings name the subject; the paragraphs explain construction, visible differences, applications, and trade-offs with concrete examples. Do not force the answer into the heading, copy the same section sequence across materials, or treat a word count or image count as a quality target. Identify whose product a manufacturer specification describes; never let an example read as a Tùng Phát product claim.
+
 Do not repeat the lead in later sections, write a summary sentence at the end of every section, add an FAQ when the article already answers likely questions, or append a quote checklist to an informational article. Keep at most one article-level contact action when it serves the reader's intent.
 
 Use technical caution only where the detail changes a decision or prevents a serious misunderstanding. State the verified fact directly; do not turn a paragraph into repeated reminders to verify, compare, or contact the company.

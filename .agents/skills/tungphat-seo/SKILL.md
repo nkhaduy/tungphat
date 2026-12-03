@@ -61,6 +61,7 @@ Never rename a live slug as a copy edit. If a URL must change under an explicitl
 
 Before reporting success on an SEO change:
 
+- For editorial work, review the rendered article on desktop and mobile. Check that each section explains a useful distinction, photographs sit beside the relevant discussion, captions stay concise, and the reading layout remains comfortable. Word count and photo count are not quality targets; record genuine coverage or sourcing gaps instead of filling them with generic copy or unrelated images.
 - inspect generated metadata and canonicals on the final route;
 - confirm existing route and sitemap behavior is intact;
 - check robots directives and structured data for the affected page;

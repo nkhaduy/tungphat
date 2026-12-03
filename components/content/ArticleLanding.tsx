@@ -65,7 +65,7 @@ export function ArticleLanding({ article, relatedItems = [], editorialMediaCapti
     description: "Gửi loại vật liệu, quy cách, số lượng và hình ảnh hoặc file liên quan để trao đổi rõ việc cần làm.",
     zaloLabel: "Gửi yêu cầu qua Zalo",
   };
-  const markdown = (body: string, headings = articleHeadings) => <MarkdownContent headings={headings}>{body}</MarkdownContent>;
+  const markdown = (body: string, headings = articleHeadings) => <MarkdownContent className="editorial-article-body" headings={headings}>{body}</MarkdownContent>;
 
   return (
     <>

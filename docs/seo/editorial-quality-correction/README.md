@@ -1,6 +1,6 @@
 # Editorial quality correction
 
-This release corrects the public Vietnamese copy and article presentation from the previous editorial release. It keeps existing routes and SEO architecture while replacing generic headings, shallow explanations, public image-processing notes, and hand-drawn diagrams.
+This release corrects public Vietnamese copy and the article reading experience after the previous editorial release. It keeps existing routes and SEO architecture, replaces generic headings and shallow explanations, removes image-processing notes from visitor-facing copy, and uses photography where the subject and rights are verified.
 
 ## Scope
 

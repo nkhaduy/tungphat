@@ -1,57 +1,53 @@
 /** General selection guidance; specifications and availability remain product-specific. */
 export const extraMaterialGuidance: Record<string, string> = {
-  "van-hdf": `## Khi nào cần hỏi riêng dòng HDF?
+  "van-hdf": `## Ván HDF làm nền và sản phẩm hoàn thiện
 
-Tên HDF cho biết nhóm ván sợi mật độ cao, chưa cho biết tấm đã được hoàn thiện hay có thể dùng trực tiếp làm sàn. Một tấm nền và một sản phẩm sàn hoàn chỉnh có cấu tạo và yêu cầu sử dụng khác nhau. Hãy hỏi loại tấm, mặt hoàn thiện, môi trường sử dụng và tài liệu của đúng nhà sản xuất trước khi chọn.
+HDF là ván sợi mật độ cao, nhưng tên vật liệu chưa cho biết tấm đã có lớp phủ hay thuộc một sản phẩm hoàn thiện. Ván nền dùng trong nội thất khác với sàn HDF đã có lớp cân bằng, lớp trang trí và lớp bảo vệ trên bề mặt. Bề mặt cạnh, lớp phủ và hướng dẫn lắp đặt giúp phân biệt hai nhóm này.
 
-Với chi tiết có lỗ khoan hoặc cạnh để lộ, gửi bản vẽ và yêu cầu hoàn thiện để kiểm tra phương án gia công. Không suy ra khả năng chịu ẩm từ tên HDF.`,
-  "van-okal": `## MFC là gì?
+Với chi tiết nội thất, mặt cắt, lỗ khoan và cạnh cần hoàn thiện được thể hiện trên bản vẽ. Tài liệu của từng dòng HDF cho biết lớp mặt và cách gia công được nhà sản xuất chấp thuận.`,
+  "van-okal": `## Ván dăm nhìn từ cạnh tấm
 
-MFC là ván dăm phủ bề mặt Melamine. Melamine là lớp trang trí trên mặt ván; phần cốt bên dưới vẫn là ván dăm. MDF phủ Melamine dùng cốt ván sợi, vì vậy hai tên này không chỉ cùng một loại cốt. Xem [bảng so sánh MDF phủ Melamine và MFC](/van-mdf/) hoặc [hướng dẫn chọn MFC](/van-mfc/) để đối chiếu thêm.
+Ở cạnh chưa dán, các hạt dăm lớn hiện rõ bên trong lõi; MDF có sợi nhỏ và mặt cắt mịn hơn. Ván dăm mộc có thể được dùng làm nền hoặc phủ sẵn Melamine. MFC là tên thường dùng cho ván dăm phủ Melamine; MDF phủ Melamine lại có lõi sợi. Xem thêm [MFC](/van-mfc/) và [MDF](/van-mdf/) để so sánh hai loại cốt.
 
-## Kiểm tra cạnh và vị trí liên kết
+Trong tủ và kệ, cạnh sau khi cắt thường được che bằng chỉ cạnh. Lỗ liên kết, chiều dày và khoảng đỡ ảnh hưởng đến cách lắp bản lề, vít và đợt kệ.`,
+  "van-mfc": `## Mặt Melamine trên cốt ván dăm
 
-Nhìn cạnh cắt có thể thấy các hạt dăm, nhưng màu và hình thức cạnh không cho biết chính xác loại keo hay cấp chịu ẩm. Nếu dùng làm thùng tủ, hãy cho biết vị trí bản lề, vít và tải dự kiến để chọn loại ván, liên kết và khoảng đỡ phù hợp.
+MFC kết hợp cốt ván dăm với bề mặt Melamine ép sẵn. Mã màu thể hiện họa tiết và sắc độ mặt ván; cạnh cắt cho thấy lõi dăm và thường được hoàn thiện bằng chỉ. Nhờ chọn được mặt phủ từ catalogue, thân tủ, đợt kệ và bàn có thể đi cùng bảng màu trong một thiết kế.
 
-Ván dăm mộc khác với [MFC](/van-mfc/) đã phủ Melamine. Khi hỏi màu, cần xác nhận có cần cả hai mặt phủ và chỉ cạnh đồng màu hay không.`,
-  "van-mfc": `## MFC là gì?
+Với các cánh đặt cạnh nhau, hướng vân tạo nên độ liền mạch của mặt tủ. Ở đợt kệ, nhịp đỡ và độ dày đi cùng chiều dài chi tiết. Tra mã trong [catalogue Melamine](/catalogue/?group=melamine), rồi xem mẫu màu và chỉ cạnh được dùng trong cùng hạng mục.`,
+  "plywood-phu-melamine": `## Cốt plywood kết hợp bề mặt Melamine
 
-MFC là ván dăm phủ Melamine. Phần cốt là ván dăm; Melamine là lớp bề mặt trang trí. Khi chọn, hãy xác nhận mã bề mặt, loại cốt, số mặt phủ và cạnh cần hoàn thiện theo đúng sản phẩm.
+Ở tấm plywood phủ Melamine, các lớp veneer tạo nên cốt ván; lớp Melamine tạo màu và vân trên mặt. Cạnh cắt vẫn lộ từng lớp veneer, vì vậy hình thức này khác với ván dăm phủ Melamine dù mặt trang trí có thể gần giống nhau.
 
-Khi hỏi hàng, gửi mã bề mặt, kích thước, độ dày và số lượng. Với nhiều cánh liền nhau, ghi thêm chiều vân và cạnh cần dán; với kệ, nêu nhịp và tải dự kiến để trao đổi cách đỡ. Xem [bảng so sánh MFC với MDF phủ Melamine](/van-mdf/) và [bảng mã Melamine](/catalogue/?group=melamine).`,
-  "plywood-phu-melamine": `## Chọn phần nền và phần mặt riêng
+Thùng tủ, kệ và chi tiết cần mặt phủ sẵn là những ứng dụng thường gặp. Nếu thiết kế để cạnh lộ, các lớp veneer trở thành một phần của hình thức; nếu dán chỉ, màu chỉ và mặt phủ cần được phối cùng nhau. Ván phủ Melamine cũng khác plywood phủ phim, vốn được làm cho nhóm ứng dụng và điều kiện sử dụng khác.`,
+  "go-ghep-cao-su": `## Vân gỗ và đường ghép trên mặt cao su
 
-Ván ép phủ Melamine có thể được chọn vì cần cả cạnh nhiều lớp lẫn mặt màu hoàn thiện. Trước khi đặt, hãy hỏi loại ván ép, mã màu, số mặt phủ và tình trạng cạnh. Nếu muốn để cạnh lộ, nên xem mẫu cạnh thực tế và thống nhất mức chấp nhận mối nối hoặc khe giữa các lớp.
+Trên mặt tấm, các thanh cao su tạo thành dải vân chạy song song. Sắc độ, mắt gỗ và chiều rộng thanh có thể khác nhau trong cùng một panel; lớp dầu hoặc sơn trong làm những khác biệt này rõ hơn, còn màu phủ che bớt vân tự nhiên.
 
-Lớp phủ trang trí không xác nhận loại keo ván ép hoặc khả năng dùng nơi ẩm. Cần xem tài liệu của đúng tấm và điều kiện sử dụng; không nhầm loại này với plywood phủ phim.`,
-  "go-ghep-cao-su": `## Chọn mặt nhìn thấy và cách ghép
+Mặt bàn và đợt kệ thường để lộ cạnh tấm, nên hướng thanh, vị trí mối ghép và biên dạng cạnh cùng hiện diện trong thiết kế. Với các cánh đặt cạnh nhau, sắp thanh cùng chiều giúp mặt tủ gọn hơn. Gỗ thay đổi kích thước theo độ ẩm; liên kết và khoảng đỡ vì vậy cần được tính cùng kích thước chi tiết. Xem thêm [gỗ ghép thanh là gì](/bai-viet/go-ghep-la-gi/).`,
+  "go-ghep-tram": `## Màu gỗ và cách sắp thanh tràm
 
-Khi chọn mặt bàn, xem cả mặt trên, cạnh, mối nối và độ phẳng. Với nhiều cánh tủ đặt cạnh nhau, nên thống nhất mức chấp nhận mắt gỗ, sắc độ và hướng thanh trước khi cắt; các tấm gỗ tự nhiên không có đường vân hoàn toàn giống nhau.
+Tấm ghép tràm giữ lại sắc độ và mắt gỗ của từng thanh. Tên thương mại có thể bao gồm các dòng tràm khác nhau; cách chọn phôi và xếp thanh tạo nên sự chênh màu, nhịp vân và vị trí mối nối trên mặt tấm. Vì thế, mẫu bề mặt cho hình dung rõ hơn tên gọi chung của vật liệu.
 
-Gỗ trao đổi ẩm với môi trường và có thể thay đổi kích thước. Phần liên kết, khoảng đỡ và lớp hoàn thiện cần tính theo hạng mục; không mặc định sơn phủ làm gỗ hết co giãn. Xem thêm [cách chọn gỗ ghép](/bai-viet/go-ghep-la-gi/).`,
-  "go-ghep-tram": `## Xem mẫu trước khi chốt mặt ván
+Mặt bàn, kệ và cánh tủ là những chi tiết có thể để lộ vân gỗ ghép tràm. Với mặt rộng, hướng thanh và cạnh hoàn thiện ảnh hưởng trực tiếp đến diện mạo; kệ dài cần tính chiều dày cùng khoảng đỡ để phù hợp với tải sử dụng.`,
+  "tam-veneer": `## Từ lá veneer đến bề mặt nội thất
 
-Tên thương mại “gỗ ghép tràm” chưa mô tả hết loại gỗ, cách ghép hay cấp mặt của một lô hàng. Khi cần các chi tiết đặt liền nhau, hãy xem mẫu, thống nhất màu, mắt gỗ, mối ghép và mặt được ưu tiên. Nếu cạnh để lộ, đề nghị xem cả cạnh trước khi xác nhận.
+Veneer là lớp gỗ mỏng, được lạng hoặc bóc từ thân gỗ. Các lá có thể được ghép thành mặt rồi dán lên MDF, plywood hoặc nền khác; ván phủ veneer là sản phẩm đã hoàn tất bước dán này. Vân gỗ tự nhiên thay đổi theo từng lá, còn veneer tái cấu trúc được xử lý để tạo họa tiết đồng đều hơn.
 
-Đối với mặt bàn hoặc kệ, gửi kích thước thành phẩm, tải dự kiến và cách đỡ. Gỗ có thể thay đổi theo độ ẩm; cần tính cách liên kết và hoàn thiện theo vị trí sử dụng, đặc biệt ở nơi gần nước.`,
-  "tam-veneer": `## Ghép vân và hoàn thiện trước khi cắt
+Trên cánh tủ hoặc vách lớn, cách nối lá quyết định hướng vân và vị trí đường ghép. Lớp sơn sau cùng làm thay đổi sắc độ và độ bóng, vì vậy nên xem mẫu hoàn thiện khi chọn màu. Bản vẽ có thể đánh dấu mặt nhìn thấy và chiều vân để các chi tiết cùng bộ được xếp thống nhất.`,
+  "pvc-film-pet": `## PVC Film và PET trong bề mặt nội thất
 
-Veneer là lớp gỗ mỏng, không phải tấm gỗ nguyên khối. Lá veneer rời cần được dán lên nền; ván phủ veneer đã là một bước hoàn thiện khác. Với các cánh hoặc vách đặt cạnh nhau, đánh dấu chiều vân, vị trí nối và mặt nhìn thấy trên bản vẽ trước khi chia tấm.
+PVC Film và PET là các màng trang trí dùng trên bề mặt, còn ván nhựa PVC là tấm vật liệu có cấu tạo khác. Màu, độ bóng, mặt sau và loại nền được thiết kế để đi cùng nhau theo từng dòng sản phẩm. Xem đúng tên màng trong catalogue giúp phân biệt sản phẩm trang trí này với tấm nhựa PVC.
 
-Veneer tự nhiên có thể chênh màu và vân giữa các lá. Nên xem mẫu sau khi hoàn thiện, vì lớp sơn và ánh sáng ảnh hưởng đến cảm nhận màu; đồng thời hỏi rõ số mặt phủ và cách xử lý cạnh.`,
-  "pvc-film-pet": `## Phân biệt màng với tấm nhựa
+Màng phủ thường xuất hiện trên cánh tủ và mặt ngăn kéo. Với cánh có rãnh, góc bo hoặc biên dạng, bán kính và cách ép màng ảnh hưởng đến bề mặt hoàn thiện; bản vẽ và hướng dẫn của nhà sản xuất xác định kiểu chi tiết phù hợp.`,
+  "van-nhua-pvc": `## Cấu tạo tấm và cách bắt phụ kiện
 
-PVC Film và PET là tên vật liệu màng trang trí; chúng không tự cho biết loại ván nền hay phương pháp gia công. [Ván nhựa PVC](/van-nhua-pvc/) là một nhóm tấm khác. Trước khi đặt, cần hỏi đúng tên dòng, màu, mặt sau và nền được nhà sản xuất chấp nhận.
+Ván nhựa PVC có thể là tấm đặc hoặc có lõi xốp tùy dòng sản phẩm. Trọng lượng, độ cứng và khả năng giữ vít vì vậy khác nhau giữa các loại. Cạnh tấm cho thấy cấu tạo lõi, còn nhãn sản phẩm cho biết quy cách và hướng dẫn gia công.
 
-Với cánh có rãnh, góc bo hoặc chi tiết uốn, gửi bản vẽ để xác nhận khả năng gia công của dòng màng cụ thể. Không mặc định PVC Film và PET có cùng tính năng hoặc cùng cách xử lý cạnh.`,
-  "van-nhua-pvc": `## Xem tải, bản lề và nguồn nhiệt
+Khi làm cánh hoặc kệ, vị trí bản lề, vít và khoảng đỡ cần đi cùng độ dày cũng như kết cấu tấm. Ở gần bếp hoặc nguồn nhiệt, mặt tủ, liên kết và phụ kiện cùng tạo thành chi tiết hoàn chỉnh; hướng dẫn của nhà sản xuất giúp xác định phạm vi sử dụng của đúng dòng ván.`,
+  "chi-nep-nhua": `## Chỉ cạnh hoàn thiện mặt cắt
 
-Khi dùng làm cánh hoặc kệ, cần xem độ dày, khoảng đỡ, phương án bắt vít và phụ kiện theo loại tấm cụ thể. Một tấm dùng cho biển quảng cáo không mặc định có cùng yêu cầu cơ học với chi tiết tủ chịu tải.
+Chỉ cạnh che phần lõi lộ ra sau khi cắt ván, đồng thời tạo đường viền cho mặt bàn, cánh tủ hoặc đợt kệ. Chỉ có thể phối theo màu mặt ván hoặc tạo đường tương phản; độ bóng và vân cũng ảnh hưởng đến cảm giác liền mạch.
 
-Vị trí gần bếp, nắng trực tiếp hoặc nguồn nhiệt cần đối chiếu hướng dẫn nhà sản xuất. Khả năng chịu nước của vật liệu không tự chứng minh mọi mối nối, phụ kiện và lớp phủ của tủ đều phù hợp với nước.`,
-  "chi-nep-nhua": `## Ghi rõ cạnh nào cần dán
-
-Trên danh sách chi tiết, đánh dấu từng cạnh nhìn thấy và hướng vân nếu có; một tấm chữ nhật có thể chỉ cần hoàn thiện một, hai hoặc nhiều cạnh. Gửi mẫu ván để đối chiếu sắc độ, vân và độ bóng của chỉ dưới cùng ánh sáng.
-
-Khổ chỉ, vật liệu chỉ và phương pháp dán cần phù hợp với độ dày tấm, hình dạng cạnh và thiết bị gia công. Với cạnh cong hoặc chỗ nối dễ thấy, nên trao đổi bản vẽ trước thay vì mặc định dùng cùng cách như cạnh thẳng.`,
+Trong danh sách chi tiết, ghi cạnh nào nhìn thấy để xác định chiều dài chỉ cần dán. Khổ chỉ cần phủ kín chiều dày tấm sau khi gia công; với cạnh cong hoặc biên dạng, hình dáng chi tiết và phương pháp dán quyết định cách hoàn thiện.`,
 };

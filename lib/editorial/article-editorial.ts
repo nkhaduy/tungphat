@@ -22,7 +22,7 @@ export const articleEditorialOverrides: Record<string, ArticleOverride> = {
     seoDescription: "Phân biệt bản vẽ CAD với chương trình CNC, cách ghi đơn vị, đường bao, lỗ và rãnh để xưởng đọc đúng ý đồ gia công.",
     featuredImage: "/images/editorial/photography/cnc-machine-woodshop.webp",
     featuredImageAlt: "Ảnh minh họa máy CNC gia công ván gỗ",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-03",
     body: `## Bản vẽ CAD và chương trình CNC có vai trò khác nhau
 
 Bản vẽ CAD mô tả hình dáng, kích thước, lỗ và rãnh của chi tiết. Máy CNC cần một chương trình gia công đã xác định đường đi của dao, thứ tự thao tác và thiết lập phôi. Người lập trình CAM chuyển bản vẽ thành các đường chạy dao; họ cũng chọn dao, mặt gia công và vị trí đặt tấm theo cấu hình của máy.
@@ -57,11 +57,9 @@ Một đường bao dùng để cắt chi tiết thường phải khép kín. Kh
 
 Autodesk mô tả DXF và DWG là các định dạng bản vẽ phục vụ trao đổi hoặc làm việc trong nhóm phần mềm CAD của họ. Tên phần mở rộng không cho biết tệp có đúng đơn vị, đủ kích thước hay tương thích với mọi bộ điều khiển.
 
-## Một lượt rà file trước khi gửi
+## Từ bản vẽ đến đường chạy dao
 
-Mở tệp và kiểm tra một kích thước tổng thể; xem lại đơn vị đo; phóng lớn những góc có đường bao; xác nhận vị trí lỗ, rãnh và mặt gia công. Nếu có nhiều chi tiết, đối chiếu mã và số lượng với bản PDF. Cách rà này giúp phát hiện lỗi hình học dễ thấy trước khi người lập trình CAM bắt đầu thiết lập máy.
-
-Trang [gia công CNC ván gỗ](/gia-cong-cnc/) mô tả dịch vụ hiện có của Tùng Phát. Khi gửi yêu cầu, có thể đính kèm tệp nguồn, PDF và ghi chú vật liệu, độ dày cùng số lượng chi tiết để đội ngũ hiểu đúng phạm vi công việc.
+Trước khi lập trình CAM, người vận hành xác nhận đơn vị và kích thước tổng thể, kiểm tra đường bao có khép kín, rồi tách phần cần cắt, khoan hoặc soi rãnh. Họ tiếp tục chọn dao, mặt gia công và vị trí đặt phôi để tạo đường chạy phù hợp với hình học của chi tiết. Nét trùng hoặc khe hở ở đường bao có thể khiến phần mềm nhận sai biên dạng; bản PDF có kích thước giúp so lại hình sau khi xuất tệp.
 
 ### Tài liệu tham khảo
 
@@ -69,12 +67,12 @@ Trang [gia công CNC ván gỗ](/gia-cong-cnc/) mô tả dịch vụ hiện có 
   },
   "go-ghep-la-gi": {
     title: "Gỗ ghép thanh là gì? Cấu tạo, phân loại, ưu nhược điểm và ứng dụng",
-    excerpt: "Gỗ ghép thanh được tạo từ những thanh gỗ tự nhiên liên kết thành tấm. Cách ghép, loài gỗ và chất lượng bề mặt quyết định hình thức cũng như phạm vi sử dụng.",
+    excerpt: "Gỗ ghép thanh được tạo từ những thanh gỗ tự nhiên ghép thành tấm rộng. Thớ gỗ, mắt gỗ và đường ghép vẫn hiện trên mặt ván; vật liệu thường được dùng làm mặt bàn, kệ và các chi tiết nội thất để lộ vân gỗ.",
     seoTitle: "Gỗ ghép thanh là gì? Cấu tạo và ứng dụng | Tùng Phát",
     seoDescription: "Tìm hiểu cấu tạo gỗ ghép thanh, ghép cạnh và finger joint, cách phân loại mặt gỗ, ưu nhược điểm và ứng dụng trong nội thất.",
     featuredImage: "/sanpham-media/go-ghep-cao-su.webp",
     featuredImageAlt: "Bề mặt tấm gỗ ghép cao su với các thanh gỗ và đường ghép rõ nét",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-03",
     body: `## Gỗ ghép thanh là gì?
 
 Gỗ ghép thanh là tấm gỗ được tạo từ nhiều thanh gỗ tự nhiên liên kết với nhau bằng keo chuyên dụng. Các thanh chạy song song trên mặt tấm; khi nhìn gần có thể thấy đường ghép, thớ gỗ và những khác biệt tự nhiên về sắc độ. Vật liệu giữ được vẻ ngoài của gỗ thật nhưng có thể tạo thành mặt rộng từ những thanh gỗ nhỏ hơn.
@@ -91,13 +89,15 @@ Trên mặt tấm, đường nối dài giữa hai thanh cho biết vị trí gh
 
 Nguyên liệu là gỗ tự nhiên được xẻ thành thanh, sấy và kiểm tra trước khi ghép. Nhà sản xuất chọn phôi theo chiều dày, màu sắc, mắt gỗ và tình trạng nứt; sau đó bào phẳng mặt và xén cạnh để các thanh tiếp xúc đều. Cách chọn phôi ảnh hưởng đến nhịp vân trên tấm và độ đồng đều của bề mặt sau khi hoàn thiện.
 
-![Các tấm gỗ xẻ trong xưởng mộc](/images/editorial/photography/wooden-boards-workshop.webp)
+![Gỗ xẻ chờ gia công](/images/editorial/photography/stacked-lumber-pexels.webp)
 
-*Các tấm gỗ xẻ trong xưởng mộc*
+*Gỗ xẻ chờ gia công*
 
 ## Quy trình sản xuất gỗ ghép thanh
 
-Thanh đã được chọn và gia công cạnh sẽ được nối đầu nếu cần tăng chiều dài. Đầu thanh được phay răng lược, phủ keo rồi ép thành đoạn dài hơn. Những thanh này được xếp song song, ghép cạnh để tạo bề rộng tấm và ép giữ đến khi keo đóng rắn. Công đoạn hoàn thiện gồm bào phẳng hai mặt, chà nhám và kiểm tra kích thước.
+Gỗ được cưa thành phôi, sấy, xén và bào để các mặt ghép tiếp xúc đều. Công đoạn sấy giúp đưa độ ẩm của phôi về mức phù hợp với sản xuất và môi trường sử dụng; gỗ tiếp tục thay đổi kích thước khi độ ẩm không khí đổi, nên việc chọn và xử lý phôi ảnh hưởng đến độ ổn định của tấm.
+
+Nếu cần nối những đoạn ngắn thành thanh dài, đầu phôi được phay răng lược, phủ keo và ép thành mối finger joint. Sau đó các thanh được xếp cạnh nhau, phủ keo ở cạnh tiếp xúc rồi ép thành panel. Tấm được bào phẳng, cắt tinh, chà nhám và phân loại mặt trước khi đóng gói. Catalogue May Forestry mô tả riêng các bước sản xuất và cấp mặt của dòng ván ghép thanh do hãng công bố.
 
 ## Các phương pháp ghép gỗ phổ biến
 
@@ -111,43 +111,47 @@ Finger joint nối các đoạn gỗ theo chiều dài. Đầu mỗi đoạn đ�
 
 Ghép cạnh và finger joint không phải hai lựa chọn loại trừ nhau. Một thanh gỗ có thể được nối finger joint trước, sau đó được ghép cạnh với các thanh khác để tạo thành panel.
 
+![Mối nối finger joint trên thanh gỗ](/images/editorial/photography/finger-joint-closeup-viinamaki.webp)
+
+*Mối nối finger joint trên thanh gỗ*
+
 ## Phân loại gỗ ghép thanh theo chất lượng bề mặt
 
-Chất lượng mặt thường được nhìn qua độ đồng đều của màu và vân, số lượng mắt gỗ, vết nứt, mối nối và khuyết tật đã xử lý. Tấm có mặt chọn kỹ thường có sắc độ liền hơn và ít dấu mắt lớn; mặt có nhiều mắt hoặc chênh màu tạo cảm giác mộc mạc, nhưng cần xem cách bố trí khi chi tiết để lộ nhiều trên đồ nội thất.
+Mặt ván được nhìn qua màu và chiều vân, mắt sống hay mắt chết, đường nối, vết nứt và vết trám nếu có. Một mặt chọn ít mắt, màu đều thường hợp với cánh tủ hoặc mặt bàn để lộ; tấm có mắt gỗ và chênh màu rõ tạo vẻ mộc hơn, phù hợp khi thiết kế muốn giữ dấu vết tự nhiên của gỗ. Mối finger joint cũng có thể nằm ở vị trí dễ thấy trên mặt, vì vậy cách xếp thanh làm thay đổi nhịp vân của cả tấm.
 
-Mỗi nhà sản xuất có thể dùng ký hiệu cấp mặt riêng. Khi so hai tấm, hãy xem cùng một mặt và cùng mẫu phân hạng; chỉ nhìn chữ A, B hay C không đủ để kết luận nếu chưa biết quy ước của dòng hàng. Cạnh tấm cũng cho thấy thanh có liền suốt hay có nối đầu, trong khi mặt phẳng cho biết cách xếp vân và mức độ đồng màu.
+Ký hiệu cấp mặt không có một quy ước chung cho mọi nhà máy. Chẳng hạn, catalogue của May Forestry dùng các cấp AB, AC, BC và CC; ở mặt lộ, AB và AC không cho mắt sống, còn BC cho phép mắt nhỏ trong giới hạn ghi rõ. Tài liệu tách tiêu chí cho mặt trái, nên hai mặt của cùng tấm có thể có cấp khác nhau. Khi chọn tấm, hãy xem tiêu chí của đúng nhà sản xuất và mẫu mặt, nhất là với cánh tủ hoặc mặt bàn luôn nhìn thấy.
 
 ## Phân loại theo loại gỗ
 
 ### Gỗ ghép cao su
 
-Gỗ ghép cao su dùng các thanh gỗ cao su làm nguyên liệu. Những tấm thường gặp có tông sáng và bề mặt thể hiện rõ từng thanh; màu thực tế thay đổi theo phôi, cách chọn thanh và lớp hoàn thiện. Vật liệu được dùng cho mặt bàn, mặt kệ và các chi tiết nội thất cần giữ lại đường vân gỗ tự nhiên.
+Gỗ ghép cao su dùng các thanh gỗ cao su làm nguyên liệu. Bề mặt thường có tông sáng, tương đối đều màu và thể hiện rõ đường ghép giữa các thanh; nhà sản xuất có thể nối đầu phôi bằng finger joint rồi ghép cạnh để tạo panel. Với lớp hoàn thiện trong hoặc sáng màu, sắc độ của từng thanh vẫn hiện rõ; việc sắp xếp phôi tạo nên nhịp vân của mặt bàn, cánh tủ hay đợt kệ.
 
 ### Gỗ ghép tràm
 
-Tấm ghép tràm được tạo từ các thanh gỗ tràm; diện mạo phụ thuộc loài, nguồn gỗ và cách phân loại phôi. Khi chọn bề mặt lộ thiên, nên quan sát mẫu tấm để xem sắc độ, mắt gỗ và đường nối có hợp với thiết kế hay không.
+Tấm ghép tràm được tạo từ các thanh gỗ tràm đã qua xẻ và sấy. Tên dòng hàng có thể ghi rõ tràm bông vàng hoặc tràm keo; catalogue của May Forestry liệt kê cả hai loại bên cạnh cao su, thông và xoan. Loài gỗ, mắt gỗ còn lại sau phân hạng và cách xếp thanh tạo nên diện mạo riêng của từng mặt, nên mẫu tấm là cách trực tiếp nhất để hình dung thành phẩm.
 
 ### Gỗ ghép thông
 
-Gỗ thông thường có vân thớ dễ nhận ra và có thể xuất hiện mắt gỗ rõ. Những đặc điểm này tạo bề mặt giàu chi tiết, hợp với thiết kế muốn nhìn thấy chất gỗ mộc. Cách chọn thanh và xử lý mặt quyết định mức độ nổi bật của mắt gỗ trên từng tấm.
+Gỗ thông ghép giữ lại màu sáng và mắt gỗ đặc trưng của thanh thông. Mắt gỗ có thể được giữ để tạo điểm nhấn mộc hoặc được hạn chế bằng cách chọn phôi ít mắt; nhà sản xuất linh kiện thông ghép công nghiệp, chẳng hạn Stora Enso, công bố nhiều cấp từ không mắt đến mắt lành. Sự khác nhau nằm ở cách phân loại phôi và mặt ván, không chỉ ở tên loài gỗ.
 
 ## Ưu điểm và hạn chế của gỗ ghép thanh
 
-Gỗ ghép giữ lại màu sắc, thớ và cảm giác bề mặt của gỗ tự nhiên. Việc ghép nhiều thanh giúp tạo tấm rộng từ các phôi nhỏ; xưởng có thể bào, cắt và gia công tấm thành mặt bàn, kệ hoặc chi tiết tủ. Tùy thiết kế, mối ghép và sắc độ giữa các thanh có thể trở thành một phần của hình thức sản phẩm.
+Gỗ ghép giữ được thớ gỗ thật, có thể cắt, soi cạnh, chà nhám và phủ hoàn thiện như các chi tiết gỗ tự nhiên. Kết cấu tấm ghép tạo mặt rộng từ những thanh nhỏ hơn, thuận tiện khi làm bàn, kệ, cánh tủ hoặc các chi tiết cần để lộ cạnh gỗ. Đường nối và sự thay đổi màu giữa các thanh cũng có thể trở thành một phần của thiết kế.
 
-Bề mặt ghép không đồng nhất như ván công nghiệp: màu, mắt gỗ và đường nối thay đổi theo từng tấm. Gỗ cũng hút, nhả ẩm và thay đổi kích thước theo môi trường. Vì vậy, chi tiết rộng cần được thiết kế với liên kết và lớp hoàn thiện phù hợp; tiêu chuẩn dành cho gỗ ghép kết cấu không tự động áp dụng cho panel nội thất thông thường.
+Tấm ghép không có bề mặt lặp lại đồng đều như MDF phủ trang trí: mắt gỗ, sắc độ và vị trí mối nối thay đổi giữa các tấm. Gỗ hút ẩm rồi co giãn theo môi trường; với mặt rộng, hướng thanh, vị trí liên kết và lớp hoàn thiện cùng ảnh hưởng đến hình dạng sau khi lắp. USDA Wood Handbook mô tả sự thay đổi kích thước này theo độ ẩm của gỗ, vì vậy quy trình sấy và cấu tạo của sản phẩm quan trọng bên cạnh vẻ ngoài.
 
 ## Kích thước và độ dày
 
-Khổ tấm và chiều dày được xác định theo dòng sản phẩm, kích thước thanh nguyên liệu và mục đích sử dụng. Nhiều nhà sản xuất cung cấp tấm để xưởng cắt tiếp thành chi tiết; quy cách có thể khác giữa gỗ cao su, tràm, thông và giữa các cơ sở sản xuất.
+Khổ và độ dày khác nhau theo dòng sản phẩm. Catalogue May Forestry ghi các độ dày 12, 15, 18, 20, 24 và 25 mm trên khổ 1.220 × 2.440 mm; một datasheet panel cao su ghép finger joint của VC Wood đưa ra dải 12–60 mm, rộng tối đa 1.220 mm và dài tối đa 5.100 mm. Đây là quy cách của hai dòng hàng cụ thể, không phải một chuẩn chung cho mọi tấm gỗ ghép.
 
-Khi thiết kế mặt bàn, cánh tủ hoặc kệ, kích thước tấm chỉ là một phần của bài toán. Chiều dài nhịp đỡ, vị trí liên kết, cạnh lộ và hướng thanh ảnh hưởng đến cấu tạo thành phẩm. Thông số đặt hàng nên lấy từ bảng quy cách của đúng dòng gỗ đang chọn.
+Khi thiết kế mặt bàn, cánh tủ hoặc kệ, chiều dày cần đi cùng kích thước chi tiết, vị trí đỡ và cách liên kết. Cạnh tấm cũng ảnh hưởng đến lựa chọn: nếu cạnh để lộ, cần tính hướng thanh và bề mặt hoàn thiện; nếu dán cạnh hoặc bo soi, cần chừa phần gia công theo cấu tạo thành phẩm.
 
 ## Ứng dụng của gỗ ghép thanh trong nội thất
 
-Mặt bàn làm việc, bàn ăn và mặt kệ là những ứng dụng dễ thấy vì bề mặt rộng để lộ rõ đường vân và nhịp ghép. Tấm có thể được cắt theo hình chữ nhật, bo góc hoặc tạo biên dạng; cạnh để mộc, soi cạnh hay sơn phủ sẽ cho hình thức khác nhau.
+Mặt bàn làm việc, bàn ăn và mặt kệ cho thấy rõ vân gỗ, đường ghép và cạnh tấm. Nhà thiết kế có thể để cạnh thẳng, bo tròn hoặc soi biên dạng; lớp dầu, sơn trong hay màu phủ làm thay đổi sắc độ nhưng vẫn giữ cảm giác của thớ gỗ. Với mặt bàn lớn, việc chọn cùng một tông phôi giúp các thanh liền mắt hơn, còn sự chênh màu có chủ ý tạo bề mặt giàu nhịp điệu.
 
-Trong tủ và kệ, gỗ ghép có thể dùng cho cánh, mặt ngăn kéo, đợt kệ và vách trang trí. Với kệ dài, kết cấu đỡ và tải sử dụng cần được tính cùng độ dày; với cánh tủ, màu sắc và hướng thanh ảnh hưởng đến vẻ liền mạch giữa các cánh đặt cạnh nhau.
+Trong tủ và kệ, gỗ ghép thường được gia công thành cánh, mặt ngăn kéo, đợt kệ và vách trang trí. Cánh tủ đặt cạnh nhau cần được sắp thanh cùng hướng để tổng thể gọn mắt; đợt kệ cần có gối đỡ phù hợp với chiều dài và tải dự kiến. Mặt ngăn kéo hoặc cánh nhỏ tận dụng được bề mặt gỗ tự nhiên mà không cần một tấm nguyên khổ lớn.
 
 ## Gỗ ghép thanh khác MDF và plywood thế nào?
 
@@ -159,16 +163,18 @@ Trong tủ và kệ, gỗ ghép có thể dùng cho cánh, mặt ngăn kéo, đ�
 
 ### Nguồn kiến thức
 
-[Solid Wood Panel của Holzforschung Austria](https://www.dataholz.eu/fileadmin/dataholz/media/baustoffe/Datenblaetter_en/swp_en_01.pdf) minh họa cấu tạo panel gỗ tự nhiên ghép thanh. [EN 13353:2022](https://www.nen.nl/en/nen-en-13353-2022-en-299256) phân loại yêu cầu cho các panel thuộc phạm vi tiêu chuẩn. [USDA Wood Handbook](https://research.fs.usda.gov/fpl/wood-handbook) trình bày đặc tính gỗ và sự thay đổi kích thước theo độ ẩm.`,
+[Quy trình sản xuất](https://mayforestry.vn/wp-content/uploads/2023/06/catalogue.pdf#page=13) và [bảng cấp mặt](https://mayforestry.vn/wp-content/uploads/2023/06/catalogue.pdf#page=14) trong catalogue May Forestry là ví dụ về một dòng ván ghép cụ thể; [datasheet panel cao su ghép finger joint của Mộc Cát Tường](https://www.vc-wood.com/files/files/srv-app_sdppc_artbestand_Profiboard_TechnicaldataFJpanelrubberwood.pdf) ghi rõ kết hợp ghép đầu và ghép cạnh. [Stora Enso](https://www.storaenso.com/-/media/documents/download-center/documents/product-specifications/wood-products/industrial-components/stora-enso_datasheet-fingerjointedcomponents.pdf) mô tả các cấp linh kiện thông ghép, còn [USDA Wood Handbook](https://research.fs.usda.gov/fpl/wood-handbook) giải thích sự thay đổi kích thước của gỗ theo độ ẩm. [EN 13353:2022](https://www.nen.nl/en/nen-en-13353-2022-en-299256) nêu yêu cầu đối với các panel thuộc phạm vi tiêu chuẩn.
+
+Ảnh “Finger joint 20180321” của Santeri Viinamäki qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Finger_joint_20180321.jpg); bản chỉnh sửa này được sử dụng theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).`,
   },
   "mdf-thuong-va-chong-am": {
     title: "MDF thường và MDF chống ẩm: so sánh cấu tạo và ứng dụng",
-    excerpt: "Hai loại ván đều có lõi sợi gỗ; dòng chống ẩm được sản xuất cho điều kiện ẩm nhất định, nhưng không phải ván chống nước.",
+    excerpt: "MDF thường dùng trong không gian khô; các dòng MDF chống ẩm được phân loại cho môi trường ẩm trong nhà theo tài liệu của nhà sản xuất. Cấu tạo lõi, lớp phủ và cạnh tấm quyết định cách vật liệu được dùng trong nội thất.",
     seoTitle: "MDF thường và MDF chống ẩm khác nhau thế nào? | Tùng Phát",
     seoDescription: "So sánh MDF thường và MDF chống ẩm theo cấu tạo, môi trường sử dụng, bề mặt và cạnh ván để chọn vật liệu nội thất phù hợp.",
     featuredImage: "/sanpham-media/mdf-chong-am.webp",
     featuredImageAlt: "Tấm MDF chống ẩm phủ trắng, để lộ lõi màu xanh ở cạnh cắt",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-03",
     body: `## MDF là gì?
 
 MDF là ván sợi gỗ được tạo từ sợi đã xử lý, chất kết dính và quá trình ép thành tấm. Lõi có cấu trúc tương đối đồng đều, mặt phẳng và dễ phủ sơn hoặc vật liệu trang trí. MDF thường và MDF chống ẩm cùng thuộc nhóm ván sợi; khác biệt nằm ở phân loại và công thức của từng dòng sản phẩm.
@@ -179,16 +185,16 @@ MDF là ván sợi gỗ được tạo từ sợi đã xử lý, chất kết d�
 
 ## MDF thường và MDF chống ẩm khác nhau ở đâu?
 
-MDF thường được chỉ định cho điều kiện khô trong nhà. Dòng MDF chống ẩm được thiết kế để làm việc trong môi trường ẩm hơn theo phân loại của nhà sản xuất. Chữ “chống ẩm” không có nghĩa tấm có thể ngâm nước hoặc để ngoài trời; nước đọng ở cạnh, lỗ khoan hay mối nối vẫn có thể làm hỏng chi tiết.
+MDF thường phù hợp với không gian khô trong nhà. Dòng chống ẩm được nhà sản xuất phân loại cho mức ẩm cao hơn, nhưng lõi vẫn là ván sợi: nước đọng ở cạnh cắt, lỗ khoan hoặc mối nối có thể thấm vào tấm. Với tủ đặt gần chậu rửa, cấu tạo đáy và cách hoàn thiện những vị trí này ảnh hưởng trực tiếp đến tuổi thọ chi tiết.
 
 | Đặc điểm | MDF thường | MDF chống ẩm |
 | --- | --- | --- |
 | Môi trường sử dụng | Nội thất khô như tủ áo, bàn và vách trong phòng | Một số khu vực ẩm trong nhà theo phạm vi datasheet của sản phẩm |
 | Lõi ván | Sợi gỗ ép với chất kết dính | Cùng cấu trúc ván sợi, dùng hệ sản phẩm được phân loại cho điều kiện ẩm |
 | Màu cốt | Thường có màu gỗ hoặc nâu nhạt | Một số nhà sản xuất nhuộm lõi xanh để nhận diện dòng hàng |
-| Sau khi cắt | Cạnh lộ lõi, có thể sơn hoặc dán cạnh | Cạnh cắt và lỗ khoan vẫn cần hoàn thiện theo thiết kế |
+| Sau khi cắt | Cạnh lộ lõi sợi, thường được sơn hoặc dán cạnh | Lõi vẫn lộ ở cạnh cắt; cạnh và lỗ khoan cần hoàn thiện để hạn chế nước thấm vào |
 
-Màu xanh giúp nhận ra một số dòng MDF chống ẩm, nhưng thông tin quan trọng nằm trên nhãn và tài liệu kỹ thuật của sản phẩm. Ký hiệu và phạm vi sử dụng có thể khác giữa các nhà sản xuất.
+Một số nhà sản xuất nhuộm lõi xanh để nhận diện dòng chống ẩm. Cấp sử dụng và ký hiệu vẫn được ghi trong nhãn hoặc tài liệu của từng sản phẩm, vì màu lõi không phải một hệ phân loại dùng chung.
 
 ## Cốt ván khác lớp phủ
 
@@ -198,13 +204,11 @@ Cốt MDF là phần lõi chịu hình dạng của tấm; bề mặt có thể 
 
 MDF thường được dùng cho tủ áo, bàn làm việc, kệ và vách trong phòng khô. Lõi phẳng thuận tiện cho sơn phủ và gia công biên dạng; khi thiết kế kệ, chiều dài nhịp và cách đỡ vẫn ảnh hưởng đến độ võng bên cạnh độ dày tấm.
 
-Ở những vị trí ẩm hơn, chẳng hạn một số chi tiết tủ bếp, hãy xem dòng MDF được nhà sản xuất phân loại cho điều kiện đó. Một sản phẩm như MEDITE MR được ghi theo MDF.H của EN 622-5 cho môi trường ẩm trong nhà; đây là phạm vi của dòng MEDITE MR, không phải quy tắc chung cho mọi tấm lõi xanh.
-
-Khu vực dưới chậu rửa cần được thiết kế để tránh nước rò hoặc đọng ở đáy tủ. Chọn cốt phù hợp là một phần; mặt phủ, cạnh cắt, lỗ khoan và mối nối cũng cần được xử lý để hạn chế nước đi vào lõi.
+Ở những vị trí ẩm hơn, chẳng hạn một số chi tiết tủ bếp, nhà thiết kế có thể chọn dòng MDF được phân loại cho môi trường đó. MEDITE MR là một ví dụ: nhà sản xuất ghi sản phẩm theo MDF.H của EN 622-5 cho môi trường ẩm trong nhà. Với khoang tủ dưới chậu rửa, mặt phủ, đáy tủ, cạnh cắt và các lỗ khoan cùng tạo nên đường nước có thể đi vào lõi.
 
 ## Chọn cốt, bề mặt và cạnh cùng nhau
 
-Với cánh tủ sơn, mặt MDF mộc cho phép hoàn thiện liền mạch. Với thân tủ hoặc đợt kệ, ván phủ sẵn giúp chọn màu và vân ngay trên tấm. Cạnh cắt có thể được dán chỉ, sơn hoặc che trong kết cấu; phương án phụ thuộc cạnh nào lộ ra trong thành phẩm.
+Với cánh tủ sơn, mặt MDF mộc tạo nền liền mạch cho lớp sơn. Thân tủ và đợt kệ có thể dùng tấm phủ sẵn để chọn màu, vân ngay từ đầu; cạnh cắt thường được dán chỉ, sơn hoặc khuất trong kết cấu. Vì vậy, cùng loại cốt có thể cho hình thức hoàn thiện khác nhau tùy bề mặt và cách xử lý cạnh.
 
 Khi cần cắt hoặc CNC, đánh dấu mặt nhìn thấy, cạnh cần hoàn thiện, lỗ và rãnh trên bản vẽ. Xem thêm [ván MDF](/van-mdf/) và [MDF chống ẩm](/mdf-chong-am/) để tìm hiểu từng nhóm vật liệu.
 
