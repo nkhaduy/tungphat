@@ -1,5 +1,20 @@
 /** Reviewed educational copy. This does not change CMS publication or business data. */
 export const materialBodyOverrides: Record<string, string> = {
+  "go-ghep": `## Cấu tạo của gỗ ghép thanh
+
+Một tấm gỗ ghép gồm các thanh gỗ đã gia công cạnh, keo tại bề mặt tiếp xúc và các mối nối đầu nếu cần nối phôi ngắn thành thanh dài. Ghép cạnh tạo bề rộng tấm; finger joint nối các đoạn gỗ theo chiều dài. Hai kiểu nối có thể cùng xuất hiện trong một tấm: thanh gỗ được nối đầu trước rồi ghép cạnh với các thanh khác.
+
+## Gỗ ghép cao su và gỗ ghép tràm
+
+Tên “gỗ ghép” mô tả cách tạo tấm, còn loại gỗ cho biết nguyên liệu của từng dòng. Tùng Phát giới thiệu riêng [gỗ ghép cao su](/go-ghep-cao-su/) và [gỗ ghép tràm](/go-ghep-tram/); sắc độ, mắt gỗ và nhịp thanh hiện trên mặt theo phôi được chọn và cách xếp thanh.
+
+## Ứng dụng của gỗ ghép trong nội thất
+
+Mặt bàn, mặt kệ và vách trang trí thường để lộ thớ gỗ, đường ghép và cạnh tấm. Cánh tủ, mặt ngăn kéo và các chi tiết nhỏ cũng có thể dùng gỗ ghép khi thiết kế muốn giữ vẻ tự nhiên của gỗ. Cạnh có thể để thẳng, bo tròn hoặc soi; lớp dầu, sơn trong hay màu phủ làm thay đổi sắc độ nhìn thấy.
+
+## Quy cách và phần hoàn thiện
+
+Chiều dày, khổ tấm, cấp mặt và cách nối được công bố theo từng dòng sản phẩm. Với mặt bàn hoặc kệ, kích thước chi tiết cần đi cùng khoảng đỡ và cách liên kết; nếu cạnh để lộ, hướng thanh và biên dạng cạnh trở thành một phần của thiết kế. [Bài viết về gỗ ghép thanh](/bai-viet/go-ghep-la-gi/) giải thích thêm các phương pháp ghép, phân loại mặt và ví dụ kích thước theo tài liệu của từng nhà sản xuất.`,
   acrylic: `## Acrylic là lớp bề mặt nào?
 
 Trong nội thất, Acrylic thường được dùng làm lớp hoàn thiện trên ván nền. Tấm phủ rời và ván đã phủ sẵn là hai dạng sản phẩm khác nhau: loại thứ nhất cần ghép với nền tại xưởng, còn loại thứ hai được cung cấp như tấm hoàn thiện. Mã màu chưa cho biết phần lõi bên dưới.

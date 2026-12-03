@@ -47,7 +47,7 @@ describe("article editorial overrides", () => {
     expect(article.featuredImage).toBe("/images/editorial/photography/cnc-machine-woodshop.webp");
     expect(article.faq).toEqual([]);
     expect(article.publishedAt).toBe(original.publishedAt);
-    expect(article.updatedAt).toBe("2026-12-02");
+    expect(article.updatedAt).toBe("2026-12-03");
     expect(article.author).toBe(original.author);
     expect(article.sourcePath).toBe(original.sourcePath);
   });
@@ -56,13 +56,20 @@ describe("article editorial overrides", () => {
     const panel = applyArticleEditorial(makeArticle("go-ghep-la-gi"));
     const mdf = applyArticleEditorial(makeArticle("mdf-thuong-va-chong-am"));
 
+    expect(panel.title).toBe("Gỗ ghép thanh là gì? Cấu tạo, phân loại, ưu nhược điểm và ứng dụng");
+    expect(panel.updatedAt).toBe("2026-12-03");
     expect(panel.body).toContain("finger joint");
     expect(panel.body).toContain("Các phương pháp ghép gỗ phổ biến");
     expect(panel.body).toContain("finger joint nối chiều dài thanh");
-    expect(panel.body).toContain("Các tấm gỗ xẻ trong xưởng mộc");
+    expect(panel.body).toContain("Các tấm gỗ xẻ xếp chồng");
+    expect(panel.body).toContain("finger-joint-closeup-viinamaki.webp");
+    expect(panel.body).toContain("CC BY-SA 4.0");
+    expect(panel.body).not.toContain("wooden-boards-workshop.webp");
+    expect(panel.body).not.toContain("solid-wood-panel-fingerjoint-pk0001.webp");
     expect(panel.body).not.toContain("wood-processing-conveyor.webp");
     expect(panel.body).not.toContain("wooden-furniture-interior.webp");
     expect(panel.body).not.toContain("wood-panel-construction.svg");
+    expect(panel.body.match(/!\[[^\]]+\]\([^)]+\)/gu)).toHaveLength(2);
     expect(panel.featuredImage).toBe("/sanpham-media/go-ghep-cao-su.webp");
     expect(mdf.body).toContain("MDF.H");
     expect(mdf.body).toContain("Cốt ván khác lớp phủ");
@@ -86,7 +93,7 @@ describe("article editorial overrides", () => {
     });
   });
 
-  it("shows clean image captions and places mobile related links after the article body", () => {
+  it("keeps captions short, credits licensed photography, and places mobile related links after the article body", () => {
     const article = applyArticleEditorial(makeArticle("go-ghep-la-gi"));
     const html = renderToStaticMarkup(createElement(ArticleLanding, {
       article,
@@ -103,8 +110,12 @@ describe("article editorial overrides", () => {
     const mobileRelated = html.indexOf('class="editorial-related-mobile container-shell lg:hidden"');
 
     expect(html).toContain("Bề mặt tấm gỗ ghép cao su");
-    expect(html).not.toContain("CC BY-SA");
-    expect(html).not.toContain("đã thu nhỏ");
+    expect(html).toContain('alt="Các tấm gỗ xẻ xếp chồng"');
+    expect(html).toContain('alt="Mối nối finger joint trên thanh gỗ"');
+    expect(html).toContain("CC BY-SA 4.0");
+    expect(html).toContain("Santeri Viinamäki");
+    expect(html).not.toContain("đã thu nhỏ ảnh");
+    expect(html).not.toContain("đã được resize");
     expect(mdfHtml).toContain("MDF chống ẩm lõi xanh");
     expect(mobileRelated).toBeGreaterThan(contentEnd);
     expect(html).toContain('class="hidden lg:block"');

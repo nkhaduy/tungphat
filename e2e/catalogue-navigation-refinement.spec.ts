@@ -34,6 +34,20 @@ test("dropdown Sản phẩm mở bằng hover và đóng bằng Escape, giữ fo
   await expect(trigger).toBeFocused();
 });
 
+test("dropdown Sản phẩm mở bằng bàn phím và trả focus về trigger khi Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const trigger = page.getByRole("button", { name: "Sản phẩm" });
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#site-navigation-menu-sanpham").getByRole("link").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(trigger).toBeFocused();
+});
+
 test("chi tiết mã màu một ảnh bỏ metadata dư và chỉ hiện CTA Zalo", async ({
   page,
 }) => {

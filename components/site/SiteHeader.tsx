@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   MobileNavigation,
   type NavigationChild,
@@ -27,6 +27,8 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
   const [scrolled, setScrolled] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dropdownTriggerRef = useRef<HTMLButtonElement>(null);
+  const pendingDropdownFocusRef = useRef<"first" | "last" | null>(null);
+  const restoreDropdownTriggerFocusRef = useRef(false);
   const navigationRef = useRef<HTMLElement>(null);
   const languageLabel =
     lang === "vi"
@@ -76,8 +78,9 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
   const handleDropdownKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape" && openDropdown) {
       setOpenDropdown(null);
+      restoreDropdownTriggerFocusRef.current = true;
       event.preventDefault();
-      dropdownTriggerRef.current?.focus();
+      return;
     } else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && openDropdown) {
       const links = navigationRef.current?.querySelectorAll<HTMLElement>(`#site-navigation-menu-sanpham a`);
       if (!links?.length) return;
@@ -85,6 +88,13 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
       const current = Array.from(links).indexOf(document.activeElement as HTMLElement);
       const next = event.key === "ArrowDown" ? (current + 1) % links.length : (current <= 0 ? links.length - 1 : current - 1);
       links[next]?.focus();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (event.target !== dropdownTriggerRef.current) return;
+      const links = navigationRef.current?.querySelectorAll<HTMLElement>("#site-navigation-menu-sanpham a");
+      if (!links?.length) return;
+      event.preventDefault();
+      pendingDropdownFocusRef.current = event.key === "ArrowUp" ? "last" : "first";
+      setOpenDropdown("/san-pham");
     }
   };
 
@@ -104,6 +114,48 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
     document.addEventListener("click", closeOnOutsideClick);
     return () => document.removeEventListener("click", closeOnOutsideClick);
   }, []);
+
+  useLayoutEffect(() => {
+    if (openDropdown) {
+      const pendingFocus = pendingDropdownFocusRef.current;
+      if (!pendingFocus) return;
+      const menu = navigationRef.current?.querySelector<HTMLElement>("#site-navigation-menu-sanpham");
+      if (!menu) return;
+
+      const focusPendingItem = () => {
+        const links = menu.querySelectorAll<HTMLElement>("a");
+        const targetIndex = pendingFocus === "last" ? links.length - 1 : 0;
+        const target = links[targetIndex];
+        if (getComputedStyle(menu).visibility === "hidden") return;
+        target?.focus();
+        if (document.activeElement === target) pendingDropdownFocusRef.current = null;
+      };
+
+      if (getComputedStyle(menu).visibility !== "hidden") {
+        focusPendingItem();
+        return;
+      }
+
+      // The visibility transition keeps the submenu hidden until its opening
+      // transition completes, so wait for it before moving keyboard focus.
+      const onTransitionEnd = (event: TransitionEvent) => {
+        if (event.target === menu && event.propertyName === "visibility") {
+          focusPendingItem();
+        }
+      };
+      menu.addEventListener("transitionend", onTransitionEnd);
+      const fallbackTimer = window.setTimeout(focusPendingItem, 250);
+      return () => {
+        menu.removeEventListener("transitionend", onTransitionEnd);
+        window.clearTimeout(fallbackTimer);
+      };
+    }
+
+    if (restoreDropdownTriggerFocusRef.current) {
+      restoreDropdownTriggerFocusRef.current = false;
+      dropdownTriggerRef.current?.focus();
+    }
+  }, [openDropdown]);
 
   return (
     <>
@@ -159,15 +211,6 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
                       aria-expanded={openDropdown === item.href}
                       aria-controls={dropdownId}
                       onClick={() => setOpenDropdown(isOpen ? null : item.href)}
-                      onKeyDown={(event) => {
-                        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-                        event.preventDefault();
-                        setOpenDropdown(item.href);
-                        requestAnimationFrame(() => {
-                          const links = document.getElementById(dropdownId)?.querySelectorAll<HTMLElement>("a[href]");
-                          links?.[event.key === "ArrowUp" ? links.length - 1 : 0]?.focus();
-                        });
-                      }}
                       className={`site-header-nav-link inline-flex min-h-11 items-center gap-1 rounded-sm text-[13px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wood-500 ${item.active ? "site-header-nav-link--active" : "hover:text-wood-600"}`}
                     >
                       {item.label}<ChevronDown size={15} aria-hidden="true" className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />

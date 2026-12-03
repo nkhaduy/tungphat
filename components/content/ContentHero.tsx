@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Breadcrumbs, type Breadcrumb } from "@/components/ui/Breadcrumbs";
 
-type Props = { title: string; breadcrumbs: Breadcrumb[]; image?: { src: string; alt: string }; publishedAt?: string };
+type Props = { title: string; breadcrumbs: Breadcrumb[]; image?: { src: string; alt: string; caption?: string }; publishedAt?: string };
 
 /** A shared reading header: the actual media belongs to the current page. */
 export function ContentHero({ title, breadcrumbs, image, publishedAt }: Props) {
@@ -13,6 +13,7 @@ export function ContentHero({ title, breadcrumbs, image, publishedAt }: Props) {
     <div className="container-shell flex min-h-[19rem] flex-col justify-end pb-12 pt-[calc(var(--site-header-height)+2rem)] sm:min-h-[23rem] lg:min-h-[27rem] lg:pb-16">
       <Breadcrumbs items={breadcrumbs} tone="onDark" />
       <h1 className="mt-5 max-w-5xl text-balance font-display text-[clamp(2.15rem,5vw,4.5rem)] font-extrabold leading-[1.08] tracking-[-.035em]">{title}</h1>
+      {image?.caption ? <p className="mt-3 text-sm italic text-white/80">{image.caption}</p> : null}
       {displayDate ? <p className="mt-5 text-sm font-medium text-white/90">Ngày đăng <time dateTime={validDate}>{displayDate}</time></p> : null}
     </div>
   </section>;

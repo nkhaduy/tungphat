@@ -19,8 +19,8 @@ describe("local commercial SEO copy", () => {
     expect(copies.every((copy) => copy.title.includes("Thủ Đức"))).toBe(true);
     expect(new Set(copies.map((copy) => copy.title)).size).toBe(copies.length);
     expect(getLocalSeoCopy("go-ghep")).toMatchObject({
-      h1: "Gỗ ghép tại Thủ Đức – cao su, tràm và gia công theo yêu cầu",
-      title: "Gỗ Ghép Thủ Đức – Cao Su, Tràm & Gia Công",
+      h1: "Gỗ ghép thanh tại Thủ Đức",
+      title: "Gỗ ghép thanh tại Thủ Đức | Cao su, tràm và ứng dụng",
     });
   });
 });
