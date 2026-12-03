@@ -9,12 +9,12 @@ export type LocalSeoCopy = {
 
 const localSeoCopy: Record<string, LocalSeoCopy> = {
   "go-ghep": {
-    title: "Gỗ Ghép Thủ Đức – Cao Su, Tràm & Gia Công",
-    description: "Tìm gỗ ghép tại Thủ Đức? Xem hướng cao su, tràm, cách chọn mặt sử dụng và gửi quy cách nếu cần cắt hoặc CNC tại TP.HCM.",
-    h1: "Gỗ ghép tại Thủ Đức – cao su, tràm và gia công theo yêu cầu",
-    heroDescription: "Xem gỗ ghép cao su, gỗ ghép tràm và chuẩn bị quy cách nếu cần cắt hoặc gia công CNC tại Thủ Đức, TP.HCM.",
-    sectionTitle: "Các dòng gỗ ghép",
-    sectionDescription: "Gỗ ghép cao su và gỗ ghép tràm giữ bề mặt gỗ tự nhiên, với các thanh gỗ được nối thành tấm rộng. Mặt bàn, kệ, cánh tủ và chi tiết trang trí là những ứng dụng thường gặp; màu sắc và đường nối hiện rõ hơn so với bề mặt phủ.",
+    title: "Gỗ ghép thanh tại Thủ Đức | Cao su, tràm và ứng dụng",
+    description: "Tìm hiểu cấu tạo gỗ ghép thanh, các dòng cao su và tràm, cùng ứng dụng làm mặt bàn, kệ, cánh tủ và chi tiết nội thất tại Thủ Đức.",
+    h1: "Gỗ ghép thanh tại Thủ Đức",
+    heroDescription: "Xem cấu tạo, bề mặt và ứng dụng của gỗ ghép cao su, gỗ ghép tràm trong nội thất.",
+    sectionTitle: "Gỗ ghép thanh trong nội thất",
+    sectionDescription: "Gỗ ghép thanh tạo mặt rộng từ các thanh gỗ tự nhiên liên kết cạnh nhau. Đường ghép và thớ gỗ vẫn hiện trên mặt, thường thấy ở bàn, kệ, cánh tủ và vách trang trí.",
   },
   "go-ghep-cao-su": {
     title: "Gỗ Ghép Cao Su Thủ Đức | Quy Cách & Báo Giá",

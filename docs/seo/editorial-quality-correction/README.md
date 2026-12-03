@@ -4,7 +4,7 @@ This release corrects public Vietnamese copy and the article reading experience 
 
 ## Scope
 
-- Rewrite the gỗ ghép thanh, CNC file preparation, and MDF thường/MDF chống ẩm articles.
+- Rewrite the gỗ ghép thanh, CNC file preparation, and MDF thường/MDF chống ẩm articles; rebuild the existing `/go-ghep/` material landing page with the same editorial standard.
 - Improve Acrylic, MDF, MDF chống ẩm, gỗ ghép cao su, and gỗ ghép tràm content, plus local landing-page introductions and the homepage CNC image.
 - Use actual photos only where the subject and commercial reuse rights are established; keep the remaining gaps visible in the QA record.
 - Update the `tung-phat-writing` and `tungphat-seo` skills so future pages use natural topic headings, specific prose, concise captions, restrained caveats, and documented image rights.

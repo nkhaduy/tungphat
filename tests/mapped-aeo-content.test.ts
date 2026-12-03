@@ -30,6 +30,7 @@ describe("mapped material editorial copy", () => {
   });
 
   it("lets material guide content shrink around scrollable Markdown tables", () => {
-    expect(fs.readFileSync("components/products/MaterialLanding.tsx", "utf8")).toMatch(/<div className="min-w-0">/u);
+    expect(fs.readFileSync("components/products/MaterialLanding.tsx", "utf8")).toMatch(/className="min-w-0 max-w-\[76ch\]"/u);
+    expect(fs.readFileSync("components/content/MarkdownContent.tsx", "utf8")).toContain('className="editorial-table-scroll"');
   });
 });

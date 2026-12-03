@@ -89,9 +89,9 @@ Trên mặt tấm, đường nối dài giữa hai thanh cho biết vị trí gh
 
 Nguyên liệu là gỗ tự nhiên được xẻ thành thanh, sấy và kiểm tra trước khi ghép. Nhà sản xuất chọn phôi theo chiều dày, màu sắc, mắt gỗ và tình trạng nứt; sau đó bào phẳng mặt và xén cạnh để các thanh tiếp xúc đều. Cách chọn phôi ảnh hưởng đến nhịp vân trên tấm và độ đồng đều của bề mặt sau khi hoàn thiện.
 
-![Gỗ xẻ chờ gia công](/images/editorial/photography/stacked-lumber-pexels.webp)
+![Các tấm gỗ xẻ xếp chồng](/images/editorial/photography/stacked-lumber-pexels.webp)
 
-*Gỗ xẻ chờ gia công*
+*Các tấm gỗ xẻ xếp chồng*
 
 ## Quy trình sản xuất gỗ ghép thanh
 
@@ -163,7 +163,7 @@ Trong tủ và kệ, gỗ ghép thường được gia công thành cánh, mặt
 
 ### Nguồn kiến thức
 
-[Quy trình sản xuất](https://mayforestry.vn/wp-content/uploads/2023/06/catalogue.pdf#page=13) và [bảng cấp mặt](https://mayforestry.vn/wp-content/uploads/2023/06/catalogue.pdf#page=14) trong catalogue May Forestry là ví dụ về một dòng ván ghép cụ thể; [datasheet panel cao su ghép finger joint của Mộc Cát Tường](https://www.vc-wood.com/files/files/srv-app_sdppc_artbestand_Profiboard_TechnicaldataFJpanelrubberwood.pdf) ghi rõ kết hợp ghép đầu và ghép cạnh. [Stora Enso](https://www.storaenso.com/-/media/documents/download-center/documents/product-specifications/wood-products/industrial-components/stora-enso_datasheet-fingerjointedcomponents.pdf) mô tả các cấp linh kiện thông ghép, còn [USDA Wood Handbook](https://research.fs.usda.gov/fpl/wood-handbook) giải thích sự thay đổi kích thước của gỗ theo độ ẩm. [EN 13353:2022](https://www.nen.nl/en/nen-en-13353-2022-en-299256) nêu yêu cầu đối với các panel thuộc phạm vi tiêu chuẩn.
+[Quy trình sản xuất](https://mayforestry.vn/wp-content/uploads/2023/06/catalogue.pdf#page=13) và [bảng cấp mặt](https://mayforestry.vn/wp-content/uploads/2023/06/catalogue.pdf#page=14) trong catalogue May Forestry là ví dụ về một dòng ván ghép cụ thể; [datasheet panel cao su ghép finger joint của VC Wood](https://www.vc-wood.com/files/files/srv-app_sdppc_artbestand_Profiboard_TechnicaldataFJpanelrubberwood.pdf) ghi rõ kết hợp ghép đầu và ghép cạnh. [Stora Enso](https://www.storaenso.com/-/media/documents/download-center/documents/product-specifications/wood-products/industrial-components/stora-enso_datasheet-fingerjointedcomponents.pdf) mô tả các cấp linh kiện thông ghép, còn [USDA Wood Handbook](https://research.fs.usda.gov/fpl/wood-handbook) giải thích sự thay đổi kích thước của gỗ theo độ ẩm. [EN 13353:2022](https://www.nen.nl/en/nen-en-13353-2022-en-299256) nêu yêu cầu đối với các panel thuộc phạm vi tiêu chuẩn.
 
 Ảnh “Finger joint 20180321” của Santeri Viinamäki qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Finger_joint_20180321.jpg); bản chỉnh sửa này được sử dụng theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).`,
   },

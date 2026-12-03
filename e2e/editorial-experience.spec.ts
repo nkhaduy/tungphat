@@ -297,9 +297,25 @@ test("material landing pages expose technical sources without duplicating body c
   await expect(sources.getByRole("link", { name: "Thermally fused laminates (TFL)" })).toBeVisible();
 });
 
-test("CMS-managed solid wood panel page exposes technical references", async ({ page }) => {
+test("solid wood panel page uses the editorial layout and verified rubberwood image", async ({ page }) => {
   const response = await page.goto("/go-ghep/", { waitUntil: "networkidle" });
   expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: "Gỗ ghép thanh tại Thủ Đức" })).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://gotungphat.com/go-ghep/");
+  await expect(page.getByRole("heading", { level: 2, name: "Cấu tạo của gỗ ghép thanh" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Ứng dụng của gỗ ghép trong nội thất" })).toBeVisible();
+  const photo = page.getByRole("img", { name: "Tấm gỗ ghép cao su với các thanh gỗ và đường ghép cạnh" });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByText("Bề mặt ván gỗ ghép cao su", { exact: true })).toBeVisible();
+  await expect(page.getByText("Quy trình đặt hàng", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Quy cách nên có khi hỏi hàng", { exact: true })).toHaveCount(0);
+  await expect(page.locator("aside[aria-labelledby='material-consult-title']")).toHaveCount(0);
+  const contactHeading = page.getByRole("heading", { level: 2, name: "Trao đổi về gỗ ghép thanh" });
+  await expect(contactHeading).toBeVisible();
+  const contactSection = contactHeading.locator("xpath=ancestor::section[1]");
+  await expect(contactSection.getByRole("link", { name: "Gửi yêu cầu qua Zalo" })).toBeVisible();
+  await expect(contactSection.locator('a[href^="tel:"]')).toBeVisible();
   const sources = page.getByRole("region", { name: "Tài liệu tham khảo" });
   await expect(sources.getByRole("link", { name: "Solid wood panels: technical data sheet" })).toHaveAttribute("href", "https://www.dataholz.eu/fileadmin/dataholz/media/baustoffe/Datenblaetter_en/swp_en_01.pdf");
 });

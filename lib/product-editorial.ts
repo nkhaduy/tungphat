@@ -104,6 +104,15 @@ export const productEditorial: Record<string, MaterialEditorial> = {
     options: "Gửi kích thước, số lượng và ảnh mẫu nếu đã có thiết kế. Với chi tiết cần cắt hoặc CNC, thể hiện chiều thanh và mặt gia công trên bản vẽ.",
     related: ["go-ghep-cao-su", "tam-veneer", "van-plywood"], references: ["cms-acacia", "wood-handbook"],
   },
+  "go-ghep": {
+    intro: "Gỗ ghép thanh được tạo từ những thanh gỗ tự nhiên liên kết thành tấm rộng. Đường ghép, thớ gỗ và sắc độ của từng thanh vẫn hiện trên mặt, tạo nên vẻ riêng cho bàn, kệ và các chi tiết nội thất để lộ vân.",
+    structure: "Một tấm gỗ ghép gồm các thanh gỗ đã gia công cạnh, keo tại bề mặt tiếp xúc và các mối nối đầu nếu cần nối phôi ngắn thành thanh dài. Ghép cạnh tạo bề rộng cho tấm; finger joint nối các đoạn gỗ theo chiều dài và có thể được dùng trong cùng một panel.",
+    applications: ["Mặt bàn làm việc, bàn ăn và mặt kệ", "Cánh tủ, mặt ngăn kéo và vách trang trí", "Chi tiết nội thất cần để lộ thớ gỗ và cạnh tấm"],
+    applicationCopy: "Mặt bàn và kệ thường để lộ cả đường ghép lẫn cạnh tấm, nên hướng thanh và cách hoàn thiện ảnh hưởng trực tiếp đến hình thức. Cánh tủ, mặt ngăn kéo và vách trang trí có thể dùng tấm ghép để giữ lại vân gỗ tự nhiên; các chi tiết đặt cạnh nhau thường được sắp cùng hướng để mặt nội thất liền mạch.",
+    selection: "Gỗ ghép cao su và gỗ ghép tràm có các trang riêng để xem đặc điểm bề mặt và ứng dụng. Kích thước, cấp mặt và cách nối được công bố theo từng dòng sản phẩm; khi thiết kế mặt bàn hoặc kệ, chiều dày cần đi cùng chiều dài chi tiết, khoảng đỡ và kiểu liên kết.",
+    options: "Đọc bài [Gỗ ghép thanh là gì?](/bai-viet/go-ghep-la-gi/) để xem cấu tạo, các phương pháp ghép, phân loại mặt và ví dụ kích thước được nêu theo từng tài liệu.",
+    related: ["go-ghep-cao-su", "go-ghep-tram"], references: ["wood-panel-dataholz", "wood-handbook"],
+  },
   "melamine": {
     intro: productIntros["melamine" as keyof typeof productIntros],
     structure: "Bề mặt Melamine thường được tạo từ giấy trang trí tẩm nhựa rồi ép lên tấm ván phù hợp. Ván bên dưới có thể là MDF, ván dăm hoặc loại khác tùy sản phẩm. Cùng một màu nhìn bên ngoài vẫn cần chọn rõ loại ván và cách hoàn thiện cạnh.",
@@ -207,11 +216,8 @@ export function mergeProductEditorial(cmsProducts: ContentEntry<ProductFrontmatt
     const cms = bySlug.get(slug);
     if (cmsManaged.has(slug) && !cms) continue;
     const image = imageIndex[slug as keyof typeof imageIndex];
-    const headings = materialSectionLabels[slug] ?? {
-      structure: `Đặc điểm của ${card.title}`,
-      applications: `Ứng dụng của ${card.title}`,
-      selection: `Chọn ${card.title} theo hạng mục sử dụng`,
-    };
+    const headings = materialSectionLabels[slug];
+    if (!headings) throw new Error(`Missing material section headings: ${slug}`);
     const body = [
       `## ${headings.structure}`, editorial.structure,
       `## ${headings.applications}`, editorial.applicationCopy ?? editorial.applications.map((item) => `- ${item}`).join("\n"),
@@ -244,6 +250,24 @@ export function mergeProductEditorial(cmsProducts: ContentEntry<ProductFrontmatt
       faq: [], relatedArticles: cms?.relatedArticles ?? [], body: materialBodyOverrides[slug] ?? body,
       sourcePath: cms?.sourcePath ?? `catalogue-editorial://${slug}`,
       mediaMetadata: image?.image ? { featuredImage: { width: image.width, height: image.height, type: "image/webp" }, ogImage: { width: image.width, height: image.height, type: "image/webp" } } : cms?.mediaMetadata,
+    });
+  }
+  const goGhep = bySlug.get("go-ghep");
+  if (goGhep) {
+    const editorial = productEditorial["go-ghep"];
+    bySlug.set("go-ghep", {
+      ...goGhep,
+      title: "Gỗ ghép thanh tại Thủ Đức",
+      category: "Ván và vật liệu",
+      materialType: "Gỗ ghép thanh",
+      excerpt: "Tìm hiểu cấu tạo gỗ ghép thanh, các dòng cao su và tràm, cùng ứng dụng làm mặt bàn, kệ, cánh tủ và chi tiết nội thất.",
+      featuredImage: "/sanpham-media/go-ghep-cao-su.webp",
+      featuredImageAlt: "Tấm gỗ ghép cao su với các thanh gỗ và đường ghép cạnh",
+      ogImage: "/sanpham-media/go-ghep-cao-su.webp",
+      applications: editorial.applications,
+      faq: [],
+      updatedAt: "2026-12-03",
+      body: materialBodyOverrides["go-ghep"] ?? goGhep.body,
     });
   }
   return [...bySlug.values()];

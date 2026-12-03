@@ -10,6 +10,7 @@
 
 ## Product, local and shared content
 
+- **Gỗ ghép thanh landing page** (`/go-ghep/`): replaced the CMS-generated summary and sticky quote checklist with a focused material introduction, construction and applications sections, related material links, verified product references, and one end-of-page contact section. The existing supplier-approved image is identified specifically as rubberwood. The public route and canonical remain unchanged; no CMS record was edited.
 - Reworked the MDF, MDF chống ẩm and Acrylic explanatory sections, using specific material differences and applications.
 - Restructured gỗ ghép cao su and tràm product copy and removed the repeated bottom-of-body quote-instructions section.
 - Replaced answer-first local product/service blocks with topic-led section titles and explanatory prose.

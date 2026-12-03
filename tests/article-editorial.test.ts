@@ -61,7 +61,7 @@ describe("article editorial overrides", () => {
     expect(panel.body).toContain("finger joint");
     expect(panel.body).toContain("Các phương pháp ghép gỗ phổ biến");
     expect(panel.body).toContain("finger joint nối chiều dài thanh");
-    expect(panel.body).toContain("Gỗ xẻ chờ gia công");
+    expect(panel.body).toContain("Các tấm gỗ xẻ xếp chồng");
     expect(panel.body).toContain("finger-joint-closeup-viinamaki.webp");
     expect(panel.body).toContain("CC BY-SA 4.0");
     expect(panel.body).not.toContain("wooden-boards-workshop.webp");
@@ -110,7 +110,7 @@ describe("article editorial overrides", () => {
     const mobileRelated = html.indexOf('class="editorial-related-mobile container-shell lg:hidden"');
 
     expect(html).toContain("Bề mặt tấm gỗ ghép cao su");
-    expect(html).toContain('alt="Gỗ xẻ chờ gia công"');
+    expect(html).toContain('alt="Các tấm gỗ xẻ xếp chồng"');
     expect(html).toContain('alt="Mối nối finger joint trên thanh gỗ"');
     expect(html).toContain("CC BY-SA 4.0");
     expect(html).toContain("Santeri Viinamäki");

@@ -45,14 +45,11 @@ function makeProduct(slug: string): ContentEntry<ProductFrontmatter> {
 }
 
 describe("product landing overview section", () => {
-  it.each(["go-ghep", "van-go-cong-nghiep"]) (
-    "marks the natural overview paragraph as the direct answer on %s",
-    (slug) => {
-      const markup = renderToStaticMarkup(createElement(ProductLanding, { product: makeProduct(slug) }));
+  it("marks the natural overview paragraph as the direct answer on ván gỗ công nghiệp", () => {
+      const markup = renderToStaticMarkup(createElement(ProductLanding, { product: makeProduct("van-go-cong-nghiep") }));
 
       expect(markup).toMatch(/<section(?=[^>]*aria-labelledby="direct-answer-title")(?=[^>]*data-answer-block="")[^>]*>/u);
       expect(markup).toContain('id="direct-answer-title"');
       expect(markup).toContain("Tổng quan");
-    },
-  );
+  });
 });
