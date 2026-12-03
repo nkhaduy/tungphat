@@ -84,11 +84,11 @@ export function ProductLanding({ product }: { product: ContentEntry<ProductFront
           <p className="container-shell py-3 text-xs font-semibold text-slate-600">Cập nhật dữ liệu: <time dateTime={product.updatedAt}>{product.updatedAt}</time> · <Link href="/tham-chieu-vat-lieu/" className="text-wood-600 underline underline-offset-4">xem nguồn tham chiếu</Link></p>
         </div>
 
-        <section data-answer-block className="border-b border-forest-900/10 bg-[#edf4ef] py-8" aria-labelledby="direct-answer-title">
+        <section data-answer-block={isWaveOneProduct ? "" : undefined} className="border-b border-forest-900/10 bg-white py-8" aria-labelledby="direct-answer-title">
           <div className="container-shell max-w-4xl">
-            <p className="text-xs font-extrabold uppercase tracking-[.15em] text-wood-600">Trả lời nhanh</p>
-            <h2 id="direct-answer-title" className="mt-2 text-2xl font-extrabold text-forest-950">{localCopy?.answerTitle ?? `${displayTitle} là gì và phù hợp với ai?`}</h2>
-            <p className="mt-3 text-base leading-8 text-slate-700">{localCopy?.answerDescription ?? `${product.excerpt} Chọn theo hạng mục, quy cách, bề mặt và điều kiện sử dụng; nếu đã có mã, gửi kèm để hỏi đúng dòng hàng.`}</p>
+            <p className="text-xs font-extrabold uppercase tracking-[.15em] text-wood-600">Tổng quan</p>
+            <h2 id="direct-answer-title" className="mt-2 text-2xl font-extrabold text-forest-950">{localCopy?.sectionTitle ?? `Đặc điểm của ${displayTitle}`}</h2>
+            <p className="mt-3 text-base leading-8 text-slate-700">{localCopy?.sectionDescription ?? product.excerpt}</p>
           </div>
         </section>
 

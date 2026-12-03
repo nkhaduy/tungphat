@@ -1,97 +1,67 @@
 /** Reviewed educational copy. This does not change CMS publication or business data. */
 export const materialBodyOverrides: Record<string, string> = {
-  acrylic: `## Cấu tạo và đặc điểm
+  acrylic: `## Acrylic là lớp bề mặt nào?
 
-Acrylic trong nội thất thường chỉ lớp bề mặt được kết hợp với ván nền. Khi mua, cần phân biệt tấm phủ rời với ván đã phủ hoàn thiện: hai sản phẩm này khác nhau về công đoạn gia công và quy cách đặt hàng. Ván nền, lớp phủ và chỉ cạnh cần được xác nhận riêng; tên Acrylic chưa cho biết loại ván nằm bên dưới.
+Trong nội thất, Acrylic thường được dùng làm lớp hoàn thiện trên ván nền. Tấm phủ rời và ván đã phủ sẵn là hai dạng sản phẩm khác nhau: loại thứ nhất cần ghép với nền tại xưởng, còn loại thứ hai được cung cấp như tấm hoàn thiện. Mã màu chưa cho biết phần lõi bên dưới.
 
-Mặt bóng phản chiếu rõ nên độ phẳng của nền, mối dán và mép cạnh ảnh hưởng nhiều đến hình thức thành phẩm. Một số dòng có bề mặt mờ; không nên mặc định Acrylic nào cũng bóng gương hoặc có cùng khả năng chống dấu tay.
+Bề mặt bóng phản chiếu cửa sổ, đèn và các đường thẳng trong phòng nên độ phẳng của cánh tủ thể hiện rất rõ. Dòng mờ giảm hiệu ứng gương và cho cảm giác dịu hơn khi nhìn trực diện. Tông màu trên màn hình có thể khác khi đặt cạnh vật liệu thật dưới ánh sáng trong nhà.
 
-## Ứng dụng thường gặp
+## Acrylic thường dùng ở đâu?
 
-- Cánh tủ bếp, tủ áo và mặt ngăn kéo khi muốn bề mặt phẳng, dễ lau.
-- Mảng trang trí trong nhà cần hiệu ứng phản chiếu hoặc màu trơn.
-- Chi tiết có cạnh nhìn thấy, cần chọn chỉ và phương pháp hoàn thiện phù hợp với mặt ván.
+Cánh tủ bếp, tủ áo và mặt ngăn kéo là những vị trí thường chọn Acrylic khi muốn mặt phẳng sáng, ít đường vân và dễ lau bằng khăn mềm. Các mảng trang trí hoặc tủ trưng bày cũng có thể dùng bề mặt này để tạo điểm phản chiếu trong không gian.
 
-## Lưu ý khi lựa chọn
+Mặt bóng làm lộ dấu tay và vết xước nhỏ rõ hơn mặt mờ. Tay nắm, vị trí đóng mở và cách vệ sinh vì vậy ảnh hưởng đến cảm nhận của người dùng sau khi lắp đặt.
 
-Mặt bóng có thể làm lộ dấu tay và vết xước nhỏ dưới ánh sáng xiên. Trước khi chọn cho khu vực dùng thường xuyên, hãy xem mẫu thật ở góc nhìn và ánh sáng gần với nơi lắp đặt. Màu hiển thị trên màn hình chỉ nên dùng để tìm mã ban đầu.
+## Acrylic khác Melamine và Laminate ra sao?
 
-Acrylic là lớp bề mặt, không đồng nghĩa cả tấm ván chịu được nước. Với khu vực gần chậu rửa, cần xem riêng loại ván nền, cạnh cắt, lỗ khoan và khả năng tiếp xúc nước. Tránh để nước đọng ở mối nối hoặc cạnh hở.
+| Bề mặt | Cách thể hiện | Vị trí thường chọn |
+| --- | --- | --- |
+| Acrylic | Mặt phẳng bóng hoặc mờ, phản chiếu ánh sáng rõ | Cánh tủ, ngăn kéo và mảng trang trí cần bề mặt liền |
+| Melamine | Giấy trang trí ép trực tiếp lên tấm nền; nhiều mã màu và vân | Thân tủ, đợt kệ và cánh tủ dùng mặt phủ sẵn |
+| Laminate | Tấm phủ nhiều lớp được liên kết với nền theo quy trình phù hợp | Mặt bàn, quầy và chi tiết cần chọn riêng mã bề mặt |
 
-## So sánh Acrylic với Melamine và Laminate
+Các tên gọi trên mô tả lớp hoàn thiện. MDF, ván dăm hoặc vật liệu khác mới là tên phần nền; lớp phủ giống nhau không làm hai tấm có cùng cấu tạo. Xem thêm [Melamine](/melamine/) và [Laminate](/laminate/).
 
-| Điều cần chọn | Acrylic | Melamine | Laminate |
-| --- | --- | --- | --- |
-| Cách nhận biết | Lớp bề mặt trang trí; có dòng bóng và mờ | Giấy trang trí tẩm nhựa ép lên ván | Tấm phủ nhiều lớp, thường được dán lên ván nền |
-| Khi xem mẫu | Quan sát độ phản chiếu, dấu tay và mép cạnh | So màu, vân, độ nhám và loại ván bên dưới | Xem bề mặt, cạnh và yêu cầu dán lên nền |
-| Điều cần xác nhận | Dòng phủ, ván nền, mặt sau và chỉ cạnh | Mã màu, loại ván, số mặt phủ | Mã tấm phủ, ván nền và cách hoàn thiện |
+## Chọn màu, ván nền và cạnh cùng lúc
 
-Đây là cách phân biệt cấu tạo và việc lựa chọn, không phải bảng xếp hạng độ bền. Đặc tính thực tế phụ thuộc từng dòng và hướng dẫn của nhà sản xuất. Xem thêm [Melamine](/melamine/) và [Laminate](/laminate/).
+Khi chọn cánh Acrylic, hãy xem mẫu ở góc sáng gần với vị trí lắp đặt. Màu và độ phản chiếu thay đổi theo ánh sáng; cạnh tấm cũng có thể làm mặt trước trông khác khi nhìn nghiêng. Nếu làm nhiều cánh cạnh nhau, kiểm tra cùng một mã và cùng kiểu hoàn thiện để bề mặt liền mạch.
 
-## Lựa chọn và quy cách cần trao đổi
+Có thể tra mã trong [catalogue Acrylic An Cường](/catalogue/an-cuong/acrylic/) hoặc [catalogue Acrylic Thanh Thùy](/catalogue/thanh-thuy/acrylic/). Khi đặt, làm rõ mã màu, loại ván nền, kích thước, số lượng và cạnh cần hoàn thiện. Dòng phủ có hướng dẫn vệ sinh riêng; dùng khăn mềm sạch để lau hằng ngày.
 
-Có thể bắt đầu tra mã trong [bảng Acrylic An Cường](/catalogue/an-cuong/acrylic/) hoặc [bảng Acrylic Thanh Thùy](/catalogue/thanh-thuy/acrylic/); xem mẫu thực tế và xác nhận dòng hàng trước khi đặt.
+### Tài liệu tham khảo
 
-Gửi mã màu, tên dòng, loại ván nền, kích thước, số lượng và mặt cần nhìn đẹp. Nếu có cánh cửa hoặc chi tiết cắt sẵn, đánh dấu cạnh cần dán và mặt gia công trên bản vẽ. Hỏi tài liệu kỹ thuật đúng mã để kiểm tra kích thước, độ dày và hướng dẫn vệ sinh; không lấy thông số của một dòng làm chuẩn cho tất cả Acrylic.
+[Hướng dẫn kỹ thuật RAUVISIO brilliant của REHAU](https://www.rehau.com/downloads/1195268/rauvisio-brilliant-technical-guide.pdf) trình bày hệ bề mặt, nền và gia công của dòng sản phẩm này. Mô tả của [An Cường Matte Acrylic](https://ancuong.com/acrylic/tam-matte-acrylic.html) là ví dụ về một dòng mặt mờ.`,
+  "van-mdf": `## MDF là gì?
 
-Khi lau, ưu tiên khăn mềm sạch và làm theo hướng dẫn của dòng bề mặt; thử sản phẩm làm sạch ở vị trí khuất trước. Không dùng miếng chà nhám hoặc dụng cụ sắc trên mặt phủ.
+MDF là tấm ván được ép từ sợi gỗ và chất kết dính. Cốt có cấu trúc tương đối đồng đều, bề mặt phẳng và dễ sơn phủ hoặc tạo biên dạng. Đặc điểm này khiến MDF thường xuất hiện ở cánh tủ sơn, chi tiết phay soi và các hạng mục nội thất cần mặt hoàn thiện liền.
 
-## Tài liệu tham khảo
+## MDF phủ Melamine và MFC khác nhau ở phần cốt
 
-[Hướng dẫn kỹ thuật RAUVISIO brilliant của REHAU](https://www.rehau.com/downloads/1195268/rauvisio-brilliant-technical-guide.pdf) giải thích hệ bề mặt, ván nền và gia công của dòng sản phẩm này. [An Cường: Matte Acrylic](https://ancuong.com/acrylic/tam-matte-acrylic.html) là ví dụ về một dòng mặt mờ; đặc tính của dòng đó không tự động áp dụng cho sản phẩm khác.`,
-  "van-mdf": `## Cấu tạo và đặc điểm
-
-MDF là ván sợi gỗ được tạo thành bằng cách kết hợp sợi gỗ với chất kết dính rồi ép thành tấm. Mặt ván tương đối phẳng, có thể được hoàn thiện bằng sơn hoặc lớp phủ phù hợp. [HDF](/van-hdf/) cũng thuộc nhóm ván sợi nhưng là nhóm sản phẩm khác; tên gọi không thay thế tài liệu kỹ thuật của từng tấm.
-
-Ván MDF mộc, MDF phủ Melamine và MDF chống ẩm mô tả các đặc điểm khác nhau: một bên là tình trạng bề mặt, một bên là loại ván nền. Khi hỏi hàng, cần nêu cả ván nền lẫn mặt hoàn thiện.
-
-## MDF phủ Melamine và MFC khác nhau ở điểm nào?
-
-Khác biệt chính nằm ở cốt ván: MDF phủ Melamine dùng cốt ván sợi, còn MFC dùng cốt ván dăm. Cả hai đều có thể dùng Melamine làm bề mặt trang trí; lớp phủ giống nhau không làm cốt ván trở thành cùng một loại.
+MDF phủ Melamine dùng cốt ván sợi; MFC thường dùng cốt ván dăm. Cả hai có thể mang lớp Melamine trang trí, nên nhìn từ mặt trước khó nhận ra khác biệt. Cạnh cắt hoặc nhãn tấm cho thấy vật liệu nền.
 
 | Tiêu chí | MDF phủ Melamine | MFC |
 | --- | --- | --- |
-| Cốt ván | Ván sợi MDF | Ván dăm |
-| Bề mặt | Melamine | Melamine |
-| Cần xác nhận | Nhãn hoặc tài liệu đúng sản phẩm | Nhãn hoặc tài liệu đúng sản phẩm |
+| Cốt ván | Sợi gỗ ép thành tấm MDF | Hạt dăm gỗ ép thành tấm |
+| Bề mặt | Lớp Melamine trang trí | Lớp Melamine trang trí |
+| Ứng dụng thường gặp | Cánh, thân tủ hoặc chi tiết cần cốt sợi | Thùng tủ, kệ và mặt bàn phủ sẵn |
 
-Màu hoặc mã bề mặt không đủ để xác định cốt. Khi kiểm tra tấm, xem nhãn sản phẩm; cạnh cắt có thể giúp nhận biết cấu tạo nhưng không thay thế tài liệu của đúng mã. Xem thêm [ván dăm phủ Melamine](/van-okal/) và [hướng dẫn chọn MFC](/van-mfc/).
+Xem [ván dăm phủ Melamine](/van-okal/) và [MFC](/van-mfc/) để phân biệt thêm hai nhóm sản phẩm.
 
-## Ứng dụng thường gặp
+## MDF dùng trong những hạng mục nào?
 
-- Thùng tủ, cánh tủ, bàn và kệ trong nhà khi thiết kế phù hợp với loại ván.
-- Vách trang trí hoặc chi tiết sơn, phủ bề mặt theo yêu cầu.
-- Chi tiết cắt, khoan hoặc gia công CNC theo bản vẽ.
+MDF mộc thường được chọn làm cánh tủ sơn, chi tiết soi, vách trang trí và phần nội thất cần tạo biên dạng. Với mặt phủ sẵn, tấm có thể dùng cho cánh, thân tủ, bàn hoặc kệ theo thiết kế. Độ dày, khoảng đỡ và vị trí liên kết cùng quyết định độ cứng của chi tiết; riêng con số độ dày không thể hiện toàn bộ kết cấu.
 
-## Lưu ý khi lựa chọn
+Ở nơi độ ẩm cao hơn phòng khô, hãy xem dòng MDF được nhà sản xuất phân loại cho môi trường đó. Lõi xanh chỉ là dấu nhận diện ở một số sản phẩm; phạm vi sử dụng nằm trong nhãn và datasheet. [MDF chống ẩm](/mdf-chong-am/) được trình bày riêng ở trang vật liệu.
 
-Với kệ để đồ, không nên chọn chỉ theo độ dày: chiều dài nhịp, khoảng đỡ, tải dự kiến và cách liên kết cũng ảnh hưởng đến độ võng. Hãy gửi bản vẽ và mô tả tải để trao đổi kết cấu phù hợp.
+## Cốt ván, bề mặt và cạnh
 
-Với vị trí ẩm hơn phòng khô, xem xét [MDF chống ẩm](/mdf-chong-am/) theo đúng hướng dẫn của nhà sản xuất. Chống ẩm không có nghĩa là chống nước hoặc phù hợp để ngâm; bề mặt phủ cũng không bảo vệ tuyệt đối các cạnh, lỗ khoan và mối nối. [Bài so sánh MDF thường và chống ẩm](/bai-viet/mdf-thuong-va-chong-am/) giúp chọn theo vị trí sử dụng.
+Cốt MDF có thể để mộc, sơn hoặc phủ Melamine, Laminate, Veneer hay Acrylic. Lớp phủ tạo màu và cảm giác bề mặt; cạnh sau khi cắt vẫn lộ cốt và cần được dán chỉ, sơn hoặc che trong kết cấu theo thiết kế.
 
-## Nhìn gì trước khi đặt ván?
+Khi gia công, bản vẽ nên ghi kích thước chi tiết, mặt nhìn thấy, vị trí lỗ/rãnh và các cạnh cần hoàn thiện. Tùng Phát có các nhóm [ván MDF](/van-mdf/) và [MDF chống ẩm](/mdf-chong-am/) để xem thêm theo loại cốt.
 
-| Hạng mục | Cần làm rõ |
-| --- | --- |
-| Ván nền | MDF thường hay dòng chịu ẩm được chỉ định; kiểm tra nhãn và tài liệu của đúng hãng |
-| Bề mặt | Ván mộc để sơn hay đã phủ; mã màu và số mặt cần hoàn thiện |
-| Kích thước | Quy cách tấm hoặc kích thước từng chi tiết, độ dày và số lượng |
-| Gia công | Mặt nhìn thấy, lỗ khoan, rãnh, chiều vân và cạnh cần dán |
-| Yêu cầu kỹ thuật | Điều kiện sử dụng, tiêu chuẩn phát thải hoặc yêu cầu khác nếu bản vẽ chỉ định |
+### Tài liệu tham khảo
 
-Màu xanh của lõi có thể là dấu hiệu nhận biết ở một số dòng, nhưng không chứng minh cấp chống ẩm hay tiêu chuẩn phát thải. Cần đối chiếu nhãn và tài liệu kỹ thuật đúng sản phẩm; không suy ra thông số từ ảnh.
-
-## Lựa chọn và quy cách cần trao đổi
-
-Gửi kích thước, số lượng, vị trí sử dụng và lớp phủ dự kiến. Nếu cần cắt hoặc CNC, gửi kèm bản vẽ và đánh dấu các mặt, cạnh phải hoàn thiện. Xem [cách chuẩn bị file CNC](/bai-viet/chuan-bi-file-cnc/) để ghi rõ mặt gia công và điểm chuẩn. Với yêu cầu chứng nhận hoặc chỉ tiêu cụ thể, hãy yêu cầu tài liệu của đúng dòng hàng trước khi đặt.
-
-## Tài liệu tham khảo
-
-[MEDITE MR](https://mdfosb.com/en/products/medite-mr) mô tả phạm vi sử dụng của một dòng MDF chịu ẩm; không áp dụng thông số của sản phẩm đó cho mọi loại MDF.`,
-};
-
-/** Additional guidance is inserted into each existing guide before its ordering section. */
-export const materialAdditionalSections: Record<string, string> = {
+[Composite Panel Association: MDF](https://www.compositepanel.org/products/medium-density-fiberboard/) mô tả cấu tạo ván sợi; CPA cũng giới thiệu [ván dăm](https://www.compositepanel.org/products/particleboard/) và bề mặt [Melamine/TFL](https://www.compositepanel.org/products/decorative-surfaces/thermally-fused-laminates/).`,
   melamine: `## Chọn mặt ván và chỉ cạnh cùng lúc
 
 Một mã màu chưa cho biết ván nền là MDF, ván dăm hay loại khác. Khi so mẫu, hãy xem cả độ nhám, hướng vân, hai mặt của tấm và chỉ cạnh dự kiến. Cùng tên màu trên màn hình không đảm bảo chỉ và mặt ván trùng sắc dưới ánh sáng thực tế.
@@ -111,13 +81,40 @@ Với mặt bàn hoặc quầy, hãy mô tả vị trí sử dụng và cách ho
 Cạnh tấm giúp quan sát các lớp gỗ và mối nối, nhưng một ảnh cạnh không xác nhận được loại keo hay cấp sử dụng. Khi cạnh sẽ để lộ, nên xem mẫu và thống nhất mức chấp nhận khe, mối nối và mặt nhìn thấy trước khi cắt.
 
 Plywood dùng trong nhà, chịu ẩm hay dùng ngoài trời cần được chọn theo phân loại và hướng dẫn của đúng nhà sản xuất. Cấu tạo nhiều lớp không tự chứng minh tấm phù hợp để ngâm nước hoặc dùng làm kết cấu chịu lực. [APA giới thiệu cấu tạo plywood](https://www.apawood.org/engineered-wood-products/plywood-osb/plywood/); cấp và chứng nhận của sản phẩm cụ thể phải kiểm tra riêng.`,
-  "mdf-chong-am": `## Lõi xanh có đủ để xác định MDF thuộc loại chống ẩm nào không?
+  "mdf-chong-am": `## MDF chống ẩm dùng ở đâu?
 
-Không. Màu xanh có thể là dấu hiệu nhận biết ở một số dòng, nhưng không xác định cấp chống ẩm hoặc chỉ tiêu phát thải. Hãy đối chiếu nhãn và tài liệu kỹ thuật của đúng nhà sản xuất, dòng hàng và yêu cầu công trình.
+MDF chống ẩm được phân loại cho một số điều kiện ẩm trong nhà, chẳng hạn một số hạng mục tủ bếp, theo tiêu chuẩn và hướng dẫn của nhà sản xuất. Mỗi dòng có phạm vi sử dụng riêng; MDF.H theo EN 622-5 là phân loại của sản phẩm đáp ứng tiêu chuẩn đó, không phải tên gọi chung cho mọi tấm lõi xanh.
 
-## Chọn theo điểm có thể bị ướt
+Khu vực dưới chậu rửa có thể gặp nước rò hoặc nước đọng, khác với hơi ẩm trong phòng. Thiết kế đáy tủ, lỗ khoan, cạnh cắt và mối nối quyết định đường nước đi vào lõi. Với vị trí dễ ướt, xử lý cả cấu tạo và cạnh sẽ hữu ích hơn việc chỉ đổi màu cốt ván.
 
-Hơi ẩm trong phòng và nước rò trực tiếp ở khoang chậu rửa là hai tình huống khác nhau. Hãy xem phần đáy tủ, lỗ khoan, mép cắt và đường ống trước khi chọn cách hoàn thiện. Nếu có thể bị đọng nước lâu, cần xem lại vật liệu và kết cấu của cả chi tiết.
+## Lõi xanh và nhãn sản phẩm
 
-Xem [so sánh MDF thường và chống ẩm](/bai-viet/mdf-thuong-va-chong-am/) để lựa chọn theo vị trí.`,
+Một số nhà sản xuất nhuộm lõi xanh để nhận diện MDF chống ẩm. Màu sắc giúp phân biệt nhanh trên mẫu, còn cấp sử dụng và chỉ tiêu kỹ thuật được ghi trong tài liệu của đúng dòng hàng. MEDITE MR là ví dụ về sản phẩm được nhà sản xuất phân loại MDF.H theo EN 622-5 cho môi trường ẩm trong nhà.
+
+## MDF chống ẩm khác MDF thường thế nào?
+
+MDF thường dùng trong không gian khô. Dòng chống ẩm được thiết kế cho độ ẩm cao hơn trong giới hạn sản phẩm; cả hai vẫn là ván sợi. Xem [so sánh MDF thường và chống ẩm](/bai-viet/mdf-thuong-va-chong-am/) để đọc thêm về cấu tạo, lớp phủ và cạnh sau khi cắt.`
+};
+
+export const materialAdditionalSections: Record<string, string> = {
+  melamine: `## Bề mặt Melamine và chỉ cạnh
+
+Mã trên màn hình không luôn khớp hoàn toàn với mặt ván và chỉ cạnh dưới ánh sáng trong nhà. Khi hai chi tiết đặt cạnh nhau, màu, hướng vân và độ nhám đều ảnh hưởng đến cảm giác liền mạch.
+
+Melamine là lớp trang trí trên cốt ván; tủ, kệ và hộc ngăn có thể dùng MDF hoặc ván dăm tùy dòng sản phẩm. Với đợt kệ dài, chiều dày và khoảng đỡ cần đi cùng tải sử dụng. Xem [MFC](/van-mfc/) để tìm hiểu riêng ván dăm phủ Melamine.`,
+  laminate: `## Tấm Laminate và ván phủ Laminate
+
+Laminate là tấm bề mặt được ép lên cốt ván; ván phủ Laminate là sản phẩm đã hoàn thiện sẵn lớp mặt đó. Cấu tạo nền, keo, cách ép và xử lý cạnh cùng tạo nên chi tiết hoàn thiện. Một số dòng có thể uốn theo bán kính nhất định, thông tin này được nhà sản xuất ghi theo từng sản phẩm.
+
+Với mặt bàn hoặc quầy, lớp phủ, cạnh và các vị trí khoét lỗ cần được thiết kế đồng bộ. [Tài liệu của EGGER về các loại Laminate](https://support.egger.com/hc/en-us/articles/360016112674-What-types-of-laminate-do-you-offer) mô tả các nhóm sản phẩm của hãng.`,
+  "van-plywood": `## Cấu tạo Plywood nhìn từ cạnh tấm
+
+Cạnh Plywood để lộ các lớp veneer dán chồng, giúp nhận ra cách xếp lớp và hướng thớ. Loại keo, cấp ván và môi trường sử dụng được ghi trong tài liệu sản phẩm; cấu tạo nhiều lớp tự nó không nói lên khả năng dùng ngoài trời hoặc chịu lực.
+
+[APA giới thiệu cấu tạo Plywood](https://www.apawood.org/engineered-wood-products/plywood-osb/plywood/) và cách phân loại sản phẩm của ngành.`,
+  "mdf-chong-am": `## Lõi xanh và dòng MDF chống ẩm
+
+Một số nhà sản xuất nhuộm lõi xanh để nhận diện dòng MDF chống ẩm. Màu lõi giúp phân biệt nhanh trên mẫu; ví dụ, MEDITE MR được nhà sản xuất phân loại MDF.H theo EN 622-5 cho điều kiện ẩm trong nhà.
+
+MDF chống ẩm dành cho độ ẩm cao hơn phòng khô, không phải ngâm nước. Với tủ bếp, thiết kế phần đáy, lỗ khoan và cạnh cắt cùng ảnh hưởng đến cách nước có thể tiếp cận lõi. Xem [so sánh MDF thường và MDF chống ẩm](/bai-viet/mdf-thuong-va-chong-am/) để đọc thêm về cốt và lớp hoàn thiện.`,
 };

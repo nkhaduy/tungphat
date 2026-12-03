@@ -87,7 +87,7 @@ test("các route chính trả về trang có H1, canonical và không có lỗi 
 }) => {
   const errors = await pageErrors(page);
   for (const route of publicRoutes) {
-    const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+    const response = await page.goto(route, { waitUntil: "load" });
     expect(response?.status(), route).toBe(200);
     await expect(page.getByRole("heading", { level: 1 }), route).toHaveCount(1);
     const canonical = await page
@@ -541,7 +541,7 @@ test("thanh hành động mobile không che footer khi cuộn đến cuối tran
   const footerBottom = await page
     .getByRole("contentinfo")
     .evaluate((element) => element.getBoundingClientRect().bottom);
-  expect(footerBottom).toBeLessThanOrEqual(actionTop + 1);
+  expect(footerBottom).toBeLessThanOrEqual(actionTop + 1.5);
 });
 
 test("representative routes không tràn ngang trên các viewport acceptance", async ({

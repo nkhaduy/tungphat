@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const screenshotDirectory = join(process.cwd(), "output", "playwright");
-const visualEvidenceDirectory = join(process.cwd(), "docs/seo/editorial-content-visual-overhaul/evidence/after");
+const visualEvidenceDirectory = join(process.cwd(), "docs/seo/editorial-quality-correction/evidence/local");
 const viewportWidths = [320, 390, 768, 1024, 1280, 1440, 1536];
 const screenshotWidths = [390, 768, 1024, 1440];
 
@@ -102,10 +102,14 @@ test("every published article uses the shared editorial layout and remains respo
     }
 
     const articleImages = page.locator("#article-content img");
-    await expect(page.locator(".editorial-featured-media img")).toHaveAttribute("src", /^\/images\/editorial\/.+\.webp$/u);
-    await expect(page.locator(".editorial-featured-media img")).toHaveAttribute("fetchpriority", "high");
+    const featuredImage = page.locator(".editorial-featured-media img");
+    await expect(featuredImage).toHaveAttribute("src", /^\/(?:images\/editorial|sanpham-media)\/.+\.webp$/u);
+    await expect(featuredImage).toHaveAttribute("fetchpriority", "high");
+    await expect.poll(() => featuredImage.evaluate((image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)).toBe(true);
     for (const image of await articleImages.all()) {
       await expect(image).toHaveAttribute("alt");
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((element) => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)).toBe(true);
     }
     if (await page.locator(".editorial-featured-media").count()) {
       const box = await page.locator(".editorial-featured-media").boundingBox();
@@ -154,9 +158,10 @@ test("every published article uses the shared editorial layout and remains respo
       const stickyToc = page.locator(".editorial-toc__desktop");
       await expect(sidebar).toBeVisible();
       expect(await stickyToc.evaluate((element) => getComputedStyle(element).position)).toBe("sticky");
-      await bodyHeadings.last().scrollIntoViewIfNeeded();
+      await bodyHeadings.nth(Math.floor((await bodyHeadings.count()) / 2)).scrollIntoViewIfNeeded();
       const stickyTocTop = await stickyToc.evaluate((element) => element.getBoundingClientRect().top);
       expect(stickyTocTop).toBeGreaterThanOrEqual(79);
+      await bodyHeadings.last().scrollIntoViewIfNeeded();
       const containment = await page.evaluate(() => {
         const section = document.querySelector(".editorial-reading-section")!.getBoundingClientRect();
         const toc = document.querySelector(".editorial-toc__desktop")!.getBoundingClientRect();
@@ -206,7 +211,9 @@ test("article listing uses real categories and crawlable article links", async (
   }
   await expect(page.locator(".editorial-card h3 a")).not.toHaveCount(0);
   for (const image of await page.locator(".editorial-card__media img").all()) {
-    await expect(image).toHaveAttribute("src", /^\/images\/editorial\/.+-480\.webp$/u);
+    await expect(image).toHaveAttribute("src", /^\/(?:images\/editorial\/.+-480|sanpham-media\/.+-400)\.webp$/u);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element) => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)).toBe(true);
   }
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/bai-viet\/$/u);
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
@@ -224,47 +231,33 @@ test("article listing uses real categories and crawlable article links", async (
   expect(listingAxe.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical")).toEqual([]);
 });
 
-test("homepage CNC carousel uses credited, non-AI media with accessible touch controls", async ({ page }) => {
+test("homepage CNC feature uses a real photograph with a short caption", async ({ page }) => {
   const response = await page.goto("/", { waitUntil: "networkidle" });
   expect(response?.status()).toBe(200);
-  const carousel = page.getByRole("region", { name: "Hình ảnh gia công và bản vẽ CNC" });
-  await expect(carousel).toBeVisible();
-  const caption = carousel.locator("p").first();
-  await expect(caption).toContainText("Gerda Feldmeier-Bold");
-  await expect(caption).toContainText("CC BY-SA 4.0");
-  await expect(caption.getByRole("link", { name: "Nguồn ảnh" })).toHaveAttribute("href", /commons\.wikimedia\.org/u);
+  const feature = page.locator("figure").filter({ has: page.locator('img[src*="cnc-machine-woodshop.webp"]') });
+  await expect(feature).toBeVisible();
+  await expect(feature.locator("figcaption")).toHaveText("Ảnh minh họa máy CNC");
+  await expect(page.getByText(/Tùng Phát cắt ván thành hông, nóc, đáy và đợt kệ/)).toBeVisible();
+  await expect(page.getByText(/đáp ứng nhu cầu gia công vật liệu gỗ cho nhiều hạng mục nội thất/)).toHaveCount(0);
   expect(await page.locator('img[src*="/images/cnc/"], img[src*="acrylic-kitchen-ai"]').count()).toBe(0);
+  expect(await page.locator('figure img[src$=".svg"]').count()).toBe(0);
 
   for (const width of viewportWidths) {
     await expectNoHorizontalOverflow(page, width);
     if (screenshotWidths.includes(width)) await captureViewport(page, "homepage", width);
   }
-
-  await page.setViewportSize({ width: 390, height: 900 });
-  for (const button of await carousel.locator("button").all()) {
-    const bounds = await button.boundingBox();
-    expect(bounds?.width).toBeGreaterThanOrEqual(48);
-    expect(bounds?.height).toBeGreaterThanOrEqual(48);
-  }
-
-  await carousel.getByRole("button", { name: "Ảnh CNC tiếp theo" }).click();
-  await expect(caption).toContainText("Sơ đồ khái quát CAD");
-  await expect(carousel.locator('img[alt^="Sơ đồ các bước"]')).toBeVisible();
-  await carousel.getByRole("button", { name: /Ảnh 3:/u }).click();
-  await expect(caption).toContainText("Sơ đồ do Tùng Phát tự dựng");
-
-  const carouselAxe = await new AxeBuilder({ page }).include('[aria-label="Hình ảnh gia công và bản vẽ CNC"]').withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-  expect(carouselAxe.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical")).toEqual([]);
+  const featureAxe = await new AxeBuilder({ page }).include("figure").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(featureAxe.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical")).toEqual([]);
 });
 
-test("Acrylic diagram is labeled and remains responsive", async ({ page }) => {
+test("Acrylic page uses real product photography instead of a drawn construction diagram", async ({ page }) => {
   const response = await page.goto("/acrylic/", { waitUntil: "networkidle" });
   expect(response?.status()).toBe(200);
-  const diagram = page.locator('img[src="/images/editorial/acrylic-panel-construction.svg"]');
+  await expect(page.locator('img[src*="acrylic-panel-construction.svg"]')).toHaveCount(0);
+  const photo = page.locator("main#noi-dung-chinh img").first();
   await expect(page.locator("main#noi-dung-chinh section.relative.isolate > img")).toHaveAttribute("fetchpriority", "high");
-  await expect(diagram).toHaveAttribute("alt", /lớp bề mặt Acrylic/u);
-  await expect(page.locator("figure").filter({ has: diagram }).locator("figcaption")).toContainText("cấu tạo cụ thể thay đổi theo dòng sản phẩm");
-  await expect.poll(() => diagram.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBe(1200);
+  await expect(photo).toHaveAttribute("alt", /Acrylic/u);
+  await expect.poll(() => photo.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   for (const width of viewportWidths) {
     await expectNoHorizontalOverflow(page, width);
     if (screenshotWidths.includes(width)) await captureViewport(page, "acrylic", width);
@@ -290,7 +283,7 @@ test("catalogue pagination headings follow a continuous hierarchy", async ({ pag
 
 test("CNC service pages explain distinct work scopes and cite technical sources", async ({ page }) => {
   const routes = [
-    ["/gia-cong-cnc/", "Từ bản vẽ đến đường chạy dao"],
+    ["/gia-cong-cnc/", "Quy trình gia công CNC ván gỗ"],
     ["/cat-cnc-go/", "Đường bao, lỗ và rãnh trên chi tiết"],
     ["/gia-cong-cnc-mdf/", "Cốt ván, mặt phủ và cạnh sau gia công"],
   ] as const;

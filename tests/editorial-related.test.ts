@@ -27,7 +27,7 @@ describe("editorial related content", () => {
     });
 
     expect(result).toEqual([
-      { href: "/bai-viet/go-ghep-la-gi", label: "Gỗ ghép thanh: cấu tạo, cách ghép và ứng dụng", kind: "Bài viết" },
+      { href: "/bai-viet/go-ghep-la-gi", label: "Gỗ ghép thanh là gì? Cấu tạo, phân loại, ưu nhược điểm và ứng dụng", kind: "Bài viết" },
     ]);
   });
 });

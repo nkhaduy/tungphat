@@ -42,11 +42,11 @@ export function ServiceLanding({ page }: { page: ContentEntry<ServicePageFrontma
 
         <div className="border-b border-forest-900/10 bg-white"><p className="container-shell py-3 text-xs font-semibold text-slate-500">Cập nhật nội dung: <time dateTime={page.updatedAt}>{page.updatedAt}</time></p></div>
 
-        <section data-answer-block className="border-b border-forest-900/10 bg-[#edf4ef] py-8" aria-labelledby="direct-answer-title">
+        <section className="border-b border-forest-900/10 bg-white py-8" aria-labelledby="direct-answer-title">
           <div className="container-shell max-w-4xl">
-            <p className="text-xs font-extrabold uppercase tracking-[.15em] text-wood-600">Trả lời nhanh</p>
-            <h2 id="direct-answer-title" className="mt-2 text-2xl font-extrabold text-forest-950">{localCopy?.answerTitle ?? `${displayTitle} dùng khi nào?`}</h2>
-            <p className="mt-3 text-base leading-8 text-slate-700">{localCopy?.answerDescription ?? `${page.excerpt} Gửi vật liệu, file, kích thước, số lượng và hạng mục gia công cùng một lần để trao đổi nhanh.`}</p>
+            <p className="text-xs font-extrabold uppercase tracking-[.15em] text-wood-600">Dịch vụ</p>
+            <h2 id="direct-answer-title" className="mt-2 text-2xl font-extrabold text-forest-950">{localCopy?.sectionTitle ?? `Hạng mục ${displayTitle}`}</h2>
+            <p className="mt-3 text-base leading-8 text-slate-700">{localCopy?.sectionDescription ?? page.excerpt}</p>
           </div>
         </section>
 
@@ -66,12 +66,12 @@ export function ServiceLanding({ page }: { page: ContentEntry<ServicePageFrontma
         <section className="section-space bg-white">
           <div className="container-shell grid gap-10 lg:grid-cols-[1fr_.48fr]">
             <MarkdownContent className="prose-lg">{page.body}</MarkdownContent>
-            <aside className="h-fit border border-forest-900/10 bg-[#edf4ef] p-7 lg:sticky lg:top-32"><h2 className="text-xl font-extrabold text-forest-950">Checklist file</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{fileGuidance.map((item, index) => <li key={`${index}-${item}`} className="flex gap-3"><Check size={17} className="mt-1 shrink-0 text-wood-600" aria-hidden="true" />{item}</li>)}</ul><TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="click_zalo" eventProperties={{ location: `${page.slug}_checklist` }} className="pressable mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-wood-500 px-5 text-sm font-extrabold text-white hover:bg-wood-600"><MessageCircle size={17} aria-hidden="true" />Trao đổi file qua Zalo</TrackedLink></aside>
+            <aside className="h-fit border border-forest-900/10 bg-[#edf4ef] p-7 lg:sticky lg:top-32"><h2 className="text-xl font-extrabold text-forest-950">Thông tin trên bản vẽ</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">{fileGuidance.map((item, index) => <li key={`${index}-${item}`} className="flex gap-3"><Check size={17} className="mt-1 shrink-0 text-wood-600" aria-hidden="true" />{item}</li>)}</ul><TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="click_zalo" eventProperties={{ location: `${page.slug}_checklist` }} className="pressable mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-wood-500 px-5 text-sm font-extrabold text-white hover:bg-wood-600"><MessageCircle size={17} aria-hidden="true" />Trao đổi file qua Zalo</TrackedLink></aside>
           </div>
         </section>
         <LocalIntentLinks currentSlug={page.slug} />
         <FaqList items={content.faq} />
-        <ContactCTA eyebrow="Gửi file qua Zalo" title="Chuẩn bị file và thông tin để nhận báo giá CNC" description="Gửi file qua Zalo cùng vật liệu, độ dày, số lượng, đơn vị đo và các yêu cầu khoan, soi rãnh hoặc xử lý cạnh." zaloLabel="Gửi file qua Zalo" />
+        <ContactCTA eyebrow="Gửi file qua Zalo" title="Trao đổi bản vẽ gia công" description="Gửi bản vẽ đang có; Tùng Phát sẽ xem đường cắt, lỗ, rãnh và vật liệu cần gia công." zaloLabel="Gửi file qua Zalo" />
       </SiteShell>
     </>
   );

@@ -80,18 +80,18 @@ export const productEditorial: Record<string, MaterialEditorial> = {
   },
   "go-ghep-cao-su": {
     intro: productIntros["go-ghep-cao-su" as keyof typeof productIntros],
-    structure: "Màu sắc, vân gỗ và cách ghép có thể khác nhau giữa các tấm. Một số mặt để lộ rõ đường nối giữa các thanh, tạo vẻ tự nhiên riêng. Lớp sơn hoặc hoàn thiện cần được chọn theo thiết kế và điều kiện sử dụng.",
-    applications: ["Mặt bàn, mặt kệ và chi tiết tủ","Vách trang trí có vân gỗ tự nhiên","Các chi tiết cần cắt hoặc gia công CNC"],
-    selection: "Nếu làm mặt bàn hoặc nhiều chi tiết đặt cạnh nhau, nên xem mẫu để thống nhất màu, vân và mức chấp nhận mắt gỗ. Gỗ có thể thay đổi theo độ ẩm môi trường, vì vậy cần chú ý cách liên kết và hoàn thiện bề mặt.",
-    options: "Gửi kích thước, số lượng, kiểu ghép và mặt cần ưu tiên khi hỏi hàng. Nếu cần gia công, hãy đánh dấu chiều vân và mặt sử dụng trên bản vẽ để trao đổi rõ hơn.",
+    structure: "Tấm gỗ ghép cao su được tạo từ các thanh cao su tự nhiên; trên mặt nhìn thấy vân gỗ và các đường ghép chạy song song. Những thanh có thể khác nhau nhẹ về sắc độ và mắt gỗ, nên mặt bàn rộng thường chọn theo mẫu tấm thay vì chỉ dựa vào ảnh mã màu.",
+    applications: ["Mặt bàn ăn, bàn làm việc và mặt kệ","Cánh tủ, mặt ngăn kéo và chi tiết để lộ vân","Vách trang trí hoặc sản phẩm cần giữ bề mặt gỗ tự nhiên"],
+    selection: "Với mặt bàn, xem hướng thanh, vị trí mối nối và cạnh sẽ lộ ra; với kệ, tính chiều dài nhịp cùng kết cấu đỡ. Lớp sơn hoặc dầu hoàn thiện làm thay đổi sắc độ, vì vậy nên thống nhất mặt mẫu và cách hoàn thiện trong thiết kế.",
+    options: "Gửi kích thước mặt bàn hoặc danh sách chi tiết, số lượng và yêu cầu cạnh. Nếu có bản vẽ CNC, đánh dấu chiều vân và mặt nhìn thấy để trao đổi cách bố trí chi tiết trên tấm.",
     related: ["tam-veneer", "van-plywood", "van-mdf"], references: ["cms-rubberwood", "wood-handbook"],
   },
   "go-ghep-tram": {
     intro: productIntros["go-ghep-tram" as keyof typeof productIntros],
-    structure: "Các thanh gỗ được liên kết thành tấm; mối ghép, hướng thanh và màu sắc là những đặc điểm có thể quan sát trên bề mặt. Tên gọi thương mại chưa đủ để xác định mọi thông tin về loài gỗ hoặc chất lượng của từng lô.",
-    applications: ["Mặt bàn và kệ nội thất","Vách trang trí có vân gỗ","Chi tiết gia công từ tấm ghép"],
-    selection: "Nên xem mẫu thực tế để chọn màu, vân, kiểu ghép và mức chấp nhận mắt gỗ. Với mặt rộng hoặc chi tiết chịu tải, cần tính thêm phần đỡ, liên kết và lớp hoàn thiện phù hợp.",
-    options: "Khi hỏi hàng, hãy gửi kích thước, số lượng, ảnh mẫu và mặt cần ưu tiên. Nếu cần cắt hoặc CNC, đánh dấu hướng thanh và mặt gia công trên bản vẽ.",
+    structure: "Các thanh gỗ tràm được ghép cạnh thành tấm; chiều thanh, màu gỗ và mối nối thể hiện rõ trên mặt. Vân và mắt gỗ phụ thuộc phôi được chọn, nên hai tấm cùng tên vật liệu vẫn có thể khác diện mạo.",
+    applications: ["Mặt bàn và mặt kệ","Cánh tủ hoặc chi tiết nội thất để lộ vân","Vách trang trí và các chi tiết cắt theo thiết kế"],
+    selection: "Hãy nhìn mẫu theo đúng mặt sẽ dùng để chọn sắc độ, mắt gỗ và cách xếp thanh. Với kệ dài hoặc mặt rộng, chiều dày, nhịp đỡ và liên kết cần được tính cùng nhau để chi tiết ổn định khi sử dụng.",
+    options: "Gửi kích thước, số lượng và ảnh mẫu nếu đã có thiết kế. Với chi tiết cần cắt hoặc CNC, thể hiện chiều thanh và mặt gia công trên bản vẽ.",
     related: ["go-ghep-cao-su", "tam-veneer", "van-plywood"], references: ["cms-acacia", "wood-handbook"],
   },
   "melamine": {
@@ -156,6 +156,17 @@ export function getMaterialEditorial(slug: string) {
   return productEditorial[slug];
 }
 
+const materialSectionLabels: Record<string, { structure: string; applications: string; selection: string }> = {
+  "van-mdf": { structure: "Cấu tạo và bề mặt ván MDF", applications: "Ứng dụng của ván MDF", selection: "Chọn MDF theo môi trường sử dụng" },
+  "mdf-chong-am": { structure: "Cấu tạo của MDF chống ẩm", applications: "MDF chống ẩm trong nội thất", selection: "Bề mặt và cạnh ván trong khu vực dễ ẩm" },
+  "go-ghep-cao-su": { structure: "Đặc điểm tấm gỗ ghép cao su", applications: "Gỗ ghép cao su trong sản xuất nội thất", selection: "Chọn mặt gỗ ghép cao su theo hạng mục" },
+  "go-ghep-tram": { structure: "Đặc điểm tấm gỗ ghép tràm", applications: "Ứng dụng gỗ ghép tràm", selection: "Chọn gỗ ghép tràm theo mặt sử dụng" },
+  "acrylic": { structure: "Cấu tạo bề mặt Acrylic", applications: "Acrylic trong thiết kế nội thất", selection: "Chọn màu và bề mặt Acrylic" },
+  "van-plywood": { structure: "Cấu tạo các lớp của Plywood", applications: "Ứng dụng Plywood trong nội thất", selection: "Chọn Plywood theo cấu tạo tấm" },
+  "pvc-film-pet": { structure: "Phân biệt PVC Film và PET", applications: "Ứng dụng của PVC Film và PET", selection: "Chọn màng theo ván nền và cách hoàn thiện" },
+  "chi-nep-nhua": { structure: "Vật liệu và màu sắc chỉ dán cạnh", applications: "Ứng dụng của chỉ dán cạnh", selection: "Chọn chỉ cạnh theo màu và độ dày tấm" },
+};
+
 /** One public record per slug. CMS owns visibility and lifecycle for existing records;
  * this versioned catalogue owns the reviewed educational copy and representative image.
  * Missing CMS records are material-family guides, never inventory/SKU offers.
@@ -171,13 +182,17 @@ export function mergeProductEditorial(cmsProducts: ContentEntry<ProductFrontmatt
     const cms = bySlug.get(slug);
     if (cmsManaged.has(slug) && !cms) continue;
     const image = imageIndex[slug as keyof typeof imageIndex];
+    const headings = materialSectionLabels[slug] ?? {
+      structure: `Đặc điểm của ${card.title}`,
+      applications: `Ứng dụng của ${card.title}`,
+      selection: `Chọn ${card.title} theo hạng mục sử dụng`,
+    };
     const body = [
-      "## Cấu tạo và đặc điểm", editorial.structure,
-      "## Ứng dụng thường gặp", editorial.applications.map((item) => `- ${item}`).join("\n"),
-      "## Lưu ý khi lựa chọn", editorial.selection,
+      `## ${headings.structure}`, editorial.structure,
+      `## ${headings.applications}`, editorial.applications.map((item) => `- ${item}`).join("\n"),
+      `## ${headings.selection}`, editorial.selection,
       ...(materialAdditionalSections[slug] ? [materialAdditionalSections[slug]] : []),
       ...(extraMaterialGuidance[slug] ? [extraMaterialGuidance[slug]] : []),
-      "## Lựa chọn và quy cách cần trao đổi", editorial.options,
     ].join("\n\n");
     bySlug.set(slug, {
       ...(cms ?? {}),

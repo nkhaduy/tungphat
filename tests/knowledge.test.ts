@@ -23,18 +23,18 @@ describe("machine-readable knowledge index", () => {
     const expectedEditorialArticles = [
       {
         url: "https://gotungphat.com/bai-viet/chuan-bi-file-cnc/",
-        name: "File CNC gỗ: Từ bản vẽ CAD đến đường chạy dao",
-        description: "Bản vẽ CAD mô tả hình học và kích thước. CAM chọn cách cắt và tạo đường chạy dao; kiểm tra đơn vị, đường bao, lỗ, rãnh và mặt chuẩn trước khi gửi gia công.",
+        name: "Chuẩn bị file CNC gỗ: từ bản vẽ đến đường chạy dao",
+        description: "Bản vẽ cho biết hình dáng và kích thước chi tiết; CAM chuyển phần hình học đó thành đường gia công mà máy có thể chạy.",
       },
       {
         url: "https://gotungphat.com/bai-viet/go-ghep-la-gi/",
-        name: "Gỗ ghép thanh: cấu tạo, cách ghép và ứng dụng",
-        description: "Gỗ ghép thanh là tấm tạo từ nhiều thanh gỗ liên kết bằng keo. Cấu trúc ghép, hướng vân, mặt gỗ và điều kiện sử dụng quyết định cách chọn cho từng hạng mục.",
+        name: "Gỗ ghép thanh là gì? Cấu tạo, phân loại, ưu nhược điểm và ứng dụng",
+        description: "Gỗ ghép thanh được tạo từ những thanh gỗ tự nhiên liên kết thành tấm. Cách ghép, loài gỗ và chất lượng bề mặt quyết định hình thức cũng như phạm vi sử dụng.",
       },
       {
         url: "https://gotungphat.com/bai-viet/mdf-thuong-va-chong-am/",
-        name: "MDF thường và MDF chống ẩm: khác nhau ở đâu?",
-        description: "MDF thường phù hợp để cân nhắc cho nội thất khô; loại chống ẩm được phân loại cho điều kiện ẩm theo từng sản phẩm. Cả cốt, lớp phủ và cạnh đều cần xem riêng.",
+        name: "MDF thường và MDF chống ẩm: so sánh cấu tạo và ứng dụng",
+        description: "Hai loại ván đều có lõi sợi gỗ; dòng chống ẩm được sản xuất cho điều kiện ẩm nhất định, nhưng không phải ván chống nước.",
       },
     ];
     for (const expected of expectedEditorialArticles) {
