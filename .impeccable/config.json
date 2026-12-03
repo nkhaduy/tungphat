@@ -14,6 +14,15 @@
         "value": "montserrat",
         "createdAt": "2026-09-02T20:52:28.229Z",
         "reason": "Codex: existing production CMS typography retained for visual continuity; evidence: stabilized UI audit found no P0/P1 issue and changing the incumbent font is outside Session 1 scope."
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "components/content/MarkdownContent.tsx"
+        ],
+        "createdAt": "2026-12-03T09:49:39.555Z",
+        "reason": "ReactMarkdown passes sanitized Markdown image src values through this renderer; editorial E2E verifies each rendered article image loads with naturalWidth greater than zero."
       }
     ]
   }

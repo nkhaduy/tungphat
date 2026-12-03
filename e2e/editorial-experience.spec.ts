@@ -123,7 +123,12 @@ test("every published article uses the shared editorial layout and remains respo
         for (const table of await page.locator(".editorial-table-scroll").all()) {
           await expect(table).toHaveAttribute("tabindex", "0");
           const dimensions = await table.evaluate((element) => ({ clientWidth: element.clientWidth, scrollWidth: element.scrollWidth, overflowX: getComputedStyle(element).overflowX }));
-          if (dimensions.scrollWidth > dimensions.clientWidth) expect(dimensions.overflowX).toMatch(/auto|scroll/u);
+          if (dimensions.scrollWidth > dimensions.clientWidth) {
+            expect(dimensions.overflowX).toMatch(/auto|scroll/u);
+            const hint = table.locator("..").locator(".editorial-table-scroll-hint");
+            await expect(hint).toBeVisible();
+            await expect(hint).toContainText(/vuốt ngang/iu);
+          }
         }
       }
     }
