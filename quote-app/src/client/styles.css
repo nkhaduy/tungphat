@@ -153,10 +153,11 @@ input[readonly], input:disabled, select:disabled { color: #63746b; background: #
 .quote-grid-wrap { overflow: auto; overscroll-behavior-inline: contain; scrollbar-gutter: stable; border-top: 1px solid var(--line); }
 .quote-grid { width: 100%; min-width: 1260px; border-collapse: collapse; table-layout: auto; }
 .quote-grid th { height: 36px; padding: 0 7px; color: #426056; background: #edf6f1; border-right: 1px solid #d7e4dc; font-size: 9.5px; text-align: left; }
-.quote-grid th:nth-child(1) { width: 46px; text-align: center; }.quote-grid th:nth-child(2) { width: 22%; min-width: 190px; }.quote-grid th:nth-child(3) { width: 15%; min-width: 130px; }.quote-grid th:nth-child(4) { width: 76px; }.quote-grid th:nth-child(5) { width: 72px; }.quote-grid th:nth-child(6) { width: 112px; }.quote-grid th:nth-child(7) { width: 70px; }.quote-grid th:nth-child(8) { width: 112px; }.quote-grid th:nth-child(9) { width: 126px; }.quote-grid th:nth-child(10) { width: 18%; min-width: 145px; }.quote-grid th:nth-child(11) { width: 178px; }
+.quote-grid th:nth-child(1) { width: 46px; text-align: center; }.quote-grid th:nth-child(2) { width: 22%; min-width: 190px; }.quote-grid th:nth-child(3) { width: 10%; min-width: 100px; }.quote-grid th:nth-child(4) { width: 76px; }.quote-grid th:nth-child(5) { width: 72px; }.quote-grid th:nth-child(6) { width: 150px; }.quote-grid th:nth-child(7) { width: 70px; }.quote-grid th:nth-child(8) { width: 112px; }.quote-grid th:nth-child(9) { width: 126px; }.quote-grid th:nth-child(10) { width: 18%; min-width: 145px; }.quote-grid th:nth-child(11) { width: 178px; }
 .quote-grid td { height: 39px; padding: 0; border-top: 1px solid #e2ebe5; border-right: 1px solid #e2ebe5; background: #fff; }
 .quote-grid tbody tr:focus-within td { background: #fffdf8; }
 .quote-grid input { min-height: 38px; border: 0; border-radius: 0; padding: 0 7px; background: transparent; font-size: 11px; box-shadow: none; }
+.quote-grid td:nth-child(6) input { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .quote-grid input:focus { box-shadow: inset 0 0 0 2px var(--orange); }
 .quote-grid .row-number { color: #72827a; background: #f5f8f6; text-align: center; font-size: 10px; font-weight: 700; }
 .quote-grid .number-cell input { text-align: right; font-variant-numeric: tabular-nums; }

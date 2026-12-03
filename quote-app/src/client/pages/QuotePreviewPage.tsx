@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { calculateDiscountedUnitPrice, formatDiscountPercent, formatVnd, formatVndNumber } from "../../shared/calculations";
 import { buildQuotePdfFilename, formatEmployeeContact, shouldShowSpecificationColumn } from "../../shared/display";
 import type { AppSettings, QuoteRecord } from "../../shared/types";
-import { buildVietQrUrl } from "../../shared/vietqr";
+import { buildVietQrPreviewUrl } from "../../shared/vietqr";
 import { paymentReceivedLabel, shouldShowPaymentQr } from "../../shared/payment";
 import { api, downloadProtected } from "../api";
 import { useAuth } from "../auth";
@@ -118,7 +118,7 @@ export function QuotePreviewPage({ admin = false }: { admin?: boolean }) {
   const isPaid = quote.paymentStatus === "PAID";
   const oldDebtAmount = quote.oldDebtAmount ?? 0;
   const qrUrl = shouldShowPaymentQr(quote.paymentStatus, quote.totals.remainingAmount, oldDebtAmount)
-    ? buildVietQrUrl(settings.bank, oldDebtAmount > 0 ? null : quote.totals.remainingAmount)
+    ? buildVietQrPreviewUrl(settings.bank, oldDebtAmount > 0 ? null : quote.totals.remainingAmount)
     : null;
   const employeeContact = formatEmployeeContact(quote.employeeName, quote.employeePhone);
   const cn1Address = headerBranches.find((branch) => branch.code === "TP14")?.address ?? "14 Tam Bình, Hiệp Bình, TP.HCM";
