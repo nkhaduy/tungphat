@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { MarkdownContent } from "@/components/content/MarkdownContent";
 import type { ContentEntry } from "@/lib/content";
@@ -9,7 +9,7 @@ import { resolveMediaUrl } from "@/lib/media";
 import { SiteShell } from "@/components/site/SiteShell";
 import { TrackedLink } from "@/components/TrackedLink";
 import { PageHero } from "@/components/ui/PageHero";
-import { SITE_URL, ZALO_URL, absolutePageUrl, breadcrumbSchema, schemaPageId, webPageSchema } from "@/lib/seo";
+import { SITE_URL, absolutePageUrl, breadcrumbSchema, schemaPageId, webPageSchema } from "@/lib/seo";
 
 export const cncServiceCopy = {
   "gia-cong-cnc": {
@@ -72,7 +72,7 @@ export function CncServiceContent({ slug, page }: { slug: CncServiceSlug; page?:
   const schema = { "@context": "https://schema.org", "@type": "Service", "@id": serviceId, name: title, description, serviceType: "Gia công CNC ván gỗ", url: absolutePageUrl(path), areaServed: { "@type": "City", name: "TP. Hồ Chí Minh" }, provider: { "@id": `${SITE_URL}/#organization` } };
   const crumbs = slug === "gia-cong-cnc" ? [{ name: "Trang chủ", path: "/" }, { name: title, path }] : [{ name: "Trang chủ", path: "/" }, { name: "Gia công CNC", path: "/gia-cong-cnc" }, { name: title, path }];
   return <><JsonLd data={[webPageSchema({ path, name: title, description, primaryEntityId: serviceId }), breadcrumbSchema(crumbs), schema]} /><SiteShell>
-    <PageHero breadcrumbs={crumbs.map((item, index) => ({ label: item.name, ...(index < crumbs.length - 1 ? { href: item.path } : {}) }))} eyebrow="Dịch vụ gia công" title={title} description={description} image={{ src: editorial && page ? resolveMediaUrl(page.featuredImage) : "/images/cnc-service.webp", alt: editorial && page ? page.featuredImageAlt : "Ảnh tham khảo máy CNC gia công ván gỗ", priority: true }} actions={<TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="request_quote" eventProperties={{ location: slug === "gia-cong-cnc" ? "cnc_hero" : `${slug}_hero`, channel: "zalo" }} className="pressable inline-flex min-h-14 items-center justify-center gap-2 bg-wood-600 px-6 text-sm font-extrabold text-white hover:bg-wood-700"><MessageCircle size={18} aria-hidden="true" />Liên hệ báo giá</TrackedLink>} />
+    <PageHero breadcrumbs={crumbs.map((item, index) => ({ label: item.name, ...(index < crumbs.length - 1 ? { href: item.path } : {}) }))} eyebrow="Dịch vụ gia công" title={title} description={description} image={{ src: editorial && page ? resolveMediaUrl(page.featuredImage) : "/images/cnc-service.webp", alt: editorial && page ? page.featuredImageAlt : "Ảnh tham khảo máy CNC gia công ván gỗ", priority: true }} actions={<TrackedLink href="/bao-gia/" eventName="request_quote" eventProperties={{ location: slug === "gia-cong-cnc" ? "cnc_hero" : `${slug}_hero` }} className="pressable inline-flex min-h-14 items-center justify-center gap-2 bg-wood-600 px-6 text-sm font-extrabold text-white hover:bg-wood-700"><ArrowRight size={18} aria-hidden="true" />Liên hệ báo giá</TrackedLink>} />
     <section data-answer-block className="section-space bg-white"><div className="container-shell max-w-4xl"><h2 className="text-3xl font-extrabold text-forest-950">{copy.heading}</h2>{editorial ? <MarkdownContent className="mt-5">{editorial.body}</MarkdownContent> : copy.paragraphs.map((paragraph) => <p key={paragraph} className="mt-5 text-base leading-8 text-slate-700">{paragraph}</p>)}{copy.references.length ? <div className="mt-8 border-t border-forest-900/10 pt-5"><h3 className="text-sm font-bold text-forest-950">Tài liệu kỹ thuật liên quan</h3><ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-sm">{copy.references.map((reference) => <li key={reference.href}><a href={reference.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest-900 underline underline-offset-4">{reference.label}</a></li>)}</ul></div> : null}<nav aria-label="Nội dung liên quan" className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-bold text-forest-900">{Object.entries(cncServiceCopy).filter(([key]) => key !== slug).map(([key, value]) => <Link key={key} href={`/${key}/`} className="underline underline-offset-4">{value.title}</Link>)}<Link href="/bai-viet/" className="underline underline-offset-4">Kiến thức vật liệu và CNC</Link><Link href="/bai-viet/chuan-bi-file-cnc/" className="underline underline-offset-4">Kiến thức chuẩn bị gia công CNC</Link><Link href="/san-pham/" className="underline underline-offset-4">Xem vật liệu</Link>{slug === "gia-cong-cnc" && <Link href="/du-an/" className="underline underline-offset-4">Xem ảnh xưởng và chi nhánh</Link>}</nav></div></section>
   </SiteShell></>;
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackedLink } from "@/components/TrackedLink";
 import { ViewTracker } from "@/components/ViewTracker";
@@ -12,7 +12,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { ContentEntry } from "@/lib/content";
 import type { ProjectFrontmatter } from "@/lib/content-schema";
 import { absoluteMediaUrl, resolveMediaUrl } from "@/lib/media";
-import { SITE_URL, ZALO_URL, absolutePageUrl, breadcrumbSchema, schemaPageId, webPageSchema } from "@/lib/seo";
+import { SITE_URL, absolutePageUrl, breadcrumbSchema, schemaPageId, webPageSchema } from "@/lib/seo";
 
 type ProjectGalleryProps = { title: string; images: string[]; projectTitle: string };
 
@@ -70,7 +70,7 @@ export function ProjectLanding({ project }: { project: ContentEntry<ProjectFront
             image={{ src: resolveMediaUrl(project.featuredImage), alt: project.featuredImageAlt, priority: true }}
             actions={
               <>
-                <TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="click_zalo" eventProperties={{ location: `${project.slug}_hero` }} className="pressable inline-flex min-h-14 items-center justify-center gap-2 bg-wood-500 px-6 text-sm font-extrabold text-white hover:bg-wood-600"><MessageCircle size={18} aria-hidden="true" />{project.quoteCta}</TrackedLink>
+                <TrackedLink href="/bao-gia/" eventName="request_quote" eventProperties={{ location: `${project.slug}_hero` }} className="pressable inline-flex min-h-14 items-center justify-center gap-2 bg-wood-500 px-6 text-sm font-extrabold text-white hover:bg-wood-600"><ArrowRight size={18} aria-hidden="true" />{project.quoteCta}</TrackedLink>
                 <Link href="/gia-cong-cnc" className="pressable inline-flex min-h-14 items-center justify-center gap-2 border border-forest-900/20 bg-white px-6 text-sm font-extrabold text-forest-950 hover:border-forest-900">Xem dịch vụ CNC <ArrowRight size={17} aria-hidden="true" /></Link>
               </>
             }

@@ -74,8 +74,11 @@ export function SiteFooter() {
               </section>
             ))}
           </div>
-          <TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="click_zalo" eventProperties={{ location: "site_footer" }} className="pressable mt-4 inline-flex min-h-12 items-center justify-center gap-2 bg-wood-500 px-5 text-sm font-extrabold text-white hover:bg-wood-600">
-            <MessageCircle size={17} aria-hidden="true" />Liên hệ báo giá
+          <Link href="/bao-gia/" className="pressable mt-4 inline-flex min-h-12 items-center justify-center gap-2 bg-wood-500 px-5 text-sm font-extrabold text-white hover:bg-wood-600">
+            Nhận báo giá
+          </Link>
+          <TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="click_zalo" eventProperties={{ location: "site_footer" }} className="pressable mt-3 inline-flex min-h-12 items-center justify-center gap-2 border border-forest-900/20 px-5 text-sm font-extrabold text-forest-950 hover:bg-slate-50">
+            <MessageCircle size={17} aria-hidden="true" />Nhắn Zalo
           </TrackedLink>
         </div>
       </div>

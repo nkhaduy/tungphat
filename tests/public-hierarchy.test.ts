@@ -12,7 +12,8 @@ describe("public SEO and UX hierarchy", () => {
     expect(hero).toContain("và gia công CNC");
     expect(hero).not.toContain("gia công CNC tại Thủ Đức");
     expect(hero).toContain("DEFAULT_CATALOGUE_URL");
-    expect(hero).toContain("ZALO_URL");
+    expect(hero).toContain('href="/bao-gia/"');
+    expect(hero).not.toContain("ZALO_URL");
   });
 
   it("separates materials, color codes and services", () => {
@@ -44,6 +45,7 @@ describe("public SEO and UX hierarchy", () => {
 
   it("retains NAP, maps, privacy and conversion links in the footer", () => {
     const footer = readFileSync("components/site/SiteFooter.tsx", "utf8");
-    for (const value of ["MST", "Mở Maps", "Google Maps", "Liên hệ báo giá", "Chính sách bảo mật"]) expect(footer).toContain(value);
+    for (const value of ["MST", "Mở Maps", "Google Maps", "Nhận báo giá", "/bao-gia/", "Chính sách bảo mật"]) expect(footer).toContain(value);
+    expect(footer).toContain('eventName="click_zalo"');
   });
 });

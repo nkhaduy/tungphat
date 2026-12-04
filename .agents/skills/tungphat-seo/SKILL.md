@@ -7,7 +7,7 @@ description: Use when planning, auditing, or implementing Tùng Phát search opt
 
 ## Editorial reference
 
-For public Vietnamese copy, ACC Panel is the primary editorial benchmark; An Cường and Gỗ Minh Long are secondary references. Follow their useful trade-publication patterns for natural leads, readable prose, clear topic headings, image placement, concise captions, and restrained presentation. Never copy their wording or use competitor claims as evidence for Tùng Phát. SEO clarifies search intent and preserves discoverability; it does not require answer-first headings, repeated summaries, disclaimer-heavy paragraphs, forced internal links, FAQs, or CTAs.
+For public Vietnamese copy, ACC Panel is the primary editorial benchmark; An Cường and Gỗ Minh Long are secondary references. Việc Làm 24h is an additional cross-industry reference for long-form pacing, images, examples, and reader flow. Follow useful trade-publication patterns for natural leads, readable prose, clear topic headings, image placement, concise captions, and restrained presentation. Never copy wording or use another publisher's claims as evidence for Tùng Phát products, stock, prices, technical specifications, service capability, or business facts. SEO clarifies search intent and preserves discoverability; it does not require answer-first headings, repeated summaries, disclaimer-heavy paragraphs, forced internal links, FAQs, or CTAs.
 
 Use search optimization to make useful Tùng Phát pages understandable and discoverable. Search requirements support the editorial work; they do not dictate awkward wording, shallow sections, redundant FAQs, or a keyword template.
 
@@ -16,6 +16,8 @@ Use search optimization to make useful Tùng Phát pages understandable and disc
 - Pair with `.agents/skills/tung-phat-writing/SKILL.md` whenever changing public Vietnamese copy.
 - Primary editorial benchmark: ACC Panel's article about gỗ ghép thanh, https://accpanel.vn/go-ghep-thanh-la-gi-uu-nhuoc-diem-phan-loai-va-ung-dung-tai-da-nang/.
 - Secondary editorial benchmarks: An Cường, https://ancuong.com/kien-thuc/vat-lieu/go-ghep-thanh.html, and Gỗ Minh Long, https://gominhlong.com/gia-go-ghep/.
+- Cross-industry long-form reference: Việc Làm 24h, beginning with https://vieclam24h.vn/nghe-nghiep/la-ban-su-nghiep/giam-luong-la-gi. Use it to study prose depth, examples, image rhythm, and long-article navigation; do not infer search rankings or transfer legal/employment facts into Tùng Phát content.
+- For measured editorial observations and the five-page Việc Làm 24h sample, use `.agents/skills/tung-phat-writing/references/long-form-editorial-depth.md`.
 - Study communication patterns only. Do not copy wording, images, structure wholesale, or use competitor claims as evidence for Tùng Phát products, stock, prices, technical specifications, service capability, or business facts.
 - Follow the repository/source hierarchy for Tùng Phát facts. If evidence does not support a specific claim, remove it or state a narrower verified fact; do not pad the page with disclaimers.
 

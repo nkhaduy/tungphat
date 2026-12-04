@@ -13,7 +13,8 @@ describe("material discovery redesign", () => {
     expect(hero).toContain("material-panels-hero.webp");
     expect(hero).toContain("DEFAULT_CATALOGUE_URL");
     expect(hero).toContain("prefetch={false}");
-    expect(hero).toContain("ZALO_URL");
+    expect(hero).toContain('href="/bao-gia/"');
+    expect(hero).not.toContain("ZALO_URL");
     expect(hero).toContain('fetchPriority="high"');
   });
 

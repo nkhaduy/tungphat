@@ -896,6 +896,8 @@ select:focus {
 }
 
 .editorial-content { min-width: 0; }
+.editorial-inline-toc { margin: 0 0 2.1rem; padding: 0 0 1.4rem; border-bottom: 1px solid rgba(7, 59, 40, 0.14); }
+.editorial-related-bottom { margin-top: 3.25rem; }
 
 .editorial-featured-figure { margin: 0 0 1.75rem; }
 .editorial-featured-media { position: relative; margin: 0; }
@@ -977,6 +979,9 @@ select:focus {
   font-size: 0.875em;
   line-height: 1.55;
 }
+.editorial-article-body > p:has(> img) + p:has(em) { margin-bottom: 0.2rem; }
+.editorial-article-body > p:has(> a[href*="commons.wikimedia.org"]) { margin: 0 0 1.65rem; color: #52615a; font-size: 0.72em; line-height: 1.5; }
+.editorial-article-body > p:has(> a[href*="commons.wikimedia.org"]) a { color: #52615a; font-weight: 500; }
 .editorial-body figure { margin: 1.6rem 0; }
 .editorial-body figcaption { margin-top: 0.6rem; color: #52615a; font-size: 0.875rem; line-height: 1.6; }
 .editorial-body hr { margin: 2rem 0; border: 0; border-top: 1px solid rgba(7, 59, 40, 0.16); }
@@ -1081,7 +1086,9 @@ select:focus {
 .editorial-card__read:hover { color: #78400f; }
 
 @media (max-width: 1023px) {
-  .editorial-related-mobile { margin-top: 1.25rem; margin-bottom: 1.5rem; }
+  .editorial-inline-toc { padding: 0; border: 0; }
+  .editorial-inline-toc .editorial-toc__disclosure { border: 1px solid rgba(7, 59, 40, 0.14); background: #f7f8f5; }
+  .editorial-related-bottom { margin-top: 2.5rem; }
 }
 
 @media (min-width: 640px) {
@@ -1111,6 +1118,12 @@ select:focus {
   .editorial-layout--with-sidebar .editorial-content { grid-column: 1; grid-row: 1; }
   .editorial-sidebar { position: static; align-self: stretch; overflow: visible; }
   .editorial-toc__desktop { position: static; max-height: none; overflow: visible; }
+  .editorial-inline-toc .editorial-toc__desktop { display: block; }
+  .editorial-inline-toc .editorial-toc__desktop h2 { margin: 0; color: #062b1d; font-size: 1rem; font-weight: 800; line-height: 1.35; }
+  .editorial-inline-toc .editorial-toc__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.4rem; margin-top: 0.65rem; }
+  .editorial-inline-toc .editorial-toc__link { min-height: 0; padding: 0.32rem 0 0.32rem 0.65rem; border-left: 1px solid rgba(7, 59, 40, 0.16); font-size: 0.9rem; }
+  .editorial-inline-toc .editorial-toc__link.is-active { border-left-color: #b84d00; }
+  .editorial-inline-toc .editorial-toc__item--nested .editorial-toc__link { padding-left: 1.35rem; font-size: 0.84rem; }
   .editorial-card { grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: 1.6rem; }
   .editorial-header__inner { padding-bottom: 1.5rem; }
 }

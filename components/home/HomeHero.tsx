@@ -1,8 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { TrackedLink } from "@/components/TrackedLink";
-import { ZALO_URL } from "@/lib/seo";
 
 import { COMPANY_DESCRIPTION, DEFAULT_CATALOGUE_URL } from "@/lib/site-content";
 
@@ -64,8 +62,8 @@ export function HomeHero() {
             <Link href={DEFAULT_CATALOGUE_URL} prefetch={false} className="pressable inline-flex min-h-12 items-center justify-center gap-2 bg-wood-600 px-5 text-sm font-extrabold text-white hover:bg-wood-700">
               Xem mã màu <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            <TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="request_quote" eventProperties={{ location: "home_hero", channel: "zalo" }} className="pressable inline-flex min-h-12 items-center justify-center gap-2 bg-forest-900 px-5 text-sm font-extrabold text-white hover:bg-forest-800">
-              <Image src="/images/zalo-contact.png" alt="" width={22} height={22} aria-hidden="true" className="h-[22px] w-[22px] object-contain" /> Liên hệ báo giá
+            <TrackedLink href="/bao-gia/" eventName="request_quote" eventProperties={{ location: "home_hero" }} className="pressable inline-flex min-h-12 items-center justify-center gap-2 bg-forest-900 px-5 text-sm font-extrabold text-white hover:bg-forest-800">
+              Liên hệ báo giá <ArrowRight size={17} aria-hidden="true" />
             </TrackedLink>
           </div>
         </div>
