@@ -45,6 +45,23 @@ type PdfAssets = {
   logoType: string;
   qrBytes: ArrayBuffer | null;
   qrType: string | null;
+  qrVector?: QrVector | null;
+};
+
+type QrVector = {
+  path: string;
+  modules: number;
+  viewWidth: number;
+  viewHeight: number;
+  translateX: number;
+  translateY: number;
+  moduleScale: number;
+};
+
+type BoundedQr = {
+  bytes: ArrayBuffer | null;
+  contentType: "image/png" | "image/jpeg" | "image/svg+xml";
+  vector: QrVector | null;
 };
 
 function wrapText(text: string, font: PDFFont, size: number, maxWidth: number): string[] {
@@ -128,9 +145,9 @@ export async function fetchBounded(
   maxBytes: number,
   fetcher: typeof fetch = fetch,
   timeoutMs = 3_500,
-): Promise<{ bytes: ArrayBuffer; contentType: "image/png" | "image/jpeg" }> {
+): Promise<BoundedQr> {
   const parsedUrl = new URL(url);
-  if (parsedUrl.protocol !== "https:" || parsedUrl.hostname !== "vietqr.app") throw new HttpError(502, "Nguồn ảnh VietQR không hợp lệ.");
+  if (parsedUrl.protocol !== "https:" || parsedUrl.hostname !== "img.vietqr.io") throw new HttpError(502, "Nguồn ảnh VietQR không hợp lệ.");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -140,7 +157,7 @@ export async function fetchBounded(
     const length = Number(response.headers.get("Content-Length") ?? 0);
     if (Number.isFinite(length) && length > maxBytes) throw new HttpError(502, "Ảnh VietQR vượt quá kích thước cho phép.");
     const contentType = response.headers.get("Content-Type")?.split(";", 1)[0].trim().toLowerCase();
-    if (contentType !== "image/png" && contentType !== "image/jpeg") throw new HttpError(502, "VietQR không trả về ảnh hợp lệ.");
+    if (contentType !== "image/png" && contentType !== "image/jpeg" && contentType !== "image/svg+xml") throw new HttpError(502, "VietQR không trả về ảnh hợp lệ.");
     if (!response.body) throw new HttpError(502, "VietQR không trả về nội dung ảnh.");
     const reader = response.body.getReader();
     const chunks: Uint8Array[] = [];
@@ -161,13 +178,38 @@ export async function fetchBounded(
       bytes.set(chunk, offset);
       offset += chunk.byteLength;
     }
+    if (contentType === "image/svg+xml") {
+      let svg: string;
+      try { svg = new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+      catch { throw new HttpError(502, "VietQR không trả về ảnh hợp lệ."); }
+      const path = svg.match(/<path\b[^>]*\bd=["']([^"']+)["'][^>]*>/i)?.[1];
+      const viewBox = svg.match(/\bviewBox=["']0\s+0\s+([\d.]+)\s+([\d.]+)["']/i);
+      const transform = svg.match(/<g\b[^>]*\btransform=["']translate\(([\d.]+)[ ,]+([\d.]+)\)\s*scale\(([\d.]+)\)["']/i);
+      if (!path || path.length > 64 * 1024 || !/^[MmHhVvZz0-9.,\s+-]+$/.test(path) || (path.match(/[Mm]/g)?.length ?? 0) < 200 || !viewBox || !transform) {
+        throw new HttpError(502, "VietQR không trả về mã QR hợp lệ.");
+      }
+      const viewWidth = Number(viewBox[1]);
+      const viewHeight = Number(viewBox[2]);
+      const translateX = Number(transform[1]);
+      const translateY = Number(transform[2]);
+      const moduleScale = Number(transform[3]);
+      const modulesX = (viewWidth - translateX * 2) / moduleScale;
+      const modulesY = (viewHeight - translateY * 2) / moduleScale;
+      if (![viewWidth, viewHeight, translateX, translateY, moduleScale, modulesX, modulesY].every(Number.isFinite)
+        || viewWidth !== viewHeight || Math.abs(modulesX - Math.round(modulesX)) > 0.05
+        || Math.abs(modulesY - Math.round(modulesY)) > 0.05 || Math.round(modulesX) !== Math.round(modulesY)
+        || modulesX < 21 || modulesX > 177) {
+        throw new HttpError(502, "VietQR không trả về mã QR hợp lệ.");
+      }
+      return { bytes: null, contentType, vector: { path, modules: Math.round(modulesX), viewWidth, viewHeight, translateX, translateY, moduleScale } };
+    }
     let image: ReturnType<typeof validateRasterImage>;
     try {
       image = validateRasterImage(bytes.buffer, contentType, { maxWidth: 2_048, maxHeight: 2_048, maxPixels: 4_000_000 });
     } catch {
       throw new HttpError(502, "VietQR không trả về ảnh hợp lệ.");
     }
-    return { bytes: bytes.buffer, contentType: image.contentType };
+    return { bytes: bytes.buffer, contentType: image.contentType, vector: null };
   } catch (error) {
     if (error instanceof HttpError) throw error;
     console.warn(JSON.stringify({ message: "vietqr_fetch_failed", error: error instanceof Error ? error.message : String(error) }));
@@ -384,7 +426,7 @@ function drawTotals(page: PDFPage, regular: PDFFont, bold: PDFFont, quote: Quote
   return y - boxHeight;
 }
 
-function drawPayment(page: PDFPage, regular: PDFFont, bold: PDFFont, snapshot: QuoteSnapshot, qr: PDFImage | null, x: number, y: number): number {
+function drawPayment(page: PDFPage, regular: PDFFont, bold: PDFFont, snapshot: QuoteSnapshot, qr: PDFImage | null, qrVector: QrVector | null, x: number, y: number): number {
   const width = PAYMENT_WIDTH;
   const height = 182;
   page.drawRectangle({ x, y: y - height, width, height, color: LIGHT });
@@ -397,7 +439,7 @@ function drawPayment(page: PDFPage, regular: PDFFont, bold: PDFFont, snapshot: Q
   ];
   for (const [label, value] of lines) {
     page.drawText(`${label}:`, { x: x + 10, y: textY, font: bold, size: 8.8, color: MUTED });
-    const detailWidth = qr ? 122 : width - 20;
+    const detailWidth = qr || qrVector ? 122 : width - 20;
     const wrapped = wrapText(value, bold, 9.2, detailWidth);
     textY = drawLines(page, wrapped, { x: x + 10, y: textY - 12, font: bold, size: 9.2, lineHeight: 11.2, color: DARK }) - 4;
   }
@@ -406,6 +448,15 @@ function drawPayment(page: PDFPage, regular: PDFFont, bold: PDFFont, snapshot: Q
     const qrWidth = qr.width * scale;
     const qrHeight = qr.height * scale;
     page.drawImage(qr, { x: x + width - qrWidth - 10, y: y - qrHeight - 34, width: qrWidth, height: qrHeight });
+  } else if (qrVector) {
+    const qrSize = 128;
+    const quietZoneModules = 4;
+    const scale = qrSize / (qrVector.modules + quietZoneModules * 2);
+    const quietZone = quietZoneModules * scale;
+    const qrX = x + width - qrSize - 10;
+    const qrY = y - qrSize - 34;
+    page.drawRectangle({ x: qrX, y: qrY, width: qrSize, height: qrSize, color: rgb(1, 1, 1) });
+    page.drawSvgPath(qrVector.path, { x: qrX + quietZone, y: qrY + qrSize - quietZone, scale, color: rgb(0.067, 0.067, 0.067) });
   } else if (snapshot.quote.paymentStatus === "PAID") {
     page.drawText("ĐÃ THANH TOÁN ĐỦ", { x: x + 10, y: y - 124, font: bold, size: 10.5, color: GREEN });
   } else {
@@ -429,6 +480,7 @@ export async function generateQuotePdf(snapshot: QuoteSnapshot, assets: PdfAsset
   const bold = await pdf.embedFont(assets.boldFontBytes ?? assets.fontBytes, { subset: false });
   const logo = await embedImage(pdf, assets.logoBytes, assets.logoType);
   const qr = assets.qrBytes ? await embedImage(pdf, assets.qrBytes, assets.qrType ?? "image/png") : null;
+  const qrVector = assets.qrVector ?? null;
 
   let page = addPage(pdf);
   let y = drawCompanyHeader(page, regular, bold, logo, snapshot);
@@ -460,7 +512,7 @@ export async function generateQuotePdf(snapshot: QuoteSnapshot, assets: PdfAsset
     y = A4[1] - MARGIN;
   }
   const sectionTop = y - 13;
-  const paymentBottom = drawPayment(page, regular, bold, snapshot, qr, MARGIN, sectionTop);
+  const paymentBottom = drawPayment(page, regular, bold, snapshot, qr, qrVector, MARGIN, sectionTop);
   const totalsBottom = drawTotals(page, regular, bold, snapshot.quote, MARGIN + PAYMENT_WIDTH + SUMMARY_GAP, sectionTop);
   let notesY = Math.min(paymentBottom, totalsBottom) - 21;
   if (notesY < 72) {
@@ -489,6 +541,22 @@ export async function generateQuotePdf(snapshot: QuoteSnapshot, assets: PdfAsset
   return pdf.save({ useObjectStreams: true });
 }
 
+function qrSvg(vector: QrVector): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vector.viewWidth} ${vector.viewHeight}"><rect width="${vector.viewWidth}" height="${vector.viewHeight}" fill="#fff"/><g transform="translate(${vector.translateX} ${vector.translateY}) scale(${vector.moduleScale})"><path d="${vector.path}" fill="#111"/></g></svg>`;
+}
+
+export async function quoteQrHandler(c: Context<AppBindings>): Promise<Response> {
+  const quote = await loadQuote(c.env, requiredParam(c, "id"), c.get("user"));
+  if (!shouldShowPaymentQr(quote.paymentStatus, quote.totals.remainingAmount, quote.oldDebtAmount ?? 0)) {
+    throw new HttpError(404, "Báo giá không có khoản cần thanh toán.");
+  }
+  const settings = await getSettings(c.env);
+  const qr = await fetchBounded(buildVietQrUrl(settings.bank), 512 * 1024);
+  const body = qr.vector ? qrSvg(qr.vector) : qr.bytes;
+  if (!body) throw new HttpError(502, "Không thể tải ảnh VietQR.");
+  return new Response(body, { headers: { "Content-Type": qr.vector ? "image/svg+xml; charset=utf-8" : qr.contentType, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+}
+
 export async function exportPdfHandler(c: Context<AppBindings>): Promise<Response> {
   const quote = await loadQuote(c.env, requiredParam(c, "id"), c.get("user"));
   if (quote.status === "CANCELLED") throw new HttpError(409, "Không thể xuất phiên bản mới cho báo giá đã hủy.");
@@ -496,9 +564,7 @@ export async function exportPdfHandler(c: Context<AppBindings>): Promise<Respons
   const { results: headerBranches } = await c.env.DB.prepare("SELECT code,name,address FROM branches WHERE code IN ('TP14','TP81') AND deleted_at IS NULL ORDER BY code")
     .all<{ code: string; name: string; address: string }>();
   const oldDebtAmount = quote.oldDebtAmount ?? 0;
-  const qrUrl = shouldShowPaymentQr(quote.paymentStatus, quote.totals.remainingAmount, oldDebtAmount)
-    ? buildVietQrUrl(settings.bank, oldDebtAmount > 0 ? null : quote.totals.remainingAmount)
-    : null;
+  const qrUrl = shouldShowPaymentQr(quote.paymentStatus, quote.totals.remainingAmount, oldDebtAmount) ? buildVietQrUrl(settings.bank) : null;
   const exportedAt = isoNow();
   const snapshot: QuoteSnapshot = {
     schemaVersion: 2,
@@ -522,6 +588,7 @@ export async function exportPdfHandler(c: Context<AppBindings>): Promise<Respons
     logoType: logo.contentType,
     qrBytes: qrImage?.bytes ?? null,
     qrType: qrImage?.contentType ?? null,
+    qrVector: qrImage?.vector ?? null,
   });
   const nextVersion = await c.env.DB.prepare("UPDATE quotes SET pdf_version=pdf_version+1 WHERE id=?1 RETURNING pdf_version")
     .bind(quote.id).first<{ pdf_version: number }>();

@@ -35,9 +35,18 @@ describe("server-side raster validation", () => {
 });
 
 describe("bounded VietQR fetch", () => {
-  it("accepts only vietqr.app and a real matching raster MIME", async () => {
+  it("accepts the trusted VietQR SVG and validates its QR vector path", async () => {
+    const path = "M0 0h1v1z ".repeat(220);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29"><g transform="translate(0 0) scale(1)"><path d="${path}"/></g></svg>`;
+    const fetcher: typeof fetch = vi.fn(() => Promise.resolve(new Response(svg, { status: 200, headers: { "Content-Type": "image/svg+xml" } })));
+    const result = await fetchBounded("https://img.vietqr.io/image/ACB-3191158-qr_only.svg", 16_384, fetcher, 100);
+    expect(result).toMatchObject({ contentType: "image/svg+xml", vector: { modules: 29 } });
+    expect(fetcher).toHaveBeenCalledWith(expect.any(URL), expect.objectContaining({ redirect: "manual" }));
+  });
+
+  it("accepts only img.vietqr.io and a real matching raster MIME", async () => {
     const fetcher: typeof fetch = vi.fn(() => Promise.resolve(new Response(pngHeader(), { status: 200, headers: { "Content-Type": "image/png" } })));
-    const result = await fetchBounded("https://vietqr.app/img?acc=3191158", 1024, fetcher, 100);
+    const result = await fetchBounded("https://img.vietqr.io/image/ACB-3191158-qr_only.png", 1024, fetcher, 100);
     expect(result.contentType).toBe("image/png");
     expect(fetcher).toHaveBeenCalledWith(expect.any(URL), expect.objectContaining({ redirect: "manual" }));
     await expect(fetchBounded("https://evil.example/img", 1024, fetcher, 100)).rejects.toMatchObject({ status: 502 });
@@ -45,17 +54,17 @@ describe("bounded VietQR fetch", () => {
 
   it("rejects redirects, non-images, oversized streams and timeouts as upstream failures", async () => {
     const redirect: typeof fetch = vi.fn(() => Promise.resolve(new Response(null, { status: 302, headers: { Location: "https://evil.example" } })));
-    await expect(fetchBounded("https://vietqr.app/img", 1024, redirect, 100)).rejects.toMatchObject({ status: 502 });
+    await expect(fetchBounded("https://img.vietqr.io/image/ACB-3191158-qr_only.svg", 1024, redirect, 100)).rejects.toMatchObject({ status: 502 });
 
     const html: typeof fetch = vi.fn(() => Promise.resolve(new Response("not an image", { headers: { "Content-Type": "text/html" } })));
-    await expect(fetchBounded("https://vietqr.app/img", 1024, html, 100)).rejects.toMatchObject({ status: 502 });
+    await expect(fetchBounded("https://img.vietqr.io/image/ACB-3191158-qr_only.svg", 1024, html, 100)).rejects.toMatchObject({ status: 502 });
 
     const tooLarge: typeof fetch = vi.fn(() => Promise.resolve(new Response(new ArrayBuffer(2048), { headers: { "Content-Type": "image/png" } })));
-    await expect(fetchBounded("https://vietqr.app/img", 1024, tooLarge, 100)).rejects.toMatchObject({ status: 502 });
+    await expect(fetchBounded("https://img.vietqr.io/image/ACB-3191158-qr_only.png", 1024, tooLarge, 100)).rejects.toMatchObject({ status: 502 });
 
     const hanging = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
       init?.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")), { once: true });
     }));
-    await expect(fetchBounded("https://vietqr.app/img", 1024, hanging, 10)).rejects.toEqual(expect.any(HttpError));
+    await expect(fetchBounded("https://img.vietqr.io/image/ACB-3191158-qr_only.svg", 1024, hanging, 10)).rejects.toEqual(expect.any(HttpError));
   });
 });

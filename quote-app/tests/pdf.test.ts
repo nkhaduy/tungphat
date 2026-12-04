@@ -31,7 +31,8 @@ async function assets(withQr: boolean) {
 }
 
 function snapshot(sourceQuote: QuoteRecord): QuoteSnapshot {
-  return { schemaVersion: 2, quote: sourceQuote, settings: structuredClone(settings), qrUrl: buildVietQrUrl(settings.bank, sourceQuote.totals.remainingAmount), exportedAt: "2026-07-22T02:00:00.000Z", exportedBy: { id: "admin", fullName: "Admin" } };
+  const hasPaymentDue = sourceQuote.totals.remainingAmount > 0 || (sourceQuote.oldDebtAmount ?? 0) > 0;
+  return { schemaVersion: 2, quote: sourceQuote, settings: structuredClone(settings), qrUrl: hasPaymentDue ? buildVietQrUrl(settings.bank) : null, exportedAt: "2026-07-22T02:00:00.000Z", exportedBy: { id: "admin", fullName: "Admin" } };
 }
 
 describe("server PDF", () => {

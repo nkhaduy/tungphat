@@ -28,7 +28,7 @@ import {
 } from "./auth";
 import { HttpError, noStore } from "./http";
 import { listCustomersHandler } from "./customers";
-import { downloadVersionHandler, exportPdfHandler, listVersionsHandler } from "./pdf";
+import { downloadVersionHandler, exportPdfHandler, listVersionsHandler, quoteQrHandler } from "./pdf";
 import {
   cancelQuoteHandler,
   createQuoteHandler,
@@ -102,6 +102,7 @@ app.post("/api/quotes", requireMutation, createQuoteHandler);
 app.get("/api/quotes/:id", getQuoteHandler);
 app.put("/api/quotes/:id", requireMutation, updateQuoteHandler);
 app.post("/api/quotes/:id/payment", requireMutation, updatePaymentHandler);
+app.get("/api/quotes/:id/qr", quoteQrHandler);
 app.post("/api/quotes/:id/pdf", requireMutation, exportPdfHandler);
 app.post("/api/quotes/:id/archive", requireMutation, archiveQuoteHandler);
 app.get("/api/quotes/:id/versions", listVersionsHandler);
