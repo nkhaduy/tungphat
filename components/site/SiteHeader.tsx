@@ -254,8 +254,8 @@ export function SiteHeader({ tone = "light" }: { tone?: SiteHeaderTone }) {
             href={ZALO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            eventName="request_quote"
-            eventProperties={{ location: "site_header", channel: "zalo" }}
+            eventName="click_zalo"
+            eventProperties={{ location: "site_header" }}
             aria-label="Liên hệ Zalo qua số 0909 259 160"
             className="pressable hidden min-h-[52px] items-center justify-center gap-2 bg-wood-500 px-5 text-sm font-extrabold tabular-nums text-white shadow-[0_8px_20px_rgba(184,77,0,.2)] hover:bg-wood-600 xl:inline-flex"
           >

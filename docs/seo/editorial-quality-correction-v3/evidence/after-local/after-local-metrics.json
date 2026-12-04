@@ -1,0 +1,716 @@
+{
+  "capturedAt": "2026-12-04T05:51:51.377Z",
+  "pages": [
+    {
+      "id": "homepage",
+      "path": "/",
+      "status": 200,
+      "viewport": "desktop",
+      "screenshot": "homepage-desktop.png",
+      "article": null
+    },
+    {
+      "id": "homepage",
+      "path": "/",
+      "status": 200,
+      "viewport": "mobile",
+      "screenshot": "homepage-mobile.png",
+      "article": null
+    },
+    {
+      "id": "article-listing",
+      "path": "/bai-viet/",
+      "status": 200,
+      "viewport": "desktop",
+      "screenshot": "article-listing-desktop.png",
+      "article": null
+    },
+    {
+      "id": "article-listing",
+      "path": "/bai-viet/",
+      "status": 200,
+      "viewport": "mobile",
+      "screenshot": "article-listing-mobile.png",
+      "article": null
+    },
+    {
+      "id": "go-ghep",
+      "path": "/bai-viet/go-ghep-la-gi/",
+      "status": 200,
+      "viewport": "desktop",
+      "screenshot": "go-ghep-desktop.png",
+      "article": {
+        "bodyWords": 2874,
+        "h2": 14,
+        "h3": 8,
+        "inBodyImages": 6,
+        "loadedImages": 6,
+        "paragraphCount": 66,
+        "paragraphMeanWords": 38.8,
+        "paragraphMedianWords": 40.5,
+        "wordPositionsBeforeImages": [
+          395,
+          502,
+          811,
+          1098,
+          1350,
+          2329
+        ],
+        "wordGapsBetweenImages": [
+          107,
+          309,
+          287,
+          252,
+          979
+        ],
+        "meanImageGapWords": 386.8,
+        "captionTexts": [
+          "Các thanh gỗ được ép thành tấm",
+          "Gỗ xẻ chờ gia công",
+          "Thanh gỗ trên dây chuyền sản xuất",
+          "Mối nối finger joint trên thanh gỗ",
+          "Mắt gỗ và sắc độ tự nhiên trên bề mặt gỗ",
+          "Mặt bàn gỗ sau hoàn thiện"
+        ],
+        "credits": [
+          "Ảnh: Aerolin55 · Wikimedia Commons · CC BY-SA 3.0 · Đã chỉnh sửa.",
+          "Ảnh: Santeri Viinamäki · Wikimedia Commons · CC BY-SA 4.0 · Đã chỉnh sửa."
+        ],
+        "readingWidth": 820,
+        "fontSize": "17.28px",
+        "lineHeight": "31.104px",
+        "tableCount": 1,
+        "listWords": 0,
+        "wordShareInLists": 0,
+        "sections": [
+          {
+            "heading": "Gỗ ghép thanh là gì?",
+            "words": 140,
+            "subsections": []
+          },
+          {
+            "heading": "Cấu tạo của tấm gỗ ghép thanh",
+            "words": 263,
+            "subsections": []
+          },
+          {
+            "heading": "Nguyên liệu làm gỗ ghép thanh",
+            "words": 150,
+            "subsections": []
+          },
+          {
+            "heading": "Quy trình sản xuất gỗ ghép thanh",
+            "words": 314,
+            "subsections": []
+          },
+          {
+            "heading": "Các phương pháp ghép gỗ phổ biến",
+            "words": 0,
+            "subsections": [
+              {
+                "heading": "Ghép cạnh",
+                "words": 133
+              },
+              {
+                "heading": "Ghép nối đầu finger joint",
+                "words": 135
+              }
+            ]
+          },
+          {
+            "heading": "Phân loại gỗ ghép thanh theo chất lượng bề mặt",
+            "words": 246,
+            "subsections": []
+          },
+          {
+            "heading": "Phân loại theo loại gỗ",
+            "words": 0,
+            "subsections": [
+              {
+                "heading": "Gỗ ghép cao su",
+                "words": 75
+              },
+              {
+                "heading": "Gỗ ghép tràm",
+                "words": 131
+              },
+              {
+                "heading": "Gỗ ghép thông",
+                "words": 119
+              }
+            ]
+          },
+          {
+            "heading": "Ưu điểm của gỗ ghép thanh",
+            "words": 152,
+            "subsections": []
+          },
+          {
+            "heading": "Hạn chế của gỗ ghép thanh",
+            "words": 163,
+            "subsections": []
+          },
+          {
+            "heading": "Kích thước và độ dày thường gặp",
+            "words": 136,
+            "subsections": []
+          },
+          {
+            "heading": "Ứng dụng của gỗ ghép thanh trong nội thất",
+            "words": 0,
+            "subsections": [
+              {
+                "heading": "Mặt bàn và mặt kệ",
+                "words": 81
+              },
+              {
+                "heading": "Tủ, cánh và mặt ngăn kéo",
+                "words": 72
+              },
+              {
+                "heading": "Vách và chi tiết trang trí",
+                "words": 68
+              }
+            ]
+          },
+          {
+            "heading": "Gỗ ghép thanh khác MDF và plywood thế nào?",
+            "words": 168,
+            "subsections": []
+          },
+          {
+            "heading": "Hoàn thiện và bảo quản bề mặt",
+            "words": 115,
+            "subsections": []
+          },
+          {
+            "heading": "Tài liệu tham khảo",
+            "words": 84,
+            "subsections": []
+          }
+        ],
+        "internalLinkCount": 0
+      }
+    },
+    {
+      "id": "go-ghep",
+      "path": "/bai-viet/go-ghep-la-gi/",
+      "status": 200,
+      "viewport": "mobile",
+      "screenshot": "go-ghep-mobile.png",
+      "article": {
+        "bodyWords": 2881,
+        "h2": 14,
+        "h3": 8,
+        "inBodyImages": 6,
+        "loadedImages": 6,
+        "paragraphCount": 66,
+        "paragraphMeanWords": 38.8,
+        "paragraphMedianWords": 40.5,
+        "wordPositionsBeforeImages": [
+          395,
+          502,
+          811,
+          1098,
+          1350,
+          2329
+        ],
+        "wordGapsBetweenImages": [
+          107,
+          309,
+          287,
+          252,
+          979
+        ],
+        "meanImageGapWords": 386.8,
+        "captionTexts": [
+          "Các thanh gỗ được ép thành tấm",
+          "Gỗ xẻ chờ gia công",
+          "Thanh gỗ trên dây chuyền sản xuất",
+          "Mối nối finger joint trên thanh gỗ",
+          "Mắt gỗ và sắc độ tự nhiên trên bề mặt gỗ",
+          "Mặt bàn gỗ sau hoàn thiện"
+        ],
+        "credits": [
+          "Ảnh: Aerolin55 · Wikimedia Commons · CC BY-SA 3.0 · Đã chỉnh sửa.",
+          "Ảnh: Santeri Viinamäki · Wikimedia Commons · CC BY-SA 4.0 · Đã chỉnh sửa."
+        ],
+        "readingWidth": 366,
+        "fontSize": "17px",
+        "lineHeight": "30.6px",
+        "tableCount": 1,
+        "listWords": 0,
+        "wordShareInLists": 0,
+        "sections": [
+          {
+            "heading": "Gỗ ghép thanh là gì?",
+            "words": 140,
+            "subsections": []
+          },
+          {
+            "heading": "Cấu tạo của tấm gỗ ghép thanh",
+            "words": 263,
+            "subsections": []
+          },
+          {
+            "heading": "Nguyên liệu làm gỗ ghép thanh",
+            "words": 150,
+            "subsections": []
+          },
+          {
+            "heading": "Quy trình sản xuất gỗ ghép thanh",
+            "words": 314,
+            "subsections": []
+          },
+          {
+            "heading": "Các phương pháp ghép gỗ phổ biến",
+            "words": 0,
+            "subsections": [
+              {
+                "heading": "Ghép cạnh",
+                "words": 133
+              },
+              {
+                "heading": "Ghép nối đầu finger joint",
+                "words": 135
+              }
+            ]
+          },
+          {
+            "heading": "Phân loại gỗ ghép thanh theo chất lượng bề mặt",
+            "words": 246,
+            "subsections": []
+          },
+          {
+            "heading": "Phân loại theo loại gỗ",
+            "words": 0,
+            "subsections": [
+              {
+                "heading": "Gỗ ghép cao su",
+                "words": 75
+              },
+              {
+                "heading": "Gỗ ghép tràm",
+                "words": 131
+              },
+              {
+                "heading": "Gỗ ghép thông",
+                "words": 119
+              }
+            ]
+          },
+          {
+            "heading": "Ưu điểm của gỗ ghép thanh",
+            "words": 152,
+            "subsections": []
+          },
+          {
+            "heading": "Hạn chế của gỗ ghép thanh",
+            "words": 163,
+            "subsections": []
+          },
+          {
+            "heading": "Kích thước và độ dày thường gặp",
+            "words": 136,
+            "subsections": []
+          },
+          {
+            "heading": "Ứng dụng của gỗ ghép thanh trong nội thất",
+            "words": 0,
+            "subsections": [
+              {
+                "heading": "Mặt bàn và mặt kệ",
+                "words": 81
+              },
+              {
+                "heading": "Tủ, cánh và mặt ngăn kéo",
+                "words": 72
+              },
+              {
+                "heading": "Vách và chi tiết trang trí",
+                "words": 68
+              }
+            ]
+          },
+          {
+            "heading": "Gỗ ghép thanh khác MDF và plywood thế nào?",
+            "words": 175,
+            "subsections": []
+          },
+          {
+            "heading": "Hoàn thiện và bảo quản bề mặt",
+            "words": 115,
+            "subsections": []
+          },
+          {
+            "heading": "Tài liệu tham khảo",
+            "words": 84,
+            "subsections": []
+          }
+        ],
+        "internalLinkCount": 0
+      }
+    },
+    {
+      "id": "cnc-file",
+      "path": "/bai-viet/chuan-bi-file-cnc/",
+      "status": 200,
+      "viewport": "desktop",
+      "screenshot": "cnc-file-desktop.png",
+      "article": {
+        "bodyWords": 1933,
+        "h2": 10,
+        "h3": 1,
+        "inBodyImages": 2,
+        "loadedImages": 2,
+        "paragraphCount": 46,
+        "paragraphMeanWords": 37.8,
+        "paragraphMedianWords": 35.5,
+        "wordPositionsBeforeImages": [
+          816,
+          1051
+        ],
+        "wordGapsBetweenImages": [
+          235
+        ],
+        "meanImageGapWords": 235,
+        "captionTexts": [
+          "Dao CNC đang gia công trên tấm gỗ",
+          "Dao CNC gia công biên dạng trên tấm gỗ"
+        ],
+        "credits": [],
+        "readingWidth": 820,
+        "fontSize": "17.28px",
+        "lineHeight": "31.104px",
+        "tableCount": 1,
+        "listWords": 0,
+        "wordShareInLists": 0,
+        "sections": [
+          {
+            "heading": "Từ bản vẽ đến đường chạy dao",
+            "words": 186,
+            "subsections": []
+          },
+          {
+            "heading": "Kích thước và vật liệu của từng chi tiết",
+            "words": 201,
+            "subsections": []
+          },
+          {
+            "heading": "Đơn vị, tỷ lệ và điểm chuẩn",
+            "words": 203,
+            "subsections": []
+          },
+          {
+            "heading": "Đường bao, lỗ và rãnh",
+            "words": 266,
+            "subsections": [
+              {
+                "heading": "Đường kính dao và góc trong",
+                "words": 170
+              }
+            ]
+          },
+          {
+            "heading": "Sắp xếp chi tiết và chiều vân",
+            "words": 163,
+            "subsections": []
+          },
+          {
+            "heading": "Mô phỏng trước khi gia công",
+            "words": 141,
+            "subsections": []
+          },
+          {
+            "heading": "DXF, DWG, PDF và chương trình máy",
+            "words": 170,
+            "subsections": []
+          },
+          {
+            "heading": "Tên chi tiết, số lượng và phiên bản",
+            "words": 129,
+            "subsections": []
+          },
+          {
+            "heading": "Những lỗi thường làm bản vẽ khó gia công",
+            "words": 149,
+            "subsections": []
+          },
+          {
+            "heading": "Tài liệu tham khảo",
+            "words": 80,
+            "subsections": []
+          }
+        ],
+        "internalLinkCount": 0
+      }
+    },
+    {
+      "id": "cnc-file",
+      "path": "/bai-viet/chuan-bi-file-cnc/",
+      "status": 200,
+      "viewport": "mobile",
+      "screenshot": "cnc-file-mobile.png",
+      "article": {
+        "bodyWords": 1940,
+        "h2": 10,
+        "h3": 1,
+        "inBodyImages": 2,
+        "loadedImages": 2,
+        "paragraphCount": 46,
+        "paragraphMeanWords": 37.8,
+        "paragraphMedianWords": 35.5,
+        "wordPositionsBeforeImages": [
+          816,
+          1051
+        ],
+        "wordGapsBetweenImages": [
+          235
+        ],
+        "meanImageGapWords": 235,
+        "captionTexts": [
+          "Dao CNC đang gia công trên tấm gỗ",
+          "Dao CNC gia công biên dạng trên tấm gỗ"
+        ],
+        "credits": [],
+        "readingWidth": 366,
+        "fontSize": "17px",
+        "lineHeight": "30.6px",
+        "tableCount": 1,
+        "listWords": 0,
+        "wordShareInLists": 0,
+        "sections": [
+          {
+            "heading": "Từ bản vẽ đến đường chạy dao",
+            "words": 186,
+            "subsections": []
+          },
+          {
+            "heading": "Kích thước và vật liệu của từng chi tiết",
+            "words": 201,
+            "subsections": []
+          },
+          {
+            "heading": "Đơn vị, tỷ lệ và điểm chuẩn",
+            "words": 203,
+            "subsections": []
+          },
+          {
+            "heading": "Đường bao, lỗ và rãnh",
+            "words": 266,
+            "subsections": [
+              {
+                "heading": "Đường kính dao và góc trong",
+                "words": 170
+              }
+            ]
+          },
+          {
+            "heading": "Sắp xếp chi tiết và chiều vân",
+            "words": 163,
+            "subsections": []
+          },
+          {
+            "heading": "Mô phỏng trước khi gia công",
+            "words": 141,
+            "subsections": []
+          },
+          {
+            "heading": "DXF, DWG, PDF và chương trình máy",
+            "words": 177,
+            "subsections": []
+          },
+          {
+            "heading": "Tên chi tiết, số lượng và phiên bản",
+            "words": 129,
+            "subsections": []
+          },
+          {
+            "heading": "Những lỗi thường làm bản vẽ khó gia công",
+            "words": 149,
+            "subsections": []
+          },
+          {
+            "heading": "Tài liệu tham khảo",
+            "words": 80,
+            "subsections": []
+          }
+        ],
+        "internalLinkCount": 0
+      }
+    },
+    {
+      "id": "mdf",
+      "path": "/bai-viet/mdf-thuong-va-chong-am/",
+      "status": 200,
+      "viewport": "desktop",
+      "screenshot": "mdf-desktop.png",
+      "article": {
+        "bodyWords": 1653,
+        "h2": 9,
+        "h3": 0,
+        "inBodyImages": 2,
+        "loadedImages": 2,
+        "paragraphCount": 35,
+        "paragraphMeanWords": 40.7,
+        "paragraphMedianWords": 43,
+        "wordPositionsBeforeImages": [
+          79,
+          314
+        ],
+        "wordGapsBetweenImages": [
+          235
+        ],
+        "meanImageGapWords": 235,
+        "captionTexts": [
+          "Cạnh lõi sợi và bề mặt MDF",
+          "Các tấm MDF mộc sau sản xuất"
+        ],
+        "credits": [
+          "Ảnh: Vaderluck · Wikimedia Commons · CC BY-SA 3.0 · Đã chỉnh sửa."
+        ],
+        "readingWidth": 820,
+        "fontSize": "17.28px",
+        "lineHeight": "31.104px",
+        "tableCount": 1,
+        "listWords": 0,
+        "wordShareInLists": 0,
+        "sections": [
+          {
+            "heading": "MDF là gì?",
+            "words": 126,
+            "subsections": []
+          },
+          {
+            "heading": "MDF được sản xuất như thế nào?",
+            "words": 198,
+            "subsections": []
+          },
+          {
+            "heading": "MDF thường và MDF chống ẩm khác nhau thế nào?",
+            "words": 330,
+            "subsections": []
+          },
+          {
+            "heading": "MDF chống ẩm không phải ván chống nước",
+            "words": 127,
+            "subsections": []
+          },
+          {
+            "heading": "Cốt ván và lớp phủ là hai phần khác nhau",
+            "words": 167,
+            "subsections": []
+          },
+          {
+            "heading": "MDF thường trong sản xuất nội thất",
+            "words": 195,
+            "subsections": []
+          },
+          {
+            "heading": "MDF chống ẩm trong khu vực ẩm trong nhà",
+            "words": 187,
+            "subsections": []
+          },
+          {
+            "heading": "Hoàn thiện bề mặt và cạnh MDF",
+            "words": 173,
+            "subsections": []
+          },
+          {
+            "heading": "Tài liệu tham khảo",
+            "words": 85,
+            "subsections": []
+          }
+        ],
+        "internalLinkCount": 2
+      }
+    },
+    {
+      "id": "mdf",
+      "path": "/bai-viet/mdf-thuong-va-chong-am/",
+      "status": 200,
+      "viewport": "mobile",
+      "screenshot": "mdf-mobile.png",
+      "article": {
+        "bodyWords": 1660,
+        "h2": 9,
+        "h3": 0,
+        "inBodyImages": 2,
+        "loadedImages": 2,
+        "paragraphCount": 35,
+        "paragraphMeanWords": 40.7,
+        "paragraphMedianWords": 43,
+        "wordPositionsBeforeImages": [
+          79,
+          314
+        ],
+        "wordGapsBetweenImages": [
+          235
+        ],
+        "meanImageGapWords": 235,
+        "captionTexts": [
+          "Cạnh lõi sợi và bề mặt MDF",
+          "Các tấm MDF mộc sau sản xuất"
+        ],
+        "credits": [
+          "Ảnh: Vaderluck · Wikimedia Commons · CC BY-SA 3.0 · Đã chỉnh sửa."
+        ],
+        "readingWidth": 366,
+        "fontSize": "17px",
+        "lineHeight": "30.6px",
+        "tableCount": 1,
+        "listWords": 0,
+        "wordShareInLists": 0,
+        "sections": [
+          {
+            "heading": "MDF là gì?",
+            "words": 126,
+            "subsections": []
+          },
+          {
+            "heading": "MDF được sản xuất như thế nào?",
+            "words": 198,
+            "subsections": []
+          },
+          {
+            "heading": "MDF thường và MDF chống ẩm khác nhau thế nào?",
+            "words": 337,
+            "subsections": []
+          },
+          {
+            "heading": "MDF chống ẩm không phải ván chống nước",
+            "words": 127,
+            "subsections": []
+          },
+          {
+            "heading": "Cốt ván và lớp phủ là hai phần khác nhau",
+            "words": 167,
+            "subsections": []
+          },
+          {
+            "heading": "MDF thường trong sản xuất nội thất",
+            "words": 195,
+            "subsections": []
+          },
+          {
+            "heading": "MDF chống ẩm trong khu vực ẩm trong nhà",
+            "words": 187,
+            "subsections": []
+          },
+          {
+            "heading": "Hoàn thiện bề mặt và cạnh MDF",
+            "words": 173,
+            "subsections": []
+          },
+          {
+            "heading": "Tài liệu tham khảo",
+            "words": 85,
+            "subsections": []
+          }
+        ],
+        "internalLinkCount": 2
+      }
+    }
+  ],
+  "consoleErrors": []
+}

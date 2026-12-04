@@ -29,7 +29,7 @@ const restoredProductRoutes = [
   "/van-plywood/",
 ];
 
-test("homepage matches the approved hero, ten cards, navigation, and Zalo quote path", async ({ page }) => {
+test("homepage matches the approved hero, ten cards, navigation, and distinct quote/Zalo actions", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveTitle("Tùng Phát | Ván gỗ công nghiệp & Gia công CNC tại Thủ Đức");
 
@@ -38,7 +38,8 @@ test("homepage matches the approved hero, ten cards, navigation, and Zalo quote 
   expect(heading).toMatch(/^Ván gỗ công nghiệp\s+và gia công CNC$/u);
   await expect(hero.getByText(/Tùng Phát chuyên cung cấp đa dạng vật liệu gỗ công nghiệp/u)).toBeVisible();
   await expect(hero.getByRole("link", { name: /Xem mã màu/u })).toBeVisible();
-  await expect(hero.getByRole("link", { name: /Liên hệ báo giá/u })).toHaveAttribute("href", /zalo\.me/u);
+  await expect(hero.getByRole("link", { name: /Liên hệ báo giá/u })).toHaveAttribute("href", "/bao-gia/");
+  await expect(page.getByRole("link", { name: "Liên hệ Zalo", exact: true })).toHaveAttribute("href", "https://zalo.me/0909259160");
 
   const cards = await page.locator("#vat-lieu .material-grid article").evaluateAll((items) =>
     items.map((item) => [item.querySelector("h3")?.textContent?.trim(), item.querySelector("h3 a")?.getAttribute("href")]),

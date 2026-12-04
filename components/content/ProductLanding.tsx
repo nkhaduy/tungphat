@@ -74,7 +74,7 @@ export function ProductLanding({ product }: { product: ContentEntry<ProductFront
           image={{ src: resolveMediaUrl(product.featuredImage), alt: product.featuredImageAlt, priority: true }}
           actions={
             <>
-              <TrackedLink href={ZALO_URL} target="_blank" rel="noopener noreferrer" eventName="click_zalo" eventProperties={{ location: `${product.slug}_hero` }} className="pressable inline-flex min-h-14 items-center justify-center gap-2 bg-wood-500 px-6 text-sm font-extrabold text-white hover:bg-wood-600"><MessageCircle size={18} aria-hidden="true" />{product.quoteCta}</TrackedLink>
+              <TrackedLink href="/bao-gia/" eventName="request_quote" eventProperties={{ location: `${product.slug}_hero` }} className="pressable inline-flex min-h-14 items-center justify-center gap-2 bg-wood-500 px-6 text-sm font-extrabold text-white hover:bg-wood-600"><ArrowRight size={18} aria-hidden="true" />{product.quoteCta}</TrackedLink>
               <TrackedLink href={PHONE_HREF} eventName="click_phone" eventProperties={{ location: `${product.slug}_hero` }} className="pressable inline-flex min-h-14 items-center justify-center gap-2 border border-forest-900/20 bg-white px-6 text-sm font-extrabold text-forest-950 hover:border-forest-900"><Phone size={18} aria-hidden="true" />Gọi {PHONE_DISPLAY}</TrackedLink>
             </>
           }

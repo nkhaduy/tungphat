@@ -41,9 +41,9 @@ test("every published article uses the shared editorial layout and remains respo
   expect(paths.length).toBeGreaterThan(0);
   const lastModifiedByPath = sitemapLastModifiedByPath(sitemapXml);
   for (const [path, lastModified] of [
-    ["/bai-viet/chuan-bi-file-cnc/", "2026-12-03"],
-    ["/bai-viet/go-ghep-la-gi/", "2026-12-03"],
-    ["/bai-viet/mdf-thuong-va-chong-am/", "2026-12-03"],
+    ["/bai-viet/chuan-bi-file-cnc/", "2026-12-04"],
+    ["/bai-viet/go-ghep-la-gi/", "2026-12-04"],
+    ["/bai-viet/mdf-thuong-va-chong-am/", "2026-12-04"],
   ]) {
     expect(lastModifiedByPath.get(path), `${path} sitemap lastmod`).toBe(lastModified);
   }
@@ -159,9 +159,10 @@ test("every published article uses the shared editorial layout and remains respo
 
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(path, { waitUntil: "networkidle" });
-      const sidebar = page.locator(".editorial-sidebar");
       const desktopToc = page.locator(".editorial-toc__desktop");
-      await expect(sidebar).toBeVisible();
+      await expect(page.locator(".editorial-sidebar")).toHaveCount(0);
+      await expect(page.locator(".editorial-layout--without-sidebar")).toBeVisible();
+      await expect(desktopToc).toBeVisible();
       expect(await desktopToc.evaluate((element) => getComputedStyle(element).position)).toBe("static");
       expect(await desktopToc.evaluate((element) => getComputedStyle(element).overflowY)).toBe("visible");
       expect(await desktopToc.evaluate((element) => getComputedStyle(element).padding)).toBe("0px");
@@ -234,8 +235,11 @@ test("homepage CNC feature uses a real photograph with a short caption", async (
   const feature = page.locator("figure").filter({ has: page.locator('img[src*="cnc-machine-woodshop.webp"]') });
   await expect(feature).toBeVisible();
   await expect(feature.locator("figcaption")).toHaveText("Ảnh minh họa máy CNC");
-  await expect(page.getByText(/Tùng Phát cắt ván thành hông, nóc, đáy và đợt kệ/)).toBeVisible();
-  await expect(page.getByText(/đáp ứng nhu cầu gia công vật liệu gỗ cho nhiều hạng mục nội thất/)).toHaveCount(0);
+  await expect(page.getByText(
+    "Tùng Phát nhận cắt ván theo kích thước, gia công CNC và dán chỉ cạnh theo bản vẽ hoặc yêu cầu của khách hàng, đáp ứng nhu cầu gia công vật liệu gỗ cho nhiều hạng mục nội thất.",
+    { exact: true },
+  )).toBeVisible();
+  await expect(page.getByText(/Tùng Phát cắt ván thành hông, nóc, đáy và đợt kệ/)).toHaveCount(0);
   expect(await page.locator('img[src*="/images/cnc/"], img[src*="acrylic-kitchen-ai"]').count()).toBe(0);
   expect(await page.locator('figure img[src$=".svg"]').count()).toBe(0);
 

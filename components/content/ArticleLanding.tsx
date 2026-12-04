@@ -20,8 +20,8 @@ import { getArticleFeaturedCaption } from "@/lib/editorial/article-editorial";
 const articleCtas: Record<string, { eyebrow: string; title: string; description: string; zaloLabel: string }> = {
   "chuan-bi-file-cnc": {
     eyebrow: "Gửi file CNC",
-    title: "Đã có file cần báo giá?",
-    description: "Gửi bản vẽ đang dùng để trao đổi đường gia công và báo giá theo vật liệu.",
+    title: "Bạn đang có bản vẽ cần gia công?",
+    description: "Gửi file kỹ thuật qua Zalo để trao đổi về những chi tiết cần cắt hoặc gia công.",
     zaloLabel: "Gửi file qua Zalo",
   },
   "go-ghep-la-gi": {
@@ -58,7 +58,6 @@ export function ArticleLanding({ article, relatedItems = [], editorialMediaCapti
     mainEntityOfPage: articleUrl,
   };
   const pageSchema = webPageSchema({ path: articlePath, name: article.title, description: article.excerpt, primaryEntityId: articleId, datePublished: article.publishedAt, dateModified: article.updatedAt });
-  const hasSidebar = articleHeadings.length > 0 || relatedItems.length > 0;
   const cta = articleCtas[article.slug] ?? {
     eyebrow: "Trao đổi về vật liệu",
     title: "Cần hỏi thêm về vật liệu hoặc gia công?",
@@ -73,13 +72,9 @@ export function ArticleLanding({ article, relatedItems = [], editorialMediaCapti
       <SiteShell>
         <ContentEngagementTracker contentType="article" contentId={article.slug} contentTitle={article.title} contentCategory={article.category} />
         <article data-analytics-content>
-          <ArticleHeader article={article} hasSidebar={hasSidebar} />
+          <ArticleHeader article={article} hasSidebar={false} />
           <section className="editorial-reading-section">
-            <div className={`container-shell editorial-layout${hasSidebar ? " editorial-layout--with-sidebar" : " editorial-layout--without-sidebar"}`}>
-              {hasSidebar ? <aside className="editorial-sidebar" aria-label="Điều hướng bài viết">
-                <ArticleTableOfContents headings={articleHeadings} />
-                {relatedItems.length ? <div className="hidden lg:block"><ArticleRelatedContent items={relatedItems} /></div> : null}
-              </aside> : null}
+            <div className="container-shell editorial-layout editorial-layout--without-sidebar">
               <div id="article-content" className="editorial-content">
                 {article.featuredImage ? <figure className="editorial-featured-figure">
                   <div className={`editorial-featured-media${article.featuredImage.includes("mdf-chong-am") ? " editorial-featured-media--square" : ""}`}>
@@ -87,13 +82,16 @@ export function ArticleLanding({ article, relatedItems = [], editorialMediaCapti
                   </div>
                   {featuredCaption ? <figcaption className="editorial-featured-caption">{featuredCaption.text}</figcaption> : null}
                 </figure> : null}
+                <div className="editorial-inline-toc">
+                  <ArticleTableOfContents headings={articleHeadings} />
+                </div>
                 <div data-answer-block>
                   {markdown(article.body)}
                 </div>
+                {relatedItems.length ? <div className="editorial-related-bottom"><ArticleRelatedContent items={relatedItems} /></div> : null}
               </div>
             </div>
           </section>
-          {relatedItems.length ? <div className="editorial-related-mobile container-shell lg:hidden"><ArticleRelatedContent items={relatedItems} /></div> : null}
         </article>
         <FaqList items={article.faq} />
         <ContactCTA eyebrow={cta.eyebrow} title={cta.title} description={cta.description} zaloLabel={cta.zaloLabel} />
