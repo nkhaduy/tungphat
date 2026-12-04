@@ -10,7 +10,29 @@ Ngày đo: 2026-12-04. Số từ là số từ hiển thị trong phần thân b
 | [Chuẩn bị file CNC](/bai-viet/chuan-bi-file-cnc/) | 761; 6/1; 0 | 1.933; 10/1; 2 | 235 từ giữa hai ảnh; ảnh thân bài đầu tiên ở khoảng từ thứ 816 | Mở rộng CAD/CAM, vật liệu và kích thước, đơn vị/tỷ lệ/gốc tọa độ, lỗ/rãnh/đường bao, đường kính dao và góc trong, nesting/chiều vân, mô phỏng, định dạng tệp, phiên bản và lỗi thường gặp. |
 | [MDF thường và MDF chống ẩm](/bai-viet/mdf-thuong-va-chong-am/) | 653; 5/1; 1 | 1.653; 9/0; 2 | 235 từ giữa hai ảnh; ảnh thân bài đầu tiên ở khoảng từ thứ 79 | Bổ sung cấu tạo sợi và sản xuất, cách đọc cấp MDF.H, khác biệt cốt với lớp phủ, phạm vi sử dụng trong nhà, giới hạn khi gặp nước, hoàn thiện cạnh và so sánh với các nhóm ván liên quan. |
 
-Ảnh mở đầu cộng với ảnh thân bài tạo tổng tương ứng 7 ảnh cho bài gỗ ghép, 3 cho CNC và 3 cho MDF. Bản ứng viên chụp toàn trang desktop/mobile và số liệu chi tiết nằm trong [`after-local-metrics.json`](evidence/after-local/after-local-metrics.json). Ảnh trước là ảnh chụp production tại thời điểm audit trong [`evidence/before`](evidence/before/). Ảnh sau production sẽ được lưu riêng trong [`evidence/after`](evidence/after/) sau khi phát hành; không dùng ảnh ứng viên local để nhận là kết quả live.
+Ảnh mở đầu cộng với ảnh thân bài tạo tổng tương ứng 7 ảnh cho bài gỗ ghép, 3 cho CNC và 3 cho MDF. Bản ứng viên chụp toàn trang desktop/mobile và số liệu chi tiết nằm trong [`after-local-metrics.json`](evidence/after-local/after-local-metrics.json). Ảnh trước là production tại thời điểm audit trong [`evidence/before`](evidence/before/); ảnh sau là production sau phát hành trong [`evidence/after`](evidence/after/). Ảnh live được chụp sau khi cuộn qua trang để ảnh lazy-load xuất hiện.
+
+### Số đo trên production sau phát hành
+
+Các số dưới đây lấy từ DOM đang phục vụ tại `gotungphat.com`, không phải build local. Mỗi số ảnh tính cả ảnh mở đầu; mọi ảnh trong ba bài đều được cuộn tới và decode thành công.
+
+| Bài viết | Từ hiển thị | H1 | H2/H3 | Ảnh production | Ghi chú hình ảnh |
+|---|---:|---:|---:|---:|---|
+| Gỗ ghép thanh | 2.881 | 1 | 14/8 | 7; 6 ảnh thân bài | Còn một khoảng 979 từ giữa hai ảnh thân bài. |
+| Chuẩn bị file CNC | 1.940 | 1 | 10/1 | 3; 2 ảnh thân bài | Ảnh thân bài đầu xuất hiện sau phần mở đầu dài; cuối bài chưa có ảnh xen kẽ. |
+| MDF thường và MDF chống ẩm | 1.660 | 1 | 9/0 | 3; 2 ảnh thân bài | Hai ảnh thân bài tập trung về phần đầu; thiếu ảnh xác minh đúng MDF.H trong sản xuất/sử dụng. |
+
+So với mẫu đã quan sát, gỗ ghép production hiện dài hơn số đo xấp xỉ 2.400–2.500 từ của ACC Panel và 2.465 từ của An Cường; số ảnh trong bài là sáu, so với năm và tám ảnh. Bố cục live có cột đọc đơn, mục lục gọn, ảnh lớn đặt xen kẽ, caption ngắn và khoảng cách rõ giữa heading với văn xuôi. Những điểm này cải thiện rõ so với ảnh production trước đó. Khoảng cách ảnh dài 979 từ vẫn kém nhịp ảnh trung bình khoảng 220 từ ở bài Việc Làm 24h được đo, và hai bài CNC/MDF chưa có mật độ ảnh hoặc độ dài tương đương các long-form benchmark. Đây là giới hạn thực tế, không dùng số từ hay ảnh để thay cho đánh giá chất lượng.
+
+Full-page screenshot desktop/mobile sau deploy nằm trong [`evidence/after`](evidence/after/); số route, redirect, sitemap, image decode, canonical, structured data và traffic allocation được ghi trong [`production-verification.json`](evidence/after/production-verification.json) cùng [`sitemap-audit.json`](evidence/after/sitemap-audit.json).
+
+| Trang | Production trước | Production sau |
+|---|---|---|
+| Homepage | [desktop](evidence/before/homepage-desktop.png), [mobile](evidence/before/homepage-mobile.png) | [desktop](evidence/after/homepage-desktop.png), [mobile](evidence/after/homepage-mobile.png) |
+| Danh sách bài viết | — | [desktop](evidence/after/article-listing-desktop.png), [mobile](evidence/after/article-listing-mobile.png) |
+| Gỗ ghép thanh | [desktop](evidence/before/go-ghep-desktop.png), [mobile](evidence/before/go-ghep-mobile.png) | [desktop](evidence/after/go-ghep-desktop.png), [mobile](evidence/after/go-ghep-mobile.png) |
+| Chuẩn bị file CNC | [desktop](evidence/before/cnc-file-desktop.png), [mobile](evidence/before/cnc-file-mobile.png) | [desktop](evidence/after/cnc-file-desktop.png), [mobile](evidence/after/cnc-file-mobile.png) |
+| MDF thường/chống ẩm | [desktop](evidence/before/mdf-desktop.png), [mobile](evidence/before/mdf-mobile.png) | [desktop](evidence/after/mdf-desktop.png), [mobile](evidence/after/mdf-mobile.png) |
 
 ## Benchmark biên tập đã quan sát
 
