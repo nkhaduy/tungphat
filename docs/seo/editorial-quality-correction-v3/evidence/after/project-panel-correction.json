@@ -1,0 +1,49 @@
+{
+  "verifiedAt": "2026-12-04T11:09:07Z",
+  "finding": {
+    "rule": "side-tab",
+    "triage": "real visual issue",
+    "fix": "Removed the thick colored left rails from the Yêu cầu and Kết quả panels; retained their distinct soft backgrounds and all content.",
+    "suppressed": false,
+    "remainingFindings": []
+  },
+  "release": {
+    "pullRequest": "https://github.com/nkhaduy/tungphat/pull/58",
+    "mergeCommit": "a8b6aef15cf3c78cd19ff065a39044882054d319",
+    "worker": "tungphat-static-assets",
+    "workerVersion": "3aa374da-171c-4ddd-be15-e2b6137f2133",
+    "trafficAllocation": "100%",
+    "rollbackTarget": "cc927304-5825-475f-ab9b-c0e5a4fbbb3b",
+    "deployedAt": "2026-12-04T11:06:41Z"
+  },
+  "checks": {
+    "impeccableDetector": "passed with no findings",
+    "localVerify": "passed; 161 unit files/804 tests, supplier tests, CMS local checks, static build, sitemap and internal-link audits",
+    "localE2e": "passed; 121/121",
+    "githubVerify": "passed; 8m16s",
+    "githubE2e": "passed; 10m13s",
+    "gitDiffCheck": "passed"
+  },
+  "liveRoutes": [
+    { "path": "/", "status": 200 },
+    { "path": "/du-an/", "status": 200 },
+    { "path": "/bao-gia/", "status": 200 },
+    { "path": "/bai-viet/go-ghep-la-gi/", "status": 200 },
+    { "path": "/cms-preview/", "status": 200 }
+  ],
+  "redirects": [
+    { "source": "http://gotungphat.com/", "hops": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/" },
+    { "source": "http://gotungphat.com/du-an/", "hops": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/du-an/" },
+    { "source": "https://mdftungphat.com/", "hops": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/" },
+    { "source": "https://www.gotungphat.com/", "hops": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/" }
+  ],
+  "projectDetailVisualVerification": {
+    "sitemapProjectListing": true,
+    "publishedProjectDetailUrls": [],
+    "limitation": "There is no published project-detail URL in the production sitemap, so the changed panels could not be captured on a public detail page."
+  },
+  "productionScope": {
+    "staticWebsiteOnly": true,
+    "cmsD1R2SupplierSyncInventoryChanges": false
+  }
+}
