@@ -1,0 +1,111 @@
+{
+  "verifiedAt": "2026-12-04T10:22:45Z",
+  "productionOrigin": "https://gotungphat.com",
+  "release": {
+    "pullRequest": "https://github.com/nkhaduy/tungphat/pull/56",
+    "mergeCommit": "edcf4357c768d4492d9a6a79df2b4abb9ca819f2",
+    "testedPrHead": "cddd9fbea781de8881cfdf8daabdeacf49248c3e",
+    "deploymentTime": "2026-12-04T07:04:48Z",
+    "worker": "tungphat-static-assets",
+    "workerVersion": "cc927304-5825-475f-ab9b-c0e5a4fbbb3b",
+    "trafficAllocation": "100%",
+    "rollbackTarget": "a01040b9-a13c-4849-9091-9c859cc4652d",
+    "deploymentMessage": "Tung Phat production release edcf4357c768d4492d9a6a79df2b4abb9ca819f2"
+  },
+  "ci": {
+    "verify": "passed on PR #56 head cddd9fbea781de8881cfdf8daabdeacf49248c3e before squash merge",
+    "e2e": "passed on PR #56 head cddd9fbea781de8881cfdf8daabdeacf49248c3e before squash merge",
+    "localVerify": "passed; 161 unit files and 804 tests, supplier validation, CMS checks/build, static build and asset/SEO audits",
+    "localE2e": "passed; 121/121",
+    "cmsD1R2SupplierInventoryProductionChanges": false
+  },
+  "browserRouteMatrix": {
+    "routes": [
+      "/", "/bai-viet/", "/bai-viet/go-ghep-la-gi/", "/bai-viet/chuan-bi-file-cnc/",
+      "/bai-viet/mdf-thuong-va-chong-am/", "/acrylic/", "/san-pham/", "/catalogue/",
+      "/catalogue/page/2/", "/catalogue/ba-thanh/melamine/",
+      "/catalogue/ba-thanh/melamine/bt04/", "/bao-gia/", "/lien-he/"
+    ],
+    "viewports": ["desktop 1440x900", "mobile 390x844"],
+    "requests": 26,
+    "httpStatus": "200 for all routes",
+    "canonical": "matches each requested canonical route",
+    "horizontalOverflow": false,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "articles": [
+    {
+      "path": "/bai-viet/go-ghep-la-gi/",
+      "bodyWords": 2881,
+      "h1": 1,
+      "h2": 14,
+      "h3": 8,
+      "imagesIncludingLead": 7,
+      "decodedImages": 7,
+      "imageFailures": 0,
+      "articleSchema": true
+    },
+    {
+      "path": "/bai-viet/chuan-bi-file-cnc/",
+      "bodyWords": 1940,
+      "h1": 1,
+      "h2": 10,
+      "h3": 1,
+      "imagesIncludingLead": 3,
+      "decodedImages": 3,
+      "imageFailures": 0,
+      "articleSchema": true
+    },
+    {
+      "path": "/bai-viet/mdf-thuong-va-chong-am/",
+      "bodyWords": 1660,
+      "h1": 1,
+      "h2": 9,
+      "h3": 0,
+      "imagesIncludingLead": 3,
+      "decodedImages": 3,
+      "imageFailures": 0,
+      "articleSchema": true
+    }
+  ],
+  "catalogue": {
+    "search": "query BT 04 updates the URL and returns one matching material code",
+    "pagination": "/catalogue/page/2/ returns 200 with 53 product links and a canonical URL",
+    "materialCode": "/catalogue/ba-thanh/melamine/bt04/ returns 200; direct Zalo message retains BT04 and public quote action points to /bao-gia/",
+    "mobileTable": "horizontal scroll remains available; 544px table inside 364px viewport and the swipe cue is visible"
+  },
+  "homepageCnc": {
+    "section": "#nang-luc-cnc",
+    "description": "Tùng Phát nhận cắt ván theo kích thước, gia công CNC và dán chỉ cạnh theo bản vẽ hoặc yêu cầu của khách hàng, đáp ứng nhu cầu gia công vật liệu gỗ cho nhiều hạng mục nội thất.",
+    "publicQuoteDestination": "/bao-gia/"
+  },
+  "seo": {
+    "sitemap": { "httpStatus": 200, "urls": 2724, "uniqueUrls": 2724, "liveResults": "2724 returned 200; zero redirects; zero failures" },
+    "robotsTxt": { "httpStatus": 200, "allowsPublicSite": true, "references": "https://gotungphat.com/sitemap.xml" },
+    "articleCanonicalAndStructuredData": "verified on all three rewritten articles",
+    "publicQuoteDestination": "/bao-gia/",
+    "directContactLinks": "phone, email, and Zalo remain direct links"
+  },
+  "redirects": [
+    { "source": "http://gotungphat.com/", "redirects": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/" },
+    { "source": "http://gotungphat.com/bai-viet/go-ghep-la-gi/", "redirects": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/bai-viet/go-ghep-la-gi/" },
+    { "source": "https://mdftungphat.com/", "redirects": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/" },
+    { "source": "https://mdftungphat.com/bai-viet/go-ghep-la-gi/", "redirects": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/bai-viet/go-ghep-la-gi/" },
+    { "source": "https://www.gotungphat.com/", "redirects": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/" },
+    { "source": "https://www.gotungphat.com/bai-viet/go-ghep-la-gi/", "redirects": 1, "finalStatus": 200, "finalUrl": "https://gotungphat.com/bai-viet/go-ghep-la-gi/" }
+  ],
+  "screenshots": {
+    "captureMethod": "Full-page browser screenshots after scrolling each page to trigger lazy-loaded images",
+    "directory": "evidence/after/",
+    "routes": ["homepage", "article-listing", "go-ghep", "cnc-file", "mdf"],
+    "viewports": ["desktop 1440px", "mobile 390px"]
+  },
+  "editorialLimitations": [
+    "The gỗ ghép article has one 979-word interval between two inline photographs.",
+    "The CNC article has two inline images; its first inline image follows a long opening section and the final stretch has no extra image.",
+    "The MDF article has two inline images concentrated toward the beginning; no verified exact MDF.H manufacturing/use photograph was found.",
+    "Rights-verified images remain unavailable for individual tràm and thông panels, surface grade examples, and CAD/CAM drawing examples.",
+    "Only three existing articles were rewritten. Other site pages have not received a site-wide editorial review."
+  ]
+}
