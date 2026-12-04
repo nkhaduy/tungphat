@@ -86,8 +86,8 @@ export function ProjectLanding({ project }: { project: ContentEntry<ProjectFront
               <div className="min-w-0">
                 <SectionHeader eyebrow="Phạm vi thực hiện" title="Yêu cầu, công việc và kết quả" />
                 <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                  <section className="border-l-4 border-wood-500 bg-[#fbfaf6] p-6"><h2 className="text-lg font-extrabold text-forest-950">Yêu cầu</h2><p className="mt-3 text-sm leading-7 text-slate-700">{project.customerRequirement}</p></section>
-                  <section className="border-l-4 border-forest-700 bg-[#edf4ef] p-6"><h2 className="text-lg font-extrabold text-forest-950">Kết quả</h2><p className="mt-3 text-sm leading-7 text-slate-700">{project.result}</p></section>
+                  <section className="bg-[#fbfaf6] p-6"><h2 className="text-lg font-extrabold text-forest-950">Yêu cầu</h2><p className="mt-3 text-sm leading-7 text-slate-700">{project.customerRequirement}</p></section>
+                  <section className="bg-[#edf4ef] p-6"><h2 className="text-lg font-extrabold text-forest-950">Kết quả</h2><p className="mt-3 text-sm leading-7 text-slate-700">{project.result}</p></section>
                 </div>
                 <div className="mt-8 grid gap-8 sm:grid-cols-2">
                   <div><h2 className="text-xl font-extrabold text-forest-950">Hạng mục gia công</h2><ul className="mt-4 space-y-3">{project.workItems.map((item) => <li key={item} className="flex gap-3 text-sm leading-7 text-slate-700"><Check size={17} className="mt-1 shrink-0 text-wood-600" aria-hidden="true" />{item}</li>)}</ul></div>
