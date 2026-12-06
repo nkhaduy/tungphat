@@ -5,7 +5,7 @@ const isReleaseStaging =
     process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:4173",
   ).hostname === "tungphat-release-staging-20261123.nkhaduy.workers.dev";
 
-test("canonical catalogue stays indexable while filter URLs are crawlable and noindexed after hydration", async ({ page, request }) => {
+test("canonical catalogue stays indexable while low-value filter URLs stay out of crawl paths", async ({ page, request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   if (isReleaseStaging) {
     expect(robots).toContain("Allow: /");
@@ -13,7 +13,7 @@ test("canonical catalogue stays indexable while filter URLs are crawlable and no
   } else {
     expect(robots).toContain("Allow: /catalogue/*?supplier=");
     expect(robots).toContain("Allow: /catalogue/*?material=");
-    expect(robots).toContain("Allow: /catalogue/*?query=");
+    expect(robots).toContain("Disallow: /*?query=");
     expect(robots).not.toContain("Allow: /catalogue/*?search=");
   }
 
@@ -31,15 +31,18 @@ test("canonical catalogue stays indexable while filter URLs are crawlable and no
   const sidebar = page.getByRole("complementary", { name: "Bộ lọc catalogue" });
   await expect(sidebar.getByRole("checkbox", { name: /^Laminate/ })).toBeChecked();
   await expect(sidebar.getByRole("checkbox", { name: /^Melamine/ })).not.toBeChecked();
-  await expect(page.locator('meta[name="robots"][data-catalogue-filter-state]')).toHaveAttribute("content", "noindex, follow");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", "noindex, follow");
 
   await page.goto("/catalogue/?material=not-in-catalogue");
   await expect(page.getByRole("heading", { name: "2.910 mã màu", exact: true })).toBeVisible();
-  await expect(page.locator('meta[name="robots"][data-catalogue-filter-state]')).toHaveAttribute("content", "noindex, follow");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", "noindex, follow");
 
   await page.getByRole("searchbox", { name: "Tìm theo mã màu, tên màu hoặc thương hiệu" }).fill("0330");
   await expect(page).toHaveURL(/query=0330/);
-  await expect(page.locator('meta[name="robots"][data-catalogue-filter-state]')).toHaveAttribute("content", "noindex, follow");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", "noindex, follow");
 
   await page.goto("/catalogue/");
   await expect(page.getByRole("heading", { name: /\d[\d.]* mã màu/ })).toBeVisible();
