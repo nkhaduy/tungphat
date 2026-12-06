@@ -14,6 +14,7 @@ import { buildCatalogueBreadcrumbs } from "@/lib/catalog/breadcrumbs";
 import { buildSupplierZaloInquiryUrl } from "@/lib/catalog/inquiry";
 import { TrackedLink } from "@/components/TrackedLink";
 import { getResponsiveCatalogueSrcSet } from "@/lib/catalog/responsive-media";
+import { buildCatalogueFilterHref } from "@/lib/catalog/landing";
 
 type RouteProps = { params: Promise<{ code: string }> };
 
@@ -37,9 +38,9 @@ export default async function BaThanhCodePage({ params }: RouteProps) {
   const galleryImages = record.images.map((image) => ({ ...image, srcSet: getResponsiveCatalogueSrcSet(image.src) }));
   const productSchema = buildBaThanhProductSchema(record);
   const breadcrumbs = buildCatalogueBreadcrumbs({ label: record.displayName, path: getBaThanhCanonicalRoute(record) });
-  const categoryPatterns = { "van-go": "woodgrain", "don-sac": "solid", "van-da": "stone-material", "van-vai": "textile-leather-rattan" } as const;
+  const categoryPatterns = { "van-go": "woodgrain", "don-sac": "solid", "van-da": "stone-material", "van-vai": "textile-leather-rattan", khac: "unclassified" } as const;
   const pattern = categoryPatterns[record.category as keyof typeof categoryPatterns];
-  const groupHref = `/catalogue/?supplier=ba-thanh&material=melamine${pattern ? `&pattern=${pattern}` : ""}`;
+  const groupHref = buildCatalogueFilterHref({ supplier: "ba-thanh", material: "melamine", ...(pattern ? { pattern } : {}) });
   return (
     <>
       <JsonLd data={[productSchema, breadcrumbSchema(breadcrumbs.structured)]} />

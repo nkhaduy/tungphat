@@ -5,6 +5,7 @@ import { ColorCodeSearch } from "@/components/catalog/ColorCodeSearch";
 import { getBaThanhCodes } from "@/lib/catalog/ba-thanh";
 import BaThanhMelamineHubPage from "@/app/ma-mau-melamine/ba-thanh/page";
 import BaThanhCategoryPage from "@/app/ma-mau-melamine/ba-thanh/_views/category";
+import BaThanhCodePage from "@/app/ma-mau-melamine/ba-thanh/_views/code";
 import ThanhThuyBrandRoute from "@/app/thuong-hieu/thanh-thuy/page";
 import { ThanhThuyCategoryPage } from "@/components/thanh-thuy/ThanhThuyCategory";
 import { getThanhThuyCatalog } from "@/lib/thanh-thuy";
@@ -77,6 +78,16 @@ describe("supplier hub first viewport", () => {
     expect(markup).toContain("Khác");
     expect(markup).toContain("26 mã");
     expect(markup).not.toContain("260 mã màu");
+  });
+
+  it("links uncategorized Ba Thanh details to the matching shared Catalogue group", async () => {
+    const record = getBaThanhCodes().find((item) => item.category === "khac")!;
+    const page = await BaThanhCodePage({
+      params: Promise.resolve({ code: record.slug }),
+    });
+    const markup = renderToStaticMarkup(page);
+
+    expect(markup).toContain('href="/catalogue?supplier=ba-thanh&amp;material=melamine&amp;pattern=unclassified"');
   });
 
   it("keeps Thanh Thuy category search in the first content section", () => {
