@@ -61,3 +61,13 @@ export function hasCatalogueUrlFilters(state: CatalogueUrlState): boolean {
 export function hasCatalogueUrlStateParams(params: URLSearchParams): boolean {
   return keys.some((key) => params.has(key));
 }
+
+export function restoreCatalogueUrlState(
+  params: URLSearchParams,
+  allowed: AllowedUrlFacets,
+  fallback: CatalogueUrlState,
+): CatalogueUrlState {
+  return hasCatalogueUrlStateParams(params)
+    ? parseCatalogueUrlState(params, allowed)
+    : fallback;
+}

@@ -140,7 +140,7 @@ export function searchSupplierCatalog(
         return false;
       if (
         normalizedCanonicalGroup &&
-        normalizeCatalogSearch(entry.canonicalGroup ?? "") !==
+        normalizeCatalogSearch(entry.canonicalGroup ?? "unclassified") !==
           normalizedCanonicalGroup
       )
         return false;

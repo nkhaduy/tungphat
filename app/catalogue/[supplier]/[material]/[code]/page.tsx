@@ -8,6 +8,7 @@ import { getPublicColorCode, getPublicColorCodeRelatedCodes, getPublicColorCodes
 import { buildCatalogueCodeSeo } from "@/lib/catalog/code-seo";
 import { supplierDefinitions } from "@/lib/catalog/core/registry";
 import { breadcrumbSchema, createPageMetadata, ZALO_URL } from "@/lib/seo";
+import { buildCatalogueBreadcrumbs } from "@/lib/catalog/breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/site/SiteShell";
 import { SupplierMediaGallery } from "@/components/catalog/SupplierMediaGallery";
@@ -56,13 +57,12 @@ export default async function SupplierColorCodeRoute({ params }: RouteProps) {
     { label: "Bộ sưu tập", value: record.collection },
   ].filter((item, index, all) => item.value?.trim() && all.findIndex((other) => other.value?.trim().toLocaleLowerCase() === item.value?.trim().toLocaleLowerCase()) === index);
   const path = record.canonicalRoute;
+  const breadcrumbs = buildCatalogueBreadcrumbs({ label: record.codeRaw, path });
   return <SiteShell>
-    <JsonLd data={[
-      breadcrumbSchema([{ name: "Trang chủ", path: "/" }, { name: "Mã màu", path: "/catalogue/" }, { name: supplierName, path: `/catalogue/${record.supplier}/` }, { name: materialLabel, path: `/catalogue/${record.supplier}/${material}/` }, { name: record.codeRaw, path }]),
-    ]} />
+    <JsonLd data={[breadcrumbSchema(breadcrumbs.structured)]} />
     <section className="border-b border-forest-900/10 bg-[#f7f8f5] pb-8 pt-[calc(1.5rem+4.5rem)] sm:pb-10 sm:pt-[calc(2rem+4.5rem)] lg:pb-14 lg:pt-[calc(2.5rem+4.5rem)]">
       <PageContainer>
-        <Breadcrumbs items={[{ label: "Trang chủ", href: "/" }, { label: "Mã màu", href: "/catalogue/" }, { label: supplierName, href: `/catalogue/${record.supplier}/` }, { label: materialLabel, href: `/catalogue/${record.supplier}/${material}/` }, { label: record.codeRaw }]} />
+        <Breadcrumbs items={breadcrumbs.visible} />
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,.9fr)] lg:items-start lg:gap-10">
           <div className="min-w-0"><SupplierMediaGallery images={galleryImages} /></div>
           <div className="min-w-0 bg-white p-5 sm:p-7">

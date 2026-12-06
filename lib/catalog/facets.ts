@@ -14,7 +14,7 @@ type FacetKey = (typeof keys)[number];
 function valueFor(entry: CatalogSearchEntry, key: FacetKey): string | undefined {
   if (key === "supplier") return entry.supplierId;
   if (key === "material") return entry.sourceMaterialType ?? entry.material;
-  if (key === "pattern") return entry.canonicalGroup;
+  if (key === "pattern") return entry.canonicalGroup ?? "unclassified";
   return entry.surfaceEffect?.trim() || undefined;
 }
 

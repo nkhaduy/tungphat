@@ -18,7 +18,7 @@ test("brand catalogue supports code search without creating hotlinks", async ({
   await search.fill("142 Roman Oak");
   await expect(page).toHaveURL(/query=142\+Roman\+Oak|query=142%20Roman%20Oak/);
   await expect(
-    page.locator('meta[name="robots"][data-catalogue-filter-state="true"]'),
+    page.locator('meta[name="robots"]'),
   ).toHaveAttribute("content", "noindex, follow");
   await expect(page.getByRole("link", { name: /142 Roman Oak/ })).toBeVisible();
   await expect(page.locator('img[src*="gothanhthuy.com"]')).toHaveCount(0);

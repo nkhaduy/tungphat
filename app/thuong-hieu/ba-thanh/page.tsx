@@ -7,8 +7,22 @@ import { MaterialDisclaimer } from "@/components/catalog/MaterialDisclaimer";
 import { ProductInquiryCTA } from "@/components/catalog/ProductInquiryCTA";
 import { baThanhCategories, getBaThanhCodes } from "@/lib/catalog/ba-thanh";
 import { getSupplierTotals } from "@/lib/catalog/suppliers/search-index";
+import { buildCatalogueFilterHref } from "@/lib/catalog/landing";
 import { absoluteUrl, createPageMetadata, ZALO_URL } from "@/lib/seo";
 import { locations } from "@/lib/locations";
+
+const categoryPatterns = {
+  "van-go": "woodgrain",
+  "don-sac": "solid",
+  "van-da": "stone-material",
+  "van-vai": "textile-leather-rattan",
+  khac: "unclassified",
+} as const;
+
+function categoryCatalogueHref(slug: string) {
+  const pattern = categoryPatterns[slug as keyof typeof categoryPatterns];
+  return buildCatalogueFilterHref({ supplier: "ba-thanh", material: "melamine", pattern });
+}
 
 const supplierGroups = [
   ["MDF thường", "/san-pham/mdf-hdf"],
@@ -175,7 +189,7 @@ export default function BaThanhBrandPage() {
               {baThanhCategories.map((category, index) => (
                 <Link
                   key={category.slug}
-                  href={`/ma-mau-melamine/ba-thanh/${category.slug}/`}
+                  href={categoryCatalogueHref(category.slug)}
                   className="group relative overflow-hidden border border-forest-900/12 bg-white p-6 transition-[transform,border-color,box-shadow] duration-[180ms] ease-out hover:-translate-y-1 hover:border-wood-500/60 hover:shadow-[0_16px_34px_rgba(7,59,40,.09)]"
                 >
                   <span className="text-xs font-extrabold text-wood-600">

@@ -7,20 +7,14 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      // Static export cannot vary the initial meta robots tag by query string.
-      // Let crawlers render catalogue filter URLs so the client can apply noindex after hydration.
+      // Keep the finite filter facets crawlable so the server noindex header can be seen.
+      // Free-text and sort permutations remain blocked to limit low-value crawl paths.
       allow: [
         "/",
-        "/catalogue/*?q=",
-        "/catalogue/*?query=",
         "/catalogue/*?supplier=",
         "/catalogue/*?material=",
         "/catalogue/*?pattern=",
         "/catalogue/*?surface=",
-        "/catalogue/*?sort=",
-        "/catalogue/*?type=",
-        "/catalogue/*?group=",
-        "/catalogue/*?category=",
       ],
       disallow: [
         "/api/",

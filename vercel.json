@@ -150,6 +150,56 @@
   ],
   "headers": [
     {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "supplier" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "material" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "pattern" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "surface" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "query" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "q" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "sort" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "type" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "group" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/catalogue/:path*",
+      "has": [{ "type": "query", "key": "category" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },

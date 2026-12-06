@@ -161,7 +161,7 @@ describe("catalogue code SEO policy", () => {
     expect(markup).not.toContain("Bộ sưu tập");
     expect(markup).toContain("Mã cùng tên Artistic Stripe");
     expect(markup).toContain('href="/catalogue/thanh-thuy/melamine/302"');
-    expect(markup).toContain('href="/catalogue/thanh-thuy/melamine"');
+    expect(markup).toContain('href="/catalogue"');
   });
 
   it("includes Tier A in the sitemap and excludes a Tier C code", () => {

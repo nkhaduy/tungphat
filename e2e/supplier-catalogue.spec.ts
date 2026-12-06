@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const catalogueSearchName = "Tìm theo mã màu, tên màu hoặc thương hiệu";
-const supplierSearchName = "Tìm mã màu, tên màu hoặc thương hiệu";
+const supplierSearchName = catalogueSearchName;
 
 test.describe("Mã màu customer journeys", () => {
   test("site navigation exposes the public Mã màu experience", async ({
@@ -91,7 +91,7 @@ test.describe("Mã màu customer journeys", () => {
   test("supplier hubs show verified color-code counts only", async ({ page }) => {
     const suppliers = [
       { path: "/catalogue/an-cuong/", heading: "Mã màu An Cường", count: 2195 },
-      { path: "/catalogue/thanh-thuy/", heading: /Mã màu Thanh Th[uù]y/, count: 342 },
+      { path: "/catalogue/thanh-thuy/", heading: /Mã màu Thanh Thu/, count: 342 },
       { path: "/catalogue/ba-thanh/", heading: "Mã màu Ba Thanh", count: 373 },
     ] as const;
 
@@ -102,7 +102,7 @@ test.describe("Mã màu customer journeys", () => {
       ).toBeVisible();
       await expect(
         page.getByRole("heading", {
-          name: `${supplier.count} mã màu · ${supplier.count} mã phù hợp`,
+          name: `${supplier.count.toLocaleString("vi-VN")} mã màu`,
           exact: true,
         }),
       ).toBeVisible();
@@ -124,18 +124,18 @@ test.describe("Mã màu customer journeys", () => {
 
     await search.fill("MFC - MS 465 SC04");
     const result = page
-      .getByRole("region", { name: "Kết quả mã màu An Cường" })
+      .getByRole("region", { name: "Kết quả mã màu" })
       .getByRole("article");
     await expect(result).toHaveCount(1);
     await expect(
       result.getByRole("heading", { name: /^MFC - MS 465 SC04\b/ }),
     ).toBeVisible();
-    await expect(result.getByRole("img", { name: "Swatch MFC - MS 465 SC04" })).toBeVisible();
+    await expect(result.getByRole("img", { name: /MFC - MS 465 SC04: bề mặt vật liệu/ })).toBeVisible();
   });
 
   test("supplier lists auto-load the next page near the bottom", async ({ page }) => {
     await page.goto("/catalogue/an-cuong/");
-    const region = page.getByRole("region", { name: "Kết quả mã màu An Cường" });
+    const region = page.getByRole("region", { name: "Kết quả mã màu" });
     await expect(region.getByRole("article")).toHaveCount(48);
 
     const sentinel = page.getByTestId("catalogue-load-sentinel");
@@ -144,7 +144,7 @@ test.describe("Mã màu customer journeys", () => {
     await expect(region.getByRole("article")).toHaveCount(96);
 
     await page.goto("/catalogue/ba-thanh/melamine/");
-    const baThanhRegion = page.getByRole("region", { name: "Kết quả mã màu Ba Thanh" });
+    const baThanhRegion = page.getByRole("region", { name: "Kết quả mã màu" });
     await expect(baThanhRegion.getByRole("article")).toHaveCount(48);
     await page.getByTestId("catalogue-load-sentinel").scrollIntoViewIfNeeded();
     await expect(page.getByText("Đang tải thêm mã màu", { exact: true })).toBeVisible();
@@ -288,7 +288,7 @@ test.describe("Mã màu customer journeys", () => {
     ).toBeVisible();
     await expect(
       page.getByRole("heading", {
-        name: "113 mã màu · 113 mã phù hợp",
+        name: "113 mã màu",
         exact: true,
       }),
     ).toBeVisible();
@@ -322,7 +322,7 @@ test.describe("Mã màu customer journeys", () => {
     ).toHaveAttribute("href", "/catalogue/");
     await expect(
       breadcrumb.getByRole("link", { name: "An Cường", exact: true }),
-    ).toHaveAttribute("href", "/catalogue/an-cuong/");
+    ).toHaveCount(0);
     await expect(page.getByRole("img", { name: /Mã MFC - MS 465 SC04.*Melamine/i })).toBeVisible();
     await expect(page.locator('img[src=""]')).toHaveCount(0);
   });

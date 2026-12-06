@@ -10,7 +10,7 @@ import { searchSupplierCatalog } from "@/lib/catalog/core/search";
 import { supplierDefinitions } from "@/lib/catalog/core/registry";
 import type { CatalogSearchEntry, CanonicalCatalogGroup, SupplierId } from "@/lib/catalog/core/types";
 import { deriveCatalogueFacets, filterCatalogueEntries, type CatalogueFacetOptions, type CatalogueFacetState } from "@/lib/catalog/facets";
-import { buildCatalogueUrlParams, hasCatalogueUrlFilters, hasCatalogueUrlStateParams, parseCatalogueUrlState, type CatalogueSort, type CatalogueUrlState } from "@/lib/catalog/facet-url-state";
+import { buildCatalogueUrlParams, hasCatalogueUrlFilters, hasCatalogueUrlStateParams, restoreCatalogueUrlState, type CatalogueSort, type CatalogueUrlState } from "@/lib/catalog/facet-url-state";
 import { canonicalCatalogGroups } from "@/lib/catalog/material-taxonomy";
 import { findExactCatalogCodeMatch, formatCatalogCardTaxonomy, formatCatalogCardTitle } from "@/lib/catalog/ui";
 
@@ -25,6 +25,9 @@ type Props = {
   entries: CatalogSearchEntry[];
   totalCount: number;
   initialFacets: CatalogueFacetOptions;
+  initialState?: CatalogueUrlState;
+  initialResultCount?: number;
+  onCataloguePathChange?: (isRoot: boolean) => void;
 };
 
 function labelFor(key: keyof CatalogueFacetState, value: string): string {
@@ -38,16 +41,18 @@ function toggle(values: string[] = [], value: string): string[] {
   return values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
 }
 
-export function CatalogueResultsExplorer({ entries, totalCount, initialFacets }: Props) {
+const EMPTY_STATE: CatalogueUrlState = { query: "", sort: "relevance", supplier: [], material: [], pattern: [], surfaceEffect: [] };
+
+export function CatalogueResultsExplorer({ entries, totalCount, initialFacets, initialState = EMPTY_STATE, initialResultCount, onCataloguePathChange }: Props) {
   const [loadedEntries, setLoadedEntries] = useState(entries);
   const [fullIndex, setFullIndex] = useState<CatalogSearchEntry[] | null>(null);
-  const [indexRequested, setIndexRequested] = useState(false);
+  const [indexRequested, setIndexRequested] = useState(() => hasCatalogueUrlFilters(initialState));
   const [indexLoading, setIndexLoading] = useState(false);
   const [indexError, setIndexError] = useState(false);
   const [retryIndex, setRetryIndex] = useState(0);
   const [query, setQuery] = useState("");
-  const [filters, setFilters] = useState<CatalogueFacetState>({ supplier: [], material: [], pattern: [], surfaceEffect: [] });
-  const [sort, setSort] = useState<CatalogueSort>("relevance");
+  const [filters, setFilters] = useState<CatalogueFacetState>({ supplier: initialState.supplier ?? [], material: initialState.material ?? [], pattern: initialState.pattern ?? [], surfaceEffect: initialState.surfaceEffect ?? [] });
+  const [sort, setSort] = useState<CatalogueSort>(initialState.sort);
   const [hasUrlState, setHasUrlState] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [pageNumber, setPageNumber] = useState(1);
@@ -66,7 +71,7 @@ export function CatalogueResultsExplorer({ entries, totalCount, initialFacets }:
   useEffect(() => {
     const restore = () => {
       const params = new URLSearchParams(window.location.search);
-      const restored = parseCatalogueUrlState(params, initialFacets);
+      const restored = restoreCatalogueUrlState(params, initialFacets, initialState);
       const restoredFilters: CatalogueFacetState = {
         supplier: restored.supplier ?? [], material: restored.material ?? [],
         pattern: restored.pattern ?? [], surfaceEffect: restored.surfaceEffect ?? [],
@@ -75,13 +80,14 @@ export function CatalogueResultsExplorer({ entries, totalCount, initialFacets }:
       setFilters(restoredFilters);
       setSort(restored.sort);
       setVisibleLimit(PAGE_SIZE);
-      setHasUrlState(hasCatalogueUrlFilters(restored) || hasCatalogueUrlStateParams(params));
+      setHasUrlState(hasCatalogueUrlStateParams(params));
+      onCataloguePathChange?.(window.location.pathname === "/catalogue/" || window.location.pathname === "/catalogue");
       if (hasCatalogueUrlFilters(restored)) setIndexRequested(true);
     };
     restore();
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
-  }, [initialFacets]);
+  }, [initialFacets, initialState, onCataloguePathChange]);
 
   useEffect(() => {
     if (!indexRequested || fullIndex) return;
@@ -128,13 +134,13 @@ export function CatalogueResultsExplorer({ entries, totalCount, initialFacets }:
     () => fullIndex ? deriveCatalogueFacets(searched, filters) : initialFacets,
     [filters, fullIndex, initialFacets, searched],
   );
-  const resultsReady = !needsFullIndex || Boolean(fullIndex);
+  const resultsReady = !needsFullIndex || Boolean(fullIndex) || initialResultCount !== undefined;
   const visibleResults = resultsReady ? results.slice(0, visibleLimit) : [];
   const supplierOnly = !query.trim() && !filters.material?.length && !filters.pattern?.length && !filters.surfaceEffect?.length;
   const initialSupplierCount = filters.supplier?.length
     ? initialFacets.supplier.filter((option) => filters.supplier?.includes(option.value as SupplierId)).reduce((sum, item) => sum + item.count, 0)
     : totalCount;
-  const exactResultCount = fullIndex ? results.length : !facetsAreActive ? totalCount : supplierOnly ? initialSupplierCount : undefined;
+  const exactResultCount = fullIndex ? results.length : initialResultCount ?? (!facetsAreActive ? totalCount : supplierOnly ? initialSupplierCount : undefined);
   const countsReady = Boolean(fullIndex) || !facetsAreActive;
   const tabsCanShowCounts = Boolean(fullIndex) || !query.trim() && !filters.material?.length && !filters.pattern?.length && !filters.surfaceEffect?.length;
   const allBrandsCount = activeFacetOptions.supplier.reduce((sum, item) => sum + item.count, 0);
@@ -148,7 +154,11 @@ export function CatalogueResultsExplorer({ entries, totalCount, initialFacets }:
     if (active) setIndexRequested(true);
     const params = buildCatalogueUrlParams(new URLSearchParams(window.location.search), next);
     const search = params.toString();
-    const url = `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`;
+    const pathname = window.location.pathname === "/catalogue/" || window.location.pathname === "/catalogue"
+      ? window.location.pathname
+      : "/catalogue/";
+    onCataloguePathChange?.(true);
+    const url = `${pathname}${search ? `?${search}` : ""}${window.location.hash}`;
     window.history[mode === "push" ? "pushState" : "replaceState"](window.history.state, "", url);
     setVisibleLimit(PAGE_SIZE);
   }
@@ -227,7 +237,7 @@ export function CatalogueResultsExplorer({ entries, totalCount, initialFacets }:
     ((filters[key] ?? []) as string[]).map((value) => ({ key, value, label: labelFor(key, value) })),
   );
   const activeCount = selectedChips.length + (query.trim() ? 1 : 0);
-  const canLoadMore = resultsReady && visibleResults.length < (exactResultCount ?? 0);
+  const canLoadMore = resultsReady && (!needsFullIndex || Boolean(fullIndex)) && visibleResults.length < (exactResultCount ?? 0);
 
   return <section aria-label="Tra cứu mã màu">
     <div className="border-b border-slate-200 bg-white py-4 sm:py-5">
