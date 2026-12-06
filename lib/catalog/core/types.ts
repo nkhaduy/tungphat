@@ -7,7 +7,8 @@ export type CanonicalCatalogGroup =
   | "solid"
   | "stone-material"
   | "textile-leather-rattan"
-  | "effect";
+  | "effect"
+  | "unclassified";
 
 export type SupplierDefinition = {
   id: SupplierId;

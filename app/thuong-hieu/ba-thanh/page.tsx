@@ -16,6 +16,7 @@ const categoryPatterns = {
   "don-sac": "solid",
   "van-da": "stone-material",
   "van-vai": "textile-leather-rattan",
+  khac: "unclassified",
 } as const;
 
 function categoryCatalogueHref(slug: string) {

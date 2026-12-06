@@ -67,6 +67,18 @@ describe("supplier hub first viewport", () => {
     expect(markup).toContain("Mã màu Melamine Ba Thanh · Vân gỗ");
   });
 
+  it("keeps the Ba Thanh Khác landing limited to uncategorized codes", async () => {
+    const page = await BaThanhCategoryPage({
+      params: Promise.resolve({ category: "khac" }),
+    });
+    const markup = renderToStaticMarkup(page);
+
+    expect(markup).toContain('aria-label="Bộ lọc đang chọn"');
+    expect(markup).toContain("Khác");
+    expect(markup).toContain("26 mã");
+    expect(markup).not.toContain("260 mã màu");
+  });
+
   it("keeps Thanh Thuy category search in the first content section", () => {
     const catalog = getThanhThuyCatalog();
     const category = catalog.categories.find(

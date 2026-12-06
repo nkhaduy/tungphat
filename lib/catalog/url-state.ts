@@ -29,6 +29,7 @@ const patterns = new Set<CanonicalCatalogGroup>([
   "stone-material",
   "textile-leather-rattan",
   "effect",
+  "unclassified",
 ]);
 const legacyPatterns: Record<string, CanonicalCatalogGroup> = {
   "van-go": "woodgrain",

@@ -4,7 +4,7 @@ import { buildCatalogueUrlParams, hasCatalogueUrlFilters, hasCatalogueUrlStatePa
 const allowed = {
   supplier: ["an-cuong", "ba-thanh", "thanh-thuy"].map((value) => ({ value, count: 1 })),
   material: ["melamine", "laminate", "pvc", "ppet"].map((value) => ({ value, count: 1 })),
-  pattern: ["woodgrain", "solid", "stone-material", "textile-leather-rattan", "effect"].map((value) => ({ value, count: 1 })),
+  pattern: ["woodgrain", "solid", "stone-material", "textile-leather-rattan", "effect", "unclassified"].map((value) => ({ value, count: 1 })),
   surfaceEffect: [{ value: "Bóng Mờ", count: 1 }],
 };
 
@@ -41,6 +41,14 @@ describe("catalogue multi-facet URL state", () => {
 
     const legacyPvc = parseCatalogueUrlState(new URLSearchParams("category=pvc-ppet"), allowed);
     expect(legacyPvc.material).toEqual(["pvc", "ppet"]);
+  });
+
+  it("restores the unclassified group through the existing pattern parameter", () => {
+    const state = parseCatalogueUrlState(new URLSearchParams("supplier=ba-thanh&material=melamine&pattern=unclassified"), allowed);
+
+    expect(state.supplier).toEqual(["ba-thanh"]);
+    expect(state.material).toEqual(["melamine"]);
+    expect(state.pattern).toEqual(["unclassified"]);
   });
 
   it("recognizes unsupported facet query keys so they can be kept out of the index", () => {

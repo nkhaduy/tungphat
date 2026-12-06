@@ -17,6 +17,7 @@ const categoryPatterns = {
   "don-sac": "solid",
   "van-da": "stone-material",
   "van-vai": "textile-leather-rattan",
+  khac: "unclassified",
 } as const;
 
 export const dynamicParams = false;

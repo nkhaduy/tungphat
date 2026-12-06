@@ -26,6 +26,7 @@ export const canonicalCatalogGroups = [
   { slug: "stone-material", label: "Vân đá / vật liệu" },
   { slug: "textile-leather-rattan", label: "Vân vải / da / mây" },
   { slug: "effect", label: "Hiệu ứng khác" },
+  { slug: "unclassified", label: "Khác" },
 ] as const;
 
 export type { CanonicalCatalogGroup } from "./core/types";
@@ -85,8 +86,8 @@ export function catalogGroupOptions(
   });
   const counts = new Map<CanonicalCatalogGroup, number>();
   for (const entry of scoped) {
-    if (!entry.canonicalGroup) continue;
-    counts.set(entry.canonicalGroup, (counts.get(entry.canonicalGroup) ?? 0) + 1);
+    const group = entry.canonicalGroup ?? "unclassified";
+    counts.set(group, (counts.get(group) ?? 0) + 1);
   }
   return canonicalCatalogGroups
     .map((item) => ({
