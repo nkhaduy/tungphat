@@ -6,9 +6,11 @@ import { ArrowRight, Check } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SupplierMediaGallery } from "@/components/catalog/SupplierMediaGallery";
 import { SupplierBrandLogo } from "@/components/catalog/SupplierBrandLogo";
-import { getBaThanhCode, getBaThanhCodes } from "@/lib/catalog/ba-thanh";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { getBaThanhCanonicalRoute, getBaThanhCode, getBaThanhCodes } from "@/lib/catalog/ba-thanh";
 import { buildBaThanhCodeMetadata, buildBaThanhProductSchema } from "@/lib/catalog/ba-thanh-seo";
-import { absoluteUrl, ZALO_URL } from "@/lib/seo";
+import { breadcrumbSchema, ZALO_URL } from "@/lib/seo";
+import { buildCatalogueBreadcrumbs } from "@/lib/catalog/breadcrumbs";
 import { buildSupplierZaloInquiryUrl } from "@/lib/catalog/inquiry";
 import { TrackedLink } from "@/components/TrackedLink";
 import { getResponsiveCatalogueSrcSet } from "@/lib/catalog/responsive-media";
@@ -34,27 +36,16 @@ export default async function BaThanhCodePage({ params }: RouteProps) {
   const related = getBaThanhCodes().filter((item) => item.category === record.category && item.slug !== record.slug).slice(0, 6);
   const galleryImages = record.images.map((image) => ({ ...image, srcSet: getResponsiveCatalogueSrcSet(image.src) }));
   const productSchema = buildBaThanhProductSchema(record);
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Trang chủ", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: "Bảng mã Melamine Ba Thanh", item: absoluteUrl("/ma-mau-melamine/ba-thanh/") },
-      { "@type": "ListItem", position: 3, name: record.patternGroup || record.category, item: absoluteUrl(`/ma-mau-melamine/ba-thanh/${record.category}/`) },
-      { "@type": "ListItem", position: 4, name: record.displayName },
-    ],
-  };
+  const breadcrumbs = buildCatalogueBreadcrumbs({ label: record.displayName, path: getBaThanhCanonicalRoute(record) });
+  const categoryPatterns = { "van-go": "woodgrain", "don-sac": "solid", "van-da": "stone-material", "van-vai": "textile-leather-rattan" } as const;
+  const pattern = categoryPatterns[record.category as keyof typeof categoryPatterns];
+  const groupHref = `/catalogue/?supplier=ba-thanh&material=melamine${pattern ? `&pattern=${pattern}` : ""}`;
   return (
     <>
-      <JsonLd data={[productSchema, breadcrumbSchema]} />
+      <JsonLd data={[productSchema, breadcrumbSchema(breadcrumbs.structured)]} />
       <section className="bg-[#f7f8f5] pb-12 pt-[calc(1.5rem+4.5rem)] lg:pb-16 lg:pt-[calc(2.5rem+4.5rem)]">
         <div className="container-shell">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
-            <Link href="/" className="min-h-11 content-center hover:text-forest-950">Trang chủ</Link><span aria-hidden="true">/</span>
-            <Link href="/ma-mau-melamine/ba-thanh/" className="min-h-11 content-center hover:text-forest-950">Bảng mã Melamine Ba Thanh</Link><span aria-hidden="true">/</span>
-            <Link href={`/ma-mau-melamine/ba-thanh/${record.category}/`} className="min-h-11 content-center hover:text-forest-950">{record.patternGroup || record.category}</Link><span aria-hidden="true">/</span>
-            <span className="text-forest-950" aria-current="page">{record.displayName}</span>
-          </nav>
+          <Breadcrumbs items={breadcrumbs.visible} />
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,.9fr)] lg:items-start lg:gap-10">
             <div className="min-w-0"><SupplierMediaGallery images={galleryImages} /></div>
             <div className="min-w-0 bg-white p-5 sm:p-7">
@@ -74,7 +65,7 @@ export default async function BaThanhCodePage({ params }: RouteProps) {
               {record.applications?.length ? <div className="mt-7"><h2 className="text-lg font-bold text-forest-950">Ứng dụng tham khảo</h2><ul className="mt-3 grid gap-2">{record.applications.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><Check size={17} className="mt-1 shrink-0 text-wood-600" aria-hidden="true" />{item}</li>)}</ul></div> : null}
             </div>
           </div>
-          {related.length ? <section className="mt-10 border-t border-forest-900/10 pt-7"><div className="flex items-end justify-between gap-4"><div><h2 className="text-xl font-bold text-forest-950">Mã liên quan để đối chiếu</h2></div><Link href={`/ma-mau-melamine/ba-thanh/${record.category}/`} className="hidden items-center gap-2 text-sm font-bold text-forest-950 sm:inline-flex">Xem cả nhóm <ArrowRight size={16} aria-hidden="true" /></Link></div><div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{related.map((item) => <Link key={item.slug} href={`/ma-mau-melamine/ba-thanh/${item.slug}/`} className="rounded-md border border-forest-900/12 bg-white p-4 text-center text-sm font-semibold text-forest-950 transition-colors duration-150 hover:border-wood-500/60">{item.displayName}</Link>)}</div></section> : null}
+          {related.length ? <section className="mt-10 border-t border-forest-900/10 pt-7"><div className="flex items-end justify-between gap-4"><div><h2 className="text-xl font-bold text-forest-950">Mã liên quan để đối chiếu</h2></div><Link href={groupHref} className="hidden items-center gap-2 text-sm font-bold text-forest-950 sm:inline-flex">Xem cả nhóm <ArrowRight size={16} aria-hidden="true" /></Link></div><div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{related.map((item) => <Link key={item.slug} href={`/ma-mau-melamine/ba-thanh/${item.slug}/`} className="rounded-md border border-forest-900/12 bg-white p-4 text-center text-sm font-semibold text-forest-950 transition-colors duration-150 hover:border-wood-500/60">{item.displayName}</Link>)}</div></section> : null}
         </div>
       </section>
     </>

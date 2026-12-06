@@ -3,25 +3,38 @@
 import { useEffect } from "react";
 import { catalogRobotsContent } from "@/lib/catalog/url-state";
 
-const selector = 'meta[name="robots"][data-catalogue-filter-state="true"]';
+const selector = 'meta[name="robots"]';
 
 export function useCatalogFilterRobots(active: boolean) {
   useEffect(() => {
-    const content = catalogRobotsContent(active);
-    let robots = document.head.querySelector<HTMLMetaElement>(selector);
-    if (content) {
-      if (!robots) {
-        robots = document.createElement("meta");
+    if (!active) return;
+    const original = document.head.querySelector<HTMLMetaElement>(selector);
+    const originalContent = original?.content;
+    const noindex = catalogRobotsContent(true) ?? "noindex, follow";
+    const synchronize = () => {
+      const tags = [...document.head.querySelectorAll<HTMLMetaElement>(selector)];
+      const robots = tags[0] ?? document.createElement("meta");
+      if (!tags.length) {
         robots.name = "robots";
         robots.dataset.catalogueFilterState = "true";
         document.head.appendChild(robots);
       }
-      robots.content = content;
-    } else {
-      robots?.remove();
-    }
+      robots.content = noindex;
+      tags.slice(1).forEach((duplicate) => duplicate.remove());
+    };
+    const observer = new MutationObserver(synchronize);
+    observer.observe(document.head, { childList: true });
+    synchronize();
     return () => {
-      document.head.querySelector(selector)?.remove();
+      observer.disconnect();
+      const tags = [...document.head.querySelectorAll<HTMLMetaElement>(selector)];
+      if (original) {
+        const robots = tags[0] ?? original;
+        robots.content = originalContent ?? "index, follow";
+        tags.slice(1).forEach((duplicate) => duplicate.remove());
+      } else {
+        tags.forEach((tag) => tag.remove());
+      }
     };
   }, [active]);
 }

@@ -28,7 +28,7 @@ describe("crawlable supplier catalogue links", () => {
     for (const path of materialPaths) expect(markup).toContain(`href="${renderedHref(path)}"`);
   });
 
-  it("links every indexable Ba Thanh melamine detail from its material collection", async () => {
+  it("server-renders the first Ba Thanh melamine result page and lists all details in the sitemap", async () => {
     const page = await SupplierMaterialRoute({
       params: Promise.resolve({ supplier: "ba-thanh", material: "melamine" }),
     });
@@ -36,6 +36,10 @@ describe("crawlable supplier catalogue links", () => {
     const detailPaths = sitemapPaths("/catalogue/ba-thanh/melamine/", 4);
 
     expect(detailPaths.length).toBeGreaterThan(1);
-    for (const path of detailPaths) expect(markup).toContain(`href="${renderedHref(path)}"`);
+    expect(markup).toContain('id="catalogue-search"');
+    expect(markup).toContain('aria-label="Bộ lọc đang chọn"');
+    const serverRenderedDetailCount = detailPaths.filter((path) => markup.includes(`href="${renderedHref(path)}"`)).length;
+    expect(serverRenderedDetailCount).toBeGreaterThan(0);
+    expect(serverRenderedDetailCount).toBeLessThanOrEqual(detailPaths.length);
   });
 });

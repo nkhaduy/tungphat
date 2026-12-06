@@ -1,17 +1,32 @@
 "use client";
 
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { useEffect, useRef, useState } from "react";
+import { Breadcrumbs, type Breadcrumb } from "@/components/ui/Breadcrumbs";
 import { CatalogueResultsExplorer } from "@/components/catalog/shared/CatalogueResultsExplorer";
 import type { CatalogSearchEntry } from "@/lib/catalog/core/types";
 import type { CatalogueFacetOptions } from "@/lib/catalog/facets";
+import type { CatalogueUrlState } from "@/lib/catalog/facet-url-state";
 
 type Props = {
   entries: CatalogSearchEntry[];
   totalCount: number;
   initialFacets: CatalogueFacetOptions;
+  initialState?: CatalogueUrlState;
+  initialResultCount?: number;
+  title?: string;
+  breadcrumbs?: Breadcrumb[];
 };
 
-export function SupplierCatalogSearch({ entries, totalCount, initialFacets }: Props) {
+export function SupplierCatalogSearch({ entries, totalCount, initialFacets, initialState, initialResultCount, title = "Mã màu", breadcrumbs = [{ label: "Trang chủ", href: "/" }, { label: "Mã màu" }] }: Props) {
+  const [isCatalogueRoot, setIsCatalogueRoot] = useState(title === "Mã màu");
+  const originalDocumentTitle = useRef("");
+  const rootBreadcrumbs: Breadcrumb[] = [{ label: "Trang chủ", href: "/" }, { label: "Mã màu" }];
+  useEffect(() => {
+    if (!originalDocumentTitle.current) originalDocumentTitle.current = document.title;
+    document.title = isCatalogueRoot && title !== "Mã màu"
+      ? "Mã màu vật liệu | Tùng Phát"
+      : originalDocumentTitle.current;
+  }, [isCatalogueRoot, title]);
   return (
     <section aria-labelledby="supplier-search-title">
       <h2 id="supplier-search-title" className="sr-only">Tìm mã màu</h2>
@@ -44,16 +59,16 @@ export function SupplierCatalogSearch({ entries, totalCount, initialFacets }: Pr
               compact
               tone="onDark"
               className="catalogue-hero-breadcrumb mb-3 sm:mb-4"
-              items={[{ label: "Trang chủ", href: "/" }, { label: "Mã màu" }]}
+              items={isCatalogueRoot ? rootBreadcrumbs : breadcrumbs}
             />
-            <h1 className="whitespace-nowrap text-[clamp(2.7rem,8vw,4.75rem)] font-extrabold leading-none tracking-[-.05em] text-[#fffdf8] [text-shadow:0_2px_18px_rgba(0,0,0,.22)]">
-              Mã màu
+            <h1 className={`${isCatalogueRoot ? "whitespace-nowrap" : "text-balance"} text-[clamp(2.7rem,8vw,4.75rem)] font-extrabold leading-none tracking-[-.05em] text-[#fffdf8] [text-shadow:0_2px_18px_rgba(0,0,0,.22)]`}>
+              {isCatalogueRoot ? "Mã màu" : title}
             </h1>
           </div>
         </div>
       </div>
 
-      <CatalogueResultsExplorer entries={entries} totalCount={totalCount} initialFacets={initialFacets} />
+      <CatalogueResultsExplorer entries={entries} totalCount={totalCount} initialFacets={initialFacets} initialState={initialState} initialResultCount={initialResultCount} onCataloguePathChange={setIsCatalogueRoot} />
     </section>
   );
 }

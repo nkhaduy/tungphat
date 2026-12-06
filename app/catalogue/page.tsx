@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
-import { SupplierCatalogSearch } from "@/components/catalog/shared/SupplierCatalogSearch";
+import { CatalogueSearchSection } from "@/components/catalog/shared/CatalogueSearchSection";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/site/SiteShell";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -9,8 +10,10 @@ import { buildSupplierZaloInquiryUrl } from "@/lib/catalog/inquiry";
 import { getSupplierTotals } from "@/lib/catalog/suppliers/search-index";
 import { getCatalogueListingEntries } from "@/lib/catalog/listing";
 import { deriveCatalogueFacets } from "@/lib/catalog/facets";
+import { buildCatalogueBreadcrumbs } from "@/lib/catalog/breadcrumbs";
 import {
   createPageMetadata,
+  breadcrumbSchema,
   PHONE_DISPLAY,
   PHONE_HREF,
   ZALO_URL,
@@ -57,24 +60,20 @@ function supplierCards() {
 export default function SupplierCataloguePage() {
   const suppliers = supplierCards();
   const catalogueCodes = getCatalogueListingEntries();
+  const breadcrumbs = buildCatalogueBreadcrumbs({ label: "Mã màu", path: "/catalogue/" });
 
   return (
     <SiteShell
       headerTone="dark"
       thirdMobileAction={{ href: "#tra-cuu-catalogue", label: "Mã màu" }}
     >
-      <section
-        id="tra-cuu-catalogue"
-        className="catalogue-page scroll-mt-28 overflow-clip border-b border-slate-200 bg-white pb-6 sm:pb-8 lg:pb-10"
-      >
-        <PageContainer className="relative">
-          <SupplierCatalogSearch
-            entries={catalogueCodes.slice(0, 48)}
-            totalCount={catalogueCodes.length}
-            initialFacets={deriveCatalogueFacets(catalogueCodes)}
-          />
-        </PageContainer>
-      </section>
+      <JsonLd data={breadcrumbSchema(breadcrumbs.structured)} />
+      <CatalogueSearchSection
+        entries={catalogueCodes.slice(0, 48)}
+        totalCount={catalogueCodes.length}
+        initialFacets={deriveCatalogueFacets(catalogueCodes)}
+        breadcrumbs={breadcrumbs.visible}
+      />
 
       <section className="section-space bg-white">
         <PageContainer>

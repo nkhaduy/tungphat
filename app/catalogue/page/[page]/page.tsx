@@ -7,6 +7,9 @@ import { formatCatalogCardTaxonomy, formatCatalogCardTitle } from "@/lib/catalog
 import { createPageMetadata, ZALO_URL } from "@/lib/seo";
 import { buildSupplierZaloInquiryUrl } from "@/lib/catalog/inquiry";
 import { CataloguePagination } from "@/components/catalog/shared/CataloguePagination";
+import { JsonLd } from "@/components/JsonLd";
+import { buildCatalogueBreadcrumbs } from "@/lib/catalog/breadcrumbs";
+import { breadcrumbSchema } from "@/lib/seo";
 
 const pageSize = CATALOGUE_PAGE_SIZE;
 const records = getCatalogueListingEntries();
@@ -23,8 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ page: str
 export default async function CataloguePage({ params }: { params: Promise<{ page: string }> }) {
   const page = Number((await params).page);
   const items = records.slice((page - 1) * pageSize, page * pageSize);
-  return <SiteShell headerTone="dark"><main className="bg-white py-8 sm:py-10"><PageContainer>
-    <Breadcrumbs compact items={[{ label: "Trang chủ", href: "/" }, { label: "Mã màu", href: "/catalogue/" }, { label: `Trang ${page}` }]} />
+  const breadcrumbs = buildCatalogueBreadcrumbs({ label: `Trang ${page}`, path: `/catalogue/page/${page}/` });
+  return <SiteShell headerTone="dark"><JsonLd data={breadcrumbSchema(breadcrumbs.structured)} /><main className="bg-white py-8 sm:py-10"><PageContainer>
+    <Breadcrumbs compact items={breadcrumbs.visible} />
     <h1 className="mt-4 text-3xl font-extrabold text-forest-950">Mã màu vật liệu · trang {page}</h1>
     <p className="mt-2 text-sm text-slate-700">Các mã {((page - 1) * pageSize + 1).toLocaleString("vi-VN")}–{Math.min(page * pageSize, records.length).toLocaleString("vi-VN")} trong {records.length.toLocaleString("vi-VN")} mã màu.</p>
     <h2 className="mt-8 text-xl font-bold text-forest-950">Danh sách mã màu trên trang {page}</h2>

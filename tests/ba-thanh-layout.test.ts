@@ -37,14 +37,13 @@ describe("Ba Thanh search-first layout", () => {
 });
 
 describe("supplier hub first viewport", () => {
-  it("keeps Ba Thanh search in the first content section", () => {
+  it("renders Ba Thanh through the shared Catalogue search and filters", () => {
     const markup = renderToStaticMarkup(createElement(BaThanhMelamineHubPage));
-    const firstSection = markup.slice(
-      markup.indexOf("<section"),
-      markup.indexOf("</section>") + "</section>".length,
-    );
 
-    expect(firstSection).toContain("Tìm mã BT 111 hoặc SC 020M");
+    expect(markup).toContain('id="catalogue-search"');
+    expect(markup).toContain('aria-label="Lọc theo thương hiệu"');
+    expect(markup).toContain('aria-pressed="true" class="min-h-10 shrink-0 rounded px-4 text-sm font-semibold bg-forest-900 text-white">Ba Thanh');
+    expect(markup).toContain("Mã màu Melamine Ba Thanh");
   });
 
   it("keeps Thanh Thuy search in the first content section", () => {
@@ -57,17 +56,15 @@ describe("supplier hub first viewport", () => {
     expect(firstSection).toContain("Tìm tên hoặc mã Thanh Thuỳ");
   });
 
-  it("keeps Ba Thanh category search before category support content", async () => {
+  it("renders Ba Thanh category routes through the shared Catalogue search", async () => {
     const page = await BaThanhCategoryPage({
       params: Promise.resolve({ category: "van-go" }),
     });
     const markup = renderToStaticMarkup(page);
-    const firstSection = markup.slice(
-      markup.indexOf("<section"),
-      markup.indexOf("</section>") + "</section>".length,
-    );
 
-    expect(firstSection).toContain("Tìm mã BT 111 hoặc SC 020M");
+    expect(markup).toContain('id="catalogue-search"');
+    expect(markup).toContain('aria-pressed="true" class="min-h-10 shrink-0 rounded px-4 text-sm font-semibold bg-forest-900 text-white">Ba Thanh');
+    expect(markup).toContain("Mã màu Melamine Ba Thanh · Vân gỗ");
   });
 
   it("keeps Thanh Thuy category search in the first content section", () => {

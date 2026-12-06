@@ -7,6 +7,7 @@ import {
   parseCatalogCollectionUrlState,
   parseCatalogUrlState,
 } from "@/lib/catalog/url-state";
+import { restoreCatalogueUrlState } from "@/lib/catalog/facet-url-state";
 
 describe("catalogue URL state", () => {
   it("restores the public query, type, group and supplier contract", () => {
@@ -103,5 +104,47 @@ describe("catalogue URL state", () => {
   it("returns noindex only for active catalogue search/filter states", () => {
     expect(catalogRobotsContent(false)).toBeNull();
     expect(catalogRobotsContent(true)).toBe("noindex, follow");
+  });
+
+  it("keeps a clean SEO landing filter when the URL has no query state", () => {
+    const allowed = {
+      supplier: [{ value: "thanh-thuy", count: 342 }],
+      material: [{ value: "melamine", count: 120 }],
+      pattern: [],
+      surfaceEffect: [],
+    };
+    const fallback = {
+      query: "",
+      sort: "relevance" as const,
+      supplier: ["thanh-thuy" as const],
+      material: ["melamine"],
+      pattern: [],
+      surfaceEffect: [],
+    };
+
+    expect(restoreCatalogueUrlState(new URLSearchParams(), allowed, fallback)).toEqual(fallback);
+  });
+
+  it("lets supported query filters override the clean landing defaults", () => {
+    const allowed = {
+      supplier: [{ value: "thanh-thuy", count: 342 }, { value: "ba-thanh", count: 373 }],
+      material: [{ value: "melamine", count: 120 }, { value: "acrylic", count: 50 }],
+      pattern: [],
+      surfaceEffect: [],
+    };
+    const fallback = {
+      query: "",
+      sort: "relevance" as const,
+      supplier: ["thanh-thuy" as const],
+      material: ["melamine"],
+      pattern: [],
+      surfaceEffect: [],
+    };
+
+    expect(restoreCatalogueUrlState(new URLSearchParams("supplier=ba-thanh&material=acrylic"), allowed, fallback)).toEqual({
+      ...fallback,
+      supplier: ["ba-thanh"],
+      material: ["acrylic"],
+    });
   });
 });

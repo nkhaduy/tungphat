@@ -8,7 +8,7 @@ const partners = [
   {
     slug: "thanh-thuy",
     name: "Thanh Thuỳ",
-    href: "/thuong-hieu/thanh-thuy/",
+    href: "/catalogue/thanh-thuy/",
     action: "Xem catalogue",
     logo: "/partners/thanh-thuy-logo.webp",
     alt: "Logo Thanh Thuỳ",
@@ -19,7 +19,7 @@ const partners = [
   {
     slug: "ba-thanh",
     name: "Ba Thanh",
-    href: "/ma-mau-melamine/ba-thanh/",
+    href: "/catalogue/ba-thanh/melamine/",
     action: "Xem bảng mã",
     logo: "/partners/ba-thanh-logo.webp",
     alt: "Logo Ba Thanh",
